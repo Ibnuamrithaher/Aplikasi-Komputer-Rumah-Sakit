@@ -186,6 +186,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 
       <h4>Cara menggunakan MAX dan MIN</h4>
       <p>Data: kunjungan 12 bulan RS Sehat Citra (fiktif). Kolom Total sudah berisi jumlah Rawat Jalan, Rawat Inap, dan IGD.</p>
+      <p><a class="btn sec" href="outputs/p09-kunjungan-12-bulan/data-kunjungan-12-bulan-P09.xlsx" download style="display:inline-block;text-decoration:none">Unduh dataset latihan (.xlsx)</a></p>
       <figure class="shot"><img src="gambar/p09-maxmin-1.png" alt="Mengetik =MAX(E2:E13 di sel E15; rentang E2 sampai E13 diberi kotak berwarna dan muncul petunjuk MAX(number1, [number2], ...)" loading="lazy"></figure>
       <ol>
         <li>Klik sel tujuan, yaitu <strong>E15</strong>, lalu ketik <span class="kode-box">=MAX(</span>.</li>
@@ -201,9 +202,6 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
       </ol>
       <div class="note"><strong>MAX hanya memberi angkanya, bukan namanya.</strong> Untuk tahu bulan apa yang punya angka 649, cari angka itu di tabel (misalnya dengan melihat baris yang sejajar). Selalu sebutkan keduanya di laporan: "tertinggi 649 kunjungan pada bulan Oktober".</div>
 
-      <h4>Latihan: kunjungan rawat jalan 12 bulan</h4>
-      <p>Isi sel B14, B15, dan B16 dengan fungsi yang tepat.</p>
-      <div id="ms-inti1"></div>
       <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 19 November 2026): <a href="https://support.microsoft.com/en-us/office/max-function-e0012414-9ac8-4b34-9a47-73e662c08098" target="_blank" rel="noopener">MAX function</a></p>
     </section>
 
@@ -332,30 +330,26 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
       </table>
 
       <h4>Latihan: rata-rata BOR enam bulan</h4>
-      <p>Data BOR RS Sehat Citra selama 6 bulan terakhir (fiktif). Hitung rata-rata BOR di sel B8 dan bandingkan dengan standar nasional.</p>
-      <div id="ms-inti4"></div>
-      <h4>Interpretasi BOR</h4>
-      <p>Tuliskan 1-2 kalimat analisis BOR RS ini berdasarkan data di atas:</p>
-      <textarea class="reflect" id="interpretasi-ta" aria-label="Interpretasi BOR" style="min-height:70px"></textarea>
+      <p>Data BOR RS Sehat Citra selama 6 bulan terakhir (fiktif) tersedia pada bagian <strong>Perhitungan BOR enam bulan</strong> di workbook latihan yang sama. Hitung kolom BOR di D21:D26 dari tempat tidur terisi dibagi jumlah tempat tidur, lalu hitung rata-ratanya di D27.</p>
+
+      <h4>Tangkapan layar langkah menghitung rata-rata BOR di Excel</h4>
+      <ol>
+        <li>Pada bagian bawah <strong>Sheet1</strong>, gunakan kolom <strong>TT Terisi</strong> di B21:B26, <strong>Jumlah TT</strong> di C21:C26, dan kolom hasil <strong>BOR (%)</strong> di D21:D26.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p09-bor-1.png" alt="Workbook Excel menunjukkan data kunjungan dan bagian perhitungan BOR dalam satu Sheet1 dengan kolom TT Terisi, Jumlah TT, dan BOR" loading="lazy"></figure>
+      <ol start="2">
+        <li>Klik sel <strong>D21</strong> lalu ketik <span class="kode-box">=B21/C21</span>. Setelah hasilnya muncul, salin rumus tersebut sampai D26 agar setiap baris menghitung BOR bulanannya sendiri.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p09-bor-2.png" alt="Sel D21 pada Sheet1 sedang mengisi formula =B21/C21, sel B21 dan C21 sebagai sumber rumus ditandai, dan kursor berada di D21" loading="lazy"></figure>
+      <ol start="3">
+        <li>Klik sel <strong>D27</strong> lalu ketik <span class="kode-box">=AVERAGE(D21:D26)</span>. Hasilnya <strong>76,33%</strong>, sehingga rata-rata BOR berada dalam rentang standar 60% sampai 85%.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p09-bor-3.png" alt="Kolom BOR terisi dari D21 sampai D26 dan sel D27 menampilkan rata-rata 76,33% pada Sheet1 yang sama" loading="lazy"></figure>
+
     </section>
 
-    <!-- PRAKTIK -->
-    <section class="seg" id="seg-praktik" data-judul="Praktik: Studi Kasus Kunjungan 12 Bulan" data-min="25">
-      <p>Data kunjungan lengkap RS Sehat Citra (fiktif): 12 bulan, tiga jenis kunjungan. Selesaikan semua tantangan di lembar bawah, lalu perhatikan grafiknya.</p>
-      <div id="ms-praktik"></div>
-      <h4>Grafik Total Kunjungan (dari kolom E)</h4>
-      <div class="chart-ctl">
-        <label>Jenis Grafik:
-          <select id="chart-praktik-tipe" aria-label="Jenis grafik praktik">
-            <option value="bar">Bar</option>
-            <option value="line" selected>Line</option>
-          </select>
-        </label>
-        <button class="btn sec" id="btn-update-grafik" type="button">Perbarui Grafik</button>
-      </div>
-      <div class="chart-wrap" id="chart-praktik-area"></div>
-      <h4>Interpretasi Studi Kasus</h4>
-      <textarea class="reflect" id="interpretasi-praktik" aria-label="Interpretasi studi kasus" style="min-height:80px" placeholder="Tuliskan 2 kalimat: 1) Bulan mana kunjungan tertinggi dan terendah? 2) Apa yang mungkin menjadi penyebabnya?"></textarea>
+    <!-- TUGAS LAB -->
+    <section class="seg" id="seg-praktik" data-judul="Tugas Lab: Laporan Kunjungan Harian" data-min="25">
       <div class="tugas-lab">
         <h4>Tugas Lab: Laporan Kunjungan Harian dengan Grafik di Excel Nyata</h4>
         <p><strong>Kasus:</strong> bagian administrasi RS Sehat Citra (fiktif) diminta membuat laporan kunjungan <strong>harian selama November 2026</strong> (30 hari) untuk rapat direksi. Data mentah sudah ada. Selesaikan seluruh tahap di bawah ini.</p>
@@ -654,22 +648,6 @@ function buatMinisheet(container,baris,kolom,selData,tantangan,storeKey){
   return {inputs,hitung,raw};
 }
 
-/* ===== INTI 1: MAX MIN ===== */
-const BULAN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-const DATA_KUNJUNGAN=[312,298,345,367,289,401,356,412,378,445,398,421];
-function initInti1(){
-  const sel={A1:"Bulan",B1:"Kunjungan",C1:"Keterangan"};
-  BULAN.forEach((b,i)=>{sel["A"+(i+2)]=b;sel["B"+(i+2)]=String(DATA_KUNJUNGAN[i]);});
-  sel["A14"]="Tertinggi";sel["A15"]="Terendah";sel["A16"]="Rata-rata";
-  
-  const tantangan=[
-    {teks:"B14 = kunjungan rawat jalan tertinggi",sel:"B14",nilai:445,wajibRumus:true},
-    {teks:"B15 = kunjungan rawat jalan terendah",sel:"B15",nilai:289,wajibRumus:true},
-    {teks:"B16 = rata-rata kunjungan rawat jalan per bulan",sel:"B16",nilai:DATA_KUNJUNGAN.reduce((a,b)=>a+b,0)/12,wajibRumus:true}
-  ];
-  buatMinisheet(document.getElementById("ms-inti1"),17,3,sel,tantangan,"ms-inti1");
-}
-
 /* ===== INTI 2: QUIZ GRAFIK ===== */
 function initQuizGrafik(){
   const soal=[
@@ -725,57 +703,6 @@ function initInti3(){
   draw();
 }
 
-/* ===== INTI 4: BOR ===== */
-function initInti4(){
-  const sel={A1:"Bulan",B1:"BOR (%)",A2:"Januari",B2:"72",A3:"Februari",B3:"68",A4:"Maret",B4:"75",A5:"April",B5:"81",A6:"Mei",B6:"79",A7:"Juni",B7:"83",A8:"Rata-rata BOR"};
-  const tantangan=[{teks:"B8 = rata-rata BOR enam bulan",sel:"B8",nilai:(72+68+75+81+79+83)/6,wajibRumus:true}];
-  buatMinisheet(document.getElementById("ms-inti4"),9,2,sel,tantangan,"ms-inti4");
-  // Interpretasi
-  const ta=document.getElementById("interpretasi-ta");
-  ta.value=store.get("interpretasi","");
-  ta.addEventListener("input",()=>store.set("interpretasi",ta.value));
-}
-
-/* ===== PRAKTIK: STUDI KASUS ===== */
-const BDATA={
-  rj:[312,298,345,367,289,401,356,412,378,445,398,421],
-  ri:[87,79,92,101,74,115,98,122,109,131,118,127],
-  igd:[43,38,47,52,35,61,54,67,59,73,65,70]
-};
-function initPraktik(){
-  const sel={A1:"Bulan",B1:"Rawat Jalan",C1:"Rawat Inap",D1:"IGD",E1:"Total"};
-  BULAN.forEach((b,i)=>{
-    sel["A"+(i+2)]=b;
-    sel["B"+(i+2)]=String(BDATA.rj[i]);
-    sel["C"+(i+2)]=String(BDATA.ri[i]);
-    sel["D"+(i+2)]=String(BDATA.igd[i]);
-  });
-  sel["A14"]="Tertinggi";sel["A15"]="Rata-rata";
-  const totBenar=BULAN.map((_,i)=>BDATA.rj[i]+BDATA.ri[i]+BDATA.igd[i]);
-  const maxTot=Math.max(...totBenar),avgTot=totBenar.reduce((a,b)=>a+b,0)/12;
-  const tantangan=[
-    {teks:"E2 = total kunjungan bulan Januari",sel:"E2",nilai:totBenar[0],wajibRumus:true},
-    {teks:"E14 = total kunjungan tertinggi",sel:"E14",nilai:maxTot,wajibRumus:true},
-    {teks:"E15 = rata-rata total kunjungan per bulan",sel:"E15",nilai:avgTot,wajibRumus:true}
-  ];
-  const ms=buatMinisheet(document.getElementById("ms-praktik"),16,5,sel,tantangan,"ms-praktik");
-  // Grafik praktik
-  const chartArea=document.getElementById("chart-praktik-area");
-  const tipeEl=document.getElementById("chart-praktik-tipe");
-  function drawPraktik(){
-    chartArea.textContent="";
-    const vals=BULAN.map((_,i)=>{const id="E"+(i+2);const v=ms.hitung(id);return typeof v==="number"?v:totBenar[i];});
-    chartArea.append(gambarGrafik(tipeEl.value,BULAN,vals,"Total Kunjungan RS Sehat Citra 2026"));
-  }
-  document.getElementById("btn-update-grafik").addEventListener("click",drawPraktik);
-  tipeEl.addEventListener("change",drawPraktik);
-  drawPraktik();
-  // Interpretasi
-  const ta=document.getElementById("interpretasi-praktik");
-  ta.value=store.get("interpretasi-praktik","");
-  ta.addEventListener("input",()=>store.set("interpretasi-praktik",ta.value));
-}
-
 /* REFLEKSI */
 function initRefleksi(){
   const ta=document.getElementById("refleksi-ta");if(!ta)return;
@@ -801,7 +728,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("hero-cpmk").textContent=KONFIG.cpmk;
   KONFIG.tujuan.forEach(t=>document.getElementById("hero-tujuan").append(h("li",{},t)));
   $$("[data-widget]").forEach(el=>{const fn=W[el.dataset.widget];if(!fn)return;try{fn(el);}catch(e){el.append(h("p",{class:"err"},"Widget gagal: "+e.message));}});
-  initInti1();initQuizGrafik();initInti3();initInti4();initPraktik();initRefleksi();
+  initQuizGrafik();initInti3();initRefleksi();
   initSegmen();
   window.addEventListener("beforeprint",()=>$$("details").forEach(x=>x.setAttribute("open","")));
 });
