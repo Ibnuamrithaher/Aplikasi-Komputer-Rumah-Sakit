@@ -22,11 +22,11 @@ Nama file mengikuti nomor minggu pada RPS. Minggu 8 (UTS) dan 16 (UAS) tidak dib
 | pertemuan-06.html | 6 | Word lanjutan: halaman, caption, daftar isi, section break, nomor halaman |
 | pertemuan-07.html | 7 | Excel dasar |
 | pertemuan-09.html | 9 | Excel lanjutan (grafik & statistik) |
-| pertemuan-10.html | 10 | PowerPoint (desain slide, data storytelling, dasbor; gabungan dasar dan lanjutan) |
-| pertemuan-11.html | 11 | Integrasi Office bagian 1 (OLE, Word-Excel) |
-| pertemuan-12.html | 12 | Integrasi Office bagian 2 (Excel-PowerPoint) |
-| pertemuan-13.html | 13 | Email resmi RS |
-| pertemuan-14.html | 14 | Cloud storage & kolaborasi dokumen |
+| pertemuan-10.html | 10 | Excel: fungsi logika (IF, COUNTIF, SUMIF), lookup (VLOOKUP/XLOOKUP), Sort & Filter, Conditional Formatting, PivotTable |
+| pertemuan-11.html | 11 | PowerPoint (desain slide, data storytelling, dasbor; gabungan dasar dan lanjutan) |
+| pertemuan-12.html | 12 | Integrasi Office bagian 1 (OLE, Word-Excel) |
+| pertemuan-13.html | 13 | Integrasi Office bagian 2 (Excel-PowerPoint) |
+| pertemuan-14.html | 14 | Email resmi RS dan cloud storage & kolaborasi (gabungan) |
 | pertemuan-15.html | 15 | Mini project terpadu |
 
 Tambahan: `index.html` (menu daftar 14 pertemuan, dibuat terakhir) dan `_template.html` (lihat Fase 0).
@@ -165,7 +165,10 @@ Setiap spesifikasi memuat: segmen inti (widget) dan segmen praktik. Pre/post-tes
 - Inti 3: Pembuat grafik: tabel data editable memperbarui bar/line/pie langsung.
 - Praktik: Studi kasus kunjungan 12 bulan: hitung MAX/MIN/AVERAGE, pilih grafik yang tepat, tulis satu kalimat interpretasi. Tugas Lab: laporan ringkasan biaya operasional dengan grafik di Excel.
 
-### P10 — PowerPoint (gabungan dasar dan lanjutan)
+### P10 — Excel: Logika, Lookup, dan PivotTable
+- Materi: IF, COUNTIF/SUMIF, VLOOKUP/XLOOKUP, Sort & Filter, Conditional Formatting, PivotTable dengan data RS fiktif. Langkah memakai tangkapan layar Excel asli bernomor.
+
+### P11 — PowerPoint (gabungan dasar dan lanjutan)
 Bagian dasar:
 - Inti 1: Prinsip desain slide formal (geser "sebelum/sesudah" slide jelek vs baik).
 - Inti 2: Pemeriksa kontras warna (pilih warna teks/latar, hitung rasio kontras, beri label Lulus/Gagal AA).
@@ -180,25 +183,26 @@ Bagian lanjutan:
 - Inti 4: Record Slide Show dan Rehearse Timings (simulasi timer latihan).
 - Praktik: Dasbor indikator mutu: mahasiswa memilih 4 indikator dan tipe visual, melihat pratinjau dasbor. Tugas Lab: dasbor presentasi interaktif capaian indikator mutu RS di PowerPoint.
 
-### P11 — Integrasi Office Bagian 1 (OLE)
+### P12 — Integrasi Office Bagian 1 (OLE)
 - Inti 1: Konsep OLE (analogi "salin" vs "tautan" vs "tanam").
 - Inti 2: Simulator Link vs Embed vs Paste: panel kiri tabel Excel editable, panel kanan dokumen Word; ubah data lalu lihat mana yang ikut berubah (Link ya, Embed tidak, Paste biasa tidak).
 - Inti 3: `sortlist` langkah Paste Special → Paste Link.
 - Praktik: Permainan pemecahan masalah "link putus" (file dipindah/diganti nama, pilih solusi benar). Tugas Lab: laporan bulanan RS di Word dengan tabel dan grafik tertaut ke Excel; uji dengan mengubah data.
 
-### P12 — Integrasi Office Bagian 2
-- Inti 1: Menyisipkan grafik Excel ke slide (dua cara: embed vs link) dengan simulator mirip P11 tapi bergrafik.
+### P13 — Integrasi Office Bagian 2
+- Inti 1: Menyisipkan grafik Excel ke slide (dua cara: embed vs link) dengan simulator mirip P12 tapi bergrafik.
 - Inti 2: Strategi penyajian data kuantitatif di rapat (kuis: pesan apa → grafik apa).
 - Inti 3: Simulasi pembaruan data saat rapat (ubah angka, grafik di slide ikut berubah, tombol "Update Link").
 - Praktik: Skenario rapat kerja RS: mahasiswa menyusun 3 slide dengan grafik pilihan, penilai otomatis, lalu Tugas Lab di PowerPoint-Excel nyata.
 
-### P13 — Email Resmi RS
+### P14 — Email Resmi RS dan Cloud & Kolaborasi (gabungan)
+Bagian email:
 - Inti 1: Etika dan format email dinas (anatomi email: subjek, salam, isi, penutup, tanda tangan).
 - Inti 2: To / CC / BCC (`dragmatch` skenario: siapa di kolom mana; peringatan kerahasiaan data pasien).
 - Inti 3: Subjek efektif (quiz perbaiki subjek buruk; pencarian kotak masuk simulasi).
 - Praktik: Penyusun email simulasi: form To/CC/BCC/Subjek/Isi/Lampiran, tombol Kirim memicu penilai otomatis (cek format, subjek, salam, lampiran disebut dalam isi, tidak ada data pasien terbuka). Tugas Lab: kirim surat rujukan resmi dari akun email simulasi.
 
-### P14 — Cloud & Kolaborasi
+Bagian cloud:
 - Inti 1: Cloud storage (Google Drive/OneDrive: apa, kelebihan, risiko).
 - Inti 2: Hak akses (Viewer/Commenter/Editor) dengan simulator berbagi: tambah orang, pilih peran, atur "siapa yang punya tautan"; tampil siapa bisa apa.
 - Inti 3: Struktur folder dan penamaan berkas (pembuat pohon folder; aturan penamaan).

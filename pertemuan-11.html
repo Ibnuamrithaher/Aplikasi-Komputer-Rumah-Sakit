@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pertemuan 11: Integrasi Office Bagian 1: OLE | Komputer Rumah Sakit</title>
+<title>Pertemuan 11: Microsoft PowerPoint: Desain Slide, Data Storytelling | Komputer Rumah Sakit</title>
 <style>
 :root{
-  --bg:#f6faf9;--surface:#fff;--ink:#12303a;--muted:#5b7480;--line:#d5e3e6;
-  --primary:#0b7285;--primary-ink:#fff;--primary-soft:#d3f0f4;
-  --accent:#e8590c;--ok:#2b8a3e;--ok-soft:#dff3e3;--warn:#e67700;--bad:#c92a2a;--bad-soft:#fbe1e1;
-  --c1:#0b7285;--c2:#e8590c;--c3:#7048e8;--c4:#2b8a3e;--c5:#c2255c;--c6:#f08c00;--c7:#1971c2;--c8:#5c940d;
-  --shadow:0 1px 2px rgba(18,48,58,.08),0 6px 18px rgba(18,48,58,.06);--r:12px;
+  --bg:#f6faf9; --surface:#ffffff; --ink:#12303a; --muted:#5b7480; --line:#d5e3e6;
+  --primary:#0b7285; --primary-ink:#ffffff; --primary-soft:#d3f0f4;
+  --accent:#e8590c; --ok:#2b8a3e; --ok-soft:#dff3e3; --warn:#e67700; --bad:#c92a2a; --bad-soft:#fbe1e1;
+  --c1:#0b7285; --c2:#e8590c; --c3:#7048e8; --c4:#2b8a3e; --c5:#c2255c; --c6:#f08c00; --c7:#1971c2; --c8:#5c940d;
+  --shadow:0 1px 2px rgba(18,48,58,.08),0 6px 18px rgba(18,48,58,.06);
+  --r:12px;
 }
-@media(prefers-color-scheme:dark){:root{
-  --bg:#0e1b20;--surface:#15272e;--ink:#e6f1f3;--muted:#9bb2ba;--line:#27414a;
-  --primary:#3bc0d6;--primary-ink:#06222a;--primary-soft:#14414b;
-  --accent:#ff922b;--ok:#69db7c;--ok-soft:#173a22;--warn:#ffc078;--bad:#ff8787;--bad-soft:#4a1d1d;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
-}}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1b20; --surface:#15272e; --ink:#e6f1f3; --muted:#9bb2ba; --line:#27414a;
+    --primary:#3bc0d6; --primary-ink:#06222a; --primary-soft:#14414b;
+    --accent:#ff922b; --ok:#69db7c; --ok-soft:#173a22; --warn:#ffc078; --bad:#ff8787; --bad-soft:#4a1d1d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  }
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:light dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
@@ -53,7 +56,7 @@ main{min-width:0}
 .hero h2{margin:10px 0 6px;font-size:1.9rem;line-height:1.2}
 .hero p{margin:6px 0;opacity:.95}
 .hero ul{margin:8px 0 0;padding-left:20px}
-@media(prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#0e5560,#12707f)}}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(135deg,#0e5560,#12707f)}}
 .seg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:90px}
 .seg-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .seg-head h3{margin:0;font-size:1.3rem;flex:1 1 240px;line-height:1.3}
@@ -66,7 +69,7 @@ h4{margin:18px 0 6px;font-size:1.1rem}
 p{margin:8px 0}
 .cerita{border-left:5px solid var(--accent);background:var(--bg);padding:10px 16px;border-radius:0 8px 8px 0;font-style:italic}
 .note{background:var(--primary-soft);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95rem}
-.warn-box{background:var(--bad-soft);border-radius:8px;padding:10px 14px;margin:12px 0}
+.err{color:var(--bad);font-weight:700}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 table.data{border-collapse:collapse;width:100%;font-size:.95rem}
@@ -93,57 +96,130 @@ details>div,details>p{padding:8px 14px}
 .sl li.salah{border-color:var(--bad);background:var(--bad-soft)}
 .sl .txt{flex:1}
 .sl button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 10px}
-.checklist{list-style:none;padding:0;margin:8px 0}
-.checklist li{margin:4px 0}
-.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:4px 6px;border-radius:6px}
-.checklist input{width:20px;height:20px;margin-top:4px;flex:none}
-.checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
-.prog{height:12px;background:var(--primary-soft);border-radius:99px;overflow:hidden;margin:8px 0}
-.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tablist button{border:0;background:none;padding:8px 16px;border-radius:8px 8px 0 0;font-weight:600;color:var(--muted)}
+.tablist button[aria-selected="true"]{background:var(--primary-soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--primary)}
+.tabpanel{padding:14px 4px}
+.tabpanel[hidden]{display:none}
 textarea.reflect{width:100%;min-height:100px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface)}
 .banding{display:grid;gap:8px;max-width:520px}
 .banding .row{display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center}
 .banding .track{height:18px;background:var(--primary-soft);border-radius:99px;overflow:hidden}
 .banding .track i{display:block;height:100%;background:var(--primary);width:0;transition:width .4s}
 .banding .row.post .track i{background:var(--ok)}
-/* OLE simulator */
-.ole-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
-.ole-panel{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:10px}
-.ole-panel.linked{border-color:var(--ok)}
-.ole-panel.embedded{border-color:var(--warn)}
-.ole-panel.paste{border-color:var(--muted)}
-.ole-panel h5{margin:0 0 8px;font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:6px}
-.ole-panel table{width:100%;border-collapse:collapse;font-size:.82rem}
-.ole-panel td{border:1px solid var(--line);padding:3px 6px}
-.ole-panel td:first-child{background:var(--primary-soft);font-weight:600}
-.ole-panel input[type=text]{width:100%;border:1px solid var(--line);border-radius:4px;padding:2px 6px;background:var(--surface);font-size:.85rem}
-.badge-status{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.75rem;font-weight:700}
-.badge-status.ok{background:var(--ok-soft);color:var(--ok)}
-.badge-status.bad{background:var(--bad-soft);color:var(--bad)}
-/* Diagnosa link */
-.diagnosa-card{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--bg);overflow:hidden}
-.diagnosa-error{background:#1e1e2e;color:#f8f8f2;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;border-radius:6px;margin:10px 14px}
-.diagnosa-opsi{padding:8px 14px;display:flex;flex-direction:column;gap:6px}
-.diagnosa-opsi label{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--surface)}
-.diagnosa-opsi label:hover{background:var(--primary-soft)}
-.diagnosa-opsi label.benar{background:var(--ok-soft);border-color:var(--ok)}
-.diagnosa-opsi label.salah{background:var(--bad-soft);border-color:var(--bad)}
-/* Praktik OLE */
-.praktik-sheet{overflow-x:auto;margin:10px 0}
-.praktik-sheet table{border-collapse:collapse;font-size:.9rem;min-width:500px}
-.praktik-sheet th{background:var(--primary-soft);border:1px solid var(--line);padding:5px 10px;text-align:left}
-.praktik-sheet td{border:1px solid var(--line);padding:4px 8px}
-.praktik-sheet td input{width:100%;border:0;background:transparent;padding:2px 4px;font-size:.9rem}
-.word-doc{border:2px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;color:#1a1a1a;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-@media(prefers-color-scheme:dark){.word-doc{background:#1e2a30;color:#e6f1f3}}
-.word-doc h5{margin:0 0 8px;font-size:.9rem;font-weight:700;color:var(--primary);border-bottom:1px solid var(--line);padding-bottom:6px}
-.word-doc table{width:100%;border-collapse:collapse;font-size:.85rem}
-.word-doc td,.word-doc th{border:1px solid var(--line);padding:3px 8px}
-.word-doc th{background:var(--primary-soft)}
-.praktik-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px}nav.agenda{position:static;max-height:none}nav.agenda .list{display:flex;flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{:root{--bg:#fff;--surface:#fff;--ink:#000;--line:#999;--muted:#333}body{font-size:12pt}.top,nav.agenda,.wrap{display:block;padding:0}.seg,.hero{box-shadow:none;break-inside:avoid-page;border:1px solid #999}.hero{background:#fff;color:#000}}
+.prog{height:12px;background:var(--primary-soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+/* Custom P11 */
+.story-toggle-bar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.story-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.story-panel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.story-panel h5{margin:0 0 8px;font-size:1rem}
+.story-panel.raw h5{color:var(--muted)}
+.story-panel.narasi h5{color:var(--primary)}
+.hilite{background:#ffd43b;color:#000;padding:1px 4px;border-radius:3px;font-weight:600}
+.hilite.bad{background:var(--bad-soft);color:var(--bad)}
+.hilite.ok{background:var(--ok-soft);color:var(--ok)}
+.principles{counter-reset:pr;list-style:none;padding:0}
+.principles li{counter-increment:pr;padding:8px 12px 8px 48px;position:relative;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.principles li::before{content:counter(pr);position:absolute;left:12px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;line-height:24px;text-align:center}
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:12px 0}
+.ind-card{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:16px;text-align:center;transition:border-color .25s}
+.ind-card .val{font-size:2rem;font-weight:700;line-height:1.1;color:var(--primary)}
+.ind-card .lbl{font-size:.85rem;color:var(--muted);margin:4px 0}
+.ind-card .rumus{font-size:.78rem;font-family:ui-monospace,Consolas,monospace;color:var(--muted);background:var(--primary-soft);padding:3px 8px;border-radius:4px;display:inline-block;margin:6px 0}
+.ind-card .status{font-size:.85rem;font-weight:700;margin-top:6px;padding:3px 10px;border-radius:99px;display:inline-block}
+.ind-card.ok{border-color:var(--ok)}.ind-card.ok .val{color:var(--ok)}.ind-card.ok .status{background:var(--ok-soft);color:var(--ok)}
+.ind-card.warn{border-color:var(--warn)}.ind-card.warn .val{color:var(--warn)}.ind-card.warn .status{background:#fff3e0;color:var(--warn)}
+.ind-card.bad{border-color:var(--bad)}.ind-card.bad .val{color:var(--bad)}.ind-card.bad .status{background:var(--bad-soft);color:var(--bad)}
+.calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.calc-field{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.calc-field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+.calc-field input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--surface);font-size:1rem}
+.minideck{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.deck-nav{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--primary-soft);flex-wrap:wrap}
+.deck-nav .jump-btns{display:flex;gap:4px;flex-wrap:wrap}
+.deck-nav .jump-btns button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-weight:700}
+.deck-nav .jump-btns button.aktif{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.slide-area{padding:20px 24px;min-height:200px}
+.slide-frame{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;min-height:180px}
+.slide-frame h4{margin:0 0 10px;color:var(--primary)}
+.slide-frame .slide-num{font-size:.8rem;color:var(--muted);float:right}
+.rehear-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.rehear-table th,.rehear-table td{border:1px solid var(--line);padding:7px 12px;text-align:center}
+.rehear-table th{background:var(--primary-soft)}
+.rehear-table td.aktif-row{background:var(--primary-soft);font-weight:700}
+.rehear-table td.over{color:var(--bad);font-weight:700}
+.rehear-table td.ok{color:var(--ok)}
+.dash-builder{display:grid;grid-template-columns:280px 1fr;gap:20px}
+.dash-picker{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.dash-picker h5{margin:0 0 10px;font-size:1rem}
+.dash-picker label{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.dash-picker label:hover{background:var(--primary-soft)}
+.dash-picker input[type=checkbox]{width:18px;height:18px}
+.dash-preview{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dash-panel .big-num{font-size:2.4rem;font-weight:700;color:var(--primary)}
+.dash-panel .panel-label{font-size:.85rem;color:var(--muted);margin-top:4px}
+.gauge-wrap{position:relative;width:100px;height:54px;overflow:hidden;margin:0 auto 6px}
+.gauge-wrap svg{width:100%;height:100%}
+/* Dari PowerPoint Dasar */
+/* Slide preview */
+.slide-16-9{aspect-ratio:16/9;border:2px solid #bbb;border-radius:8px;overflow:hidden;position:relative;box-shadow:var(--shadow);max-width:560px}
+.slide-buruk{background:#dd0000;color:#000;padding:16px;font-size:8.5px;line-height:1.3}
+.slide-buruk .judul{font-size:12px;font-family:Impact,sans-serif}
+.slide-buruk .isi{font-family:Arial,sans-serif}
+.slide-baik{background:#fff;color:#12303a;padding:20px 24px;display:flex;flex-direction:column;justify-content:center}
+.slide-baik .judul{font-size:22px;font-weight:700;color:#0b7285;margin-bottom:10px;border-bottom:3px solid #0b7285;padding-bottom:6px}
+.slide-baik .poin{font-size:14px;line-height:1.7;list-style:disc;padding-left:18px}
+.slide-panel-label{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+/* Contrast checker */
+.contrast-wrap{max-width:480px}
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.color-row label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.color-row input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:2px}
+.contrast-result{font-size:1.2rem;font-weight:700;margin:8px 0}
+.contrast-badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
+.contrast-badge.pass{background:var(--ok-soft);color:var(--ok)}.contrast-badge.fail{background:var(--bad-soft);color:var(--bad)}
+.contrast-preview{padding:14px 18px;border-radius:8px;font-size:1rem;margin:10px 0;border:1px solid var(--line)}
+.preset-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* Aturan teks */
+.slide-teks-demo{aspect-ratio:16/9;border:2px solid #bbb;border-radius:8px;overflow:hidden;max-width:480px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px;background:var(--slidekulit,#ffffff);color:var(--slideteks,#111);position:relative}
+.slide-teks-demo .judul-demo{font-weight:700;line-height:1.2;color:var(--slideteks,#111)}
+.aturan-warn{background:var(--bad-soft);border-left:4px solid var(--bad);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.9rem;margin:6px 0;display:none}
+.aturan-warn.vis{display:block}
+/* Quiz animasi */
+.anim-soal{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--bg)}
+.anim-soal p{margin:0 0 8px;font-weight:700}
+.anim-btns{display:flex;gap:8px}
+.anim-btn{border:2px solid var(--line);border-radius:8px;padding:8px 16px;background:var(--surface);cursor:pointer;font-size:.9rem;transition:border-color .15s}
+.anim-btn:hover{border-color:var(--primary)}
+.anim-btn.membantu{border-color:var(--ok);background:var(--ok-soft)}
+.anim-btn.mengganggu{border-color:var(--bad);background:var(--bad-soft)}
+.anim-fb{font-size:.9rem;color:var(--muted);margin-top:4px}
+/* Slide editor */
+.layout-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.lk{border:2px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center;cursor:pointer;font-size:.85rem;background:var(--bg)}
+.lk:hover{border-color:var(--primary)}.lk.aktif{border-color:var(--primary);background:var(--primary-soft);font-weight:700}
+.editor-form{display:grid;gap:8px}
+.editor-form label{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:start;font-size:.9rem}
+.editor-form input,.editor-form textarea{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--surface);width:100%}
+.penilai{display:grid;gap:6px;margin-top:10px;font-size:.9rem}
+.penilai-baris{display:grid;grid-template-columns:1fr 80px;align-items:center;gap:8px}
+.penilai-badge{font-weight:700;text-align:right}
+.penilai-badge.ok{color:var(--ok)}.penilai-badge.no{color:var(--bad)}
+.slide-editor-preview{aspect-ratio:16/9;border:2px solid #bbb;border-radius:8px;overflow:hidden;max-width:540px;padding:18px 24px;display:flex;flex-direction:column;justify-content:center;margin:12px 0;box-shadow:var(--shadow)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px}nav.agenda{position:static;max-height:none}nav.agenda .list{display:flex;flex-wrap:wrap}.story-panels{grid-template-columns:1fr}.dash-builder{grid-template-columns:1fr}}
+@media(max-width:600px){.ind-grid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--ink:#000;--line:#999;--muted:#333}
+  body{font-size:12pt}
+  .top,nav.agenda,.seg-foot,.btn,.skip{display:none!important}
+  .wrap{display:block;padding:0}
+  .seg,.hero{box-shadow:none;break-inside:avoid-page;border:1px solid #999}
+  .hero{background:#fff;color:#000}
+  .tabpanel[hidden]{display:block!important}
+}
 
 /* Tanpa sidebar agenda, dengan layar penuh */
 nav.agenda{display:none!important}
@@ -155,7 +231,7 @@ nav.agenda{display:none!important}
 <body>
 <a class="skip" href="#konten">Lewati ke konten</a>
 <header class="top">
-  <h1><span id="hdr-judul">Integrasi Office Bagian 1: OLE</span><small id="hdr-sub">Komputer Rumah Sakit · Pertemuan 11</small></h1>
+  <h1><span id="hdr-judul">Memuat…</span><small id="hdr-sub">Komputer Rumah Sakit</small></h1>
   <button class="btn sec" type="button" id="btn-layar-penuh" aria-pressed="false">Layar penuh</button> <button class="btn" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
 </header>
 <div class="wrap">
@@ -165,494 +241,918 @@ nav.agenda{display:none!important}
   </nav>
   <main id="konten">
     <div class="hero">
-      <span class="kode" id="hero-kode">Pertemuan 11 · CPMK-5</span>
-      <h2 id="hero-judul">Integrasi Office Bagian 1: Object Linking &amp; Embedding</h2>
-      <p id="hero-cpmk">CPMK-5: Mampu mengintegrasikan data secara dinamis antar-aplikasi perkantoran untuk keperluan pelaporan manajemen RS.</p>
+      <span class="kode" id="hero-kode"></span>
+      <h2 id="hero-judul"></h2>
+      <p id="hero-cpmk"></p>
       <ul id="hero-tujuan"></ul>
     </div>
 
-    <!-- ============ PEMBUKA ============ -->
-    <section class="seg" id="seg-pembuka" data-judul="Pembuka" data-min="5">
-      <p class="cerita">Wahyu Nugroho, staf administrasi RS Bhakti Medika, setiap bulan harus menyiapkan lima dokumen Word berbeda: laporan direktur, laporan keuangan, laporan mutu, laporan poli, dan surat ke dinas. Semuanya memuat tabel kunjungan pasien yang sama, ia selalu <em>copy-paste</em> dari Excel ke setiap dokumen. Minggu ini data kunjungan bulan Januari dikoreksi oleh HIS. Wahyu harus membuka kelima dokumen satu per satu dan memperbarui tabelnya secara manual. Dua jam waktu terbuang hanya untuk update data yang sama.</p>
-      <p>Solusinya ada di fitur yang sudah lama tersedia di Microsoft Office: <strong>OLE: Object Linking and Embedding</strong>. Jika Wahyu menggunakan <em>Paste Link</em> dari awal, cukup satu kali ubah data di Excel, kelima dokumen Word langsung sinkron otomatis.</p>
-      <p class="note"><strong>Tujuan hari ini:</strong> Memahami perbedaan Paste Biasa, Embed, dan Link, serta kapan menggunakan masing-masing di lingkungan RS.</p>
-    </section>
-
-    <!-- ============ PRE-TEST ============ -->
     <section class="seg" id="seg-pre" data-judul="Pre-test" data-min="10">
-      <p>Jawab dulu tanpa takut salah. Ini hanya untuk melihat titik awal kalian sebelum materi dimulai.</p>
+      <p>Jawab 5 soal ini jujur, tidak ada penalti. Ini hanya melihat titik awal kalian.</p>
       <div data-widget="quiz" data-src="quiz-pre" data-role="pre" class="quiz"></div>
       <script type="application/json" id="quiz-pre">
-      {"judul":"Pre-test","soal":[
-        {"q":"OLE adalah singkatan dari …","opsi":["Object Layout Edit","Object Linking and Embedding","Output Link Execution","Open Link Extension"],"benar":1,"jelas":"OLE = Object Linking and Embedding, teknologi Microsoft untuk integrasi antar-aplikasi."},
-        {"q":"Paste Link berbeda dari Paste biasa karena …","opsi":["Lebih cepat dieksekusi","Data terhubung ke sumber asli","Mengubah format teks","Menghapus data asli"],"benar":1,"jelas":"Paste Link menciptakan tautan ke file sumber. Perubahan di sumber otomatis tercermin di dokumen tujuan."},
-        {"q":"Jika file Excel sumber dipindah ke folder lain setelah Paste Link dibuat, link akan …","opsi":["Tetap berfungsi normal","Putus / broken link","Otomatis update sendiri","Terhapus dari Word"],"benar":1,"jelas":"Link menyimpan path absolut ke file sumber. Jika lokasi berubah, link tidak lagi menemukan file tersebut."},
-        {"q":"Embed berbeda dari Link karena …","opsi":["Data tidak disalin ke file tujuan","Data disalin mandiri ke dalam file tujuan","Ukuran file lebih kecil","Hanya bisa untuk gambar"],"benar":1,"jelas":"Embed menyisipkan salinan objek ke dalam file tujuan. Tidak terhubung ke file sumber."},
-        {"q":"Tab di Microsoft Word untuk mengakses Paste Special adalah …","opsi":["Tab Home","Tab Insert","Tab Mailings","Tab File"],"benar":0,"jelas":"Paste Special ada di tab Home → grup Clipboard → tanda panah di bawah tombol Paste → Paste Special."}
+      {"judul":"Pre-test Pertemuan 11","soal":[
+        {"q":"Font minimum yang aman dibaca dari jarak 3 meter pada proyektor adalah:","opsi":["8 pt","12 pt","18 pt","24 pt"],"benar":3,"jelas":"Aturan umum presentasi: minimal 24 pt untuk isi, 36 pt atau lebih untuk judul. Di bawah 18 pt tidak terbaca dari kursi belakang."},
+        {"q":"Rasio kontras WCAG AA minimum untuk teks normal adalah:","opsi":["2:1","3:1","4,5:1","7:1"],"benar":2,"jelas":"WCAG AA mensyaratkan rasio kontras minimal 4,5:1 untuk teks normal (di bawah 18 pt) agar dapat dibaca penderita gangguan penglihatan."},
+        {"q":"Rumus BOR (Bed Occupancy Rate) yang benar adalah …","opsi":["(Pasien Keluar ÷ Tempat Tidur) × 100%","(Hari Perawatan ÷ (TT × Hari Periode)) × 100%","Hari Perawatan ÷ Pasien Keluar","(TT × Hari Periode) ÷ Pasien Keluar"],"benar":1,"jelas":"BOR mengukur persentase TT terpakai = HP ÷ (TT × Periode) × 100%."},
+        {"q":"'Data storytelling' dalam presentasi RS bertujuan …","opsi":["Menyembunyikan data negatif","Menambah slide sebanyak-banyaknya","Mengubah angka menjadi narasi yang mendorong keputusan","Menghapus grafik agar lebih ringkas"],"benar":2,"jelas":"Data storytelling menyajikan angka dengan konteks, narasi, dan visual yang memudahkan keputusan."},
+        {"q":"Fitur PowerPoint untuk navigasi non-linear (lompat ke slide mana saja) adalah …","opsi":["Slide Sorter","Presenter View","Action Button / Hyperlink","Rehearse Timings"],"benar":2,"jelas":"Action Button dan Hyperlink memungkinkan lompat ke slide mana pun tanpa urutan linear."}
       ]}
       </script>
     </section>
 
-    <!-- ============ INTI 1: ANALOGI OLE ============ -->
-    <section class="seg" id="seg-inti1" data-judul="Analogi OLE" data-min="10">
-      <p>Sebelum masuk ke langkah teknis, pahami konsep OLE melalui tiga analogi yang mudah diingat.</p>
-      <details open>
-        <summary>📷 Paste Biasa = Foto Cetak</summary>
-        <div>
-          <p>Saat Anda mencetak foto dari HP, foto itu berdiri sendiri. Jika foto asli di HP diedit atau dihapus, foto cetakan tidak berubah sama sekali.</p>
-          <p><strong>Di RS:</strong> Anda meng-<em>copy</em> tabel kunjungan dari Excel dan mem-<em>paste</em> biasa ke Word. Hasilnya adalah <strong>salinan statis</strong>: data di Word tidak pernah berubah meski Excel diperbarui.</p>
-          <table class="data" style="margin-top:8px">
-            <tr><th>Kelebihan</th><td>Cepat, mudah, tidak bergantung file lain</td></tr>
-            <tr><th>Kekurangan</th><td>Harus update manual di setiap dokumen</td></tr>
-            <tr><th>Kapan pakai</th><td>Dokumen final/arsip yang tidak akan diubah lagi. Data "snapshot" bulan tertentu</td></tr>
-          </table>
+    <section class="seg" id="seg-dasar1" data-judul="Prinsip Desain Slide: Buruk vs Baik" data-min="7">
+      <p>Bandingkan dua versi slide presentasi laporan kunjungan RS. Klik "Bandingkan" untuk toggle.</p>
+      <div class="grid2">
+        <div id="panel-buruk">
+          <div class="slide-panel-label">Versi: Buruk</div>
+          <div class="slide-16-9 slide-buruk">
+            <div class="judul">LAPORAN KUNJUNGAN PASIEN BULANAN RS SEHAT CITRA - NOVEMBER 2026</div>
+            <div class="isi">
+              • Total kunjungan: 1.254 pasien<br>
+              • Poli Umum: 312 pasien (tertinggi)<br>
+              • Poli Gigi: 189 pasien<br>
+              • Poli Anak: 145 pasien<br>
+              • Poli THT: 98 pasien<br>
+              • Poli Jantung: 87 pasien<br>
+              • Poli Kandungan: 112 pasien<br>
+              • Poli Mata: 76 pasien<br>
+              • Poli Bedah: 65 pasien<br>
+              • IGD: 170 pasien<br>
+              • BPJS: 65% dari total<br>
+              • Umum: 35% dari total<br>
+              • BOR bulan ini: 78%<br>
+              • Target BOR: 80%<br>
+              • Catatan: perlu penambahan tenaga medis poli umum karena antrian rata-rata 45 menit
+            </div>
+          </div>
         </div>
-      </details>
-      <details>
-        <summary>📱 Embed = Foto di HP (Mandiri)</summary>
-        <div>
-          <p>Foto di HP Anda bisa diedit langsung di dalam HP. Jika Anda mengirim foto itu ke HP orang lain, mereka bisa melihat dan mengeditnya di sana tanpa perlu HP Anda.</p>
-          <p><strong>Di RS:</strong> Embed menyisipkan <strong>objek Excel lengkap</strong> ke dalam file Word. Anda bisa double-click objek di Word untuk mengeditnya in-place dengan antarmuka Excel. File Word bisa dibuka di komputer mana pun tanpa memerlukan file Excel asli.</p>
-          <table class="data" style="margin-top:8px">
-            <tr><th>Kelebihan</th><td>Portable, file Word mandiri, bisa diedit in-place</td></tr>
-            <tr><th>Kekurangan</th><td>Ukuran file Word jauh lebih besar, tidak sinkron dengan sumber</td></tr>
-            <tr><th>Kapan pakai</th><td>Dokumen yang akan dikirim ke pihak lain tanpa menyertakan file Excel, presentasi offline</td></tr>
-          </table>
-        </div>
-      </details>
-      <details>
-        <summary>🔗 Paste Link = Shortcut / Bookmark</summary>
-        <div>
-          <p>Shortcut di desktop hanya menyimpan <em>alamat</em> program, bukan program itu sendiri. Klik shortcut → program aslinya berjalan. Pindahkan program → shortcut tidak bisa menemukan program lagi.</p>
-          <p><strong>Di RS:</strong> Paste Link menyisipkan <strong>tautan hidup</strong> ke file Excel. Setiap kali Word dibuka (atau klik kanan → Update Link), data terbaru dari Excel langsung ditampilkan.</p>
-          <table class="data" style="margin-top:8px">
-            <tr><th>Kelebihan</th><td>Selalu sinkron, satu update Excel = semua Word terperbarui</td></tr>
-            <tr><th>Kekurangan</th><td>File Excel harus ada dan di lokasi yang sama, link bisa putus</td></tr>
-            <tr><th>Kapan pakai</th><td>Laporan rutin (harian, mingguan, bulanan) yang sering diperbarui datanya</td></tr>
-          </table>
-          <p class="note">⚠ Simpan file Word dan Excel dalam <strong>satu folder yang sama</strong> agar link tidak putus saat dipindah ke komputer lain.</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- ============ INTI 2: SIMULATOR OLE ============ -->
-    <section class="seg" id="seg-inti2" data-judul="Simulator Link vs Embed vs Paste" data-min="10">
-      <p>Ubah data di panel <strong>Sumber (Excel)</strong> dan amati panel mana yang ikut berubah.</p>
-      <div id="ole-sim-area"></div>
-      <p style="margin-top:12px"><button class="btn" type="button" id="btn-ubah-sumber">Ubah Data Sumber</button> <button class="btn sec" type="button" id="btn-reset-sumber">Reset</button></p>
-      <div id="ole-edit-form" style="display:none;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px">
-        <p style="margin:0 0 8px"><strong>Edit nilai (pilih baris &amp; masukkan nilai baru):</strong></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <label>Baris: <select id="ole-row-sel" style="border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--surface)">
-            <option value="0">Poli Umum</option>
-            <option value="1">Poli Gigi</option>
-            <option value="2">Poli Anak</option>
-          </select></label>
-          <label>Nilai: <input type="number" id="ole-val-inp" value="400" style="width:90px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--surface)"></label>
-          <button class="btn" type="button" id="btn-ole-apply">Terapkan</button>
+        <div id="panel-baik">
+          <div class="slide-panel-label">Versi: Baik</div>
+          <div class="slide-16-9 slide-baik">
+            <div class="judul">Kunjungan Pasien: November 2026</div>
+            <ul class="poin">
+              <li>Total: <strong>1.254 pasien</strong></li>
+              <li>Poli Umum tertinggi: <strong>312 kunjungan</strong></li>
+              <li>BOR: <strong>78%</strong> (target 80%)</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="note" style="margin-top:12px">
-        <strong>Amati:</strong> Panel <em>Linked</em> berubah mengikuti sumber. Panel <em>Embedded</em> dan <em>Paste Biasa</em> tetap menampilkan data saat halaman pertama dimuat.
-      </div>
-    </section>
-
-    <!-- ============ INTI 3: SORTLIST PASTE SPECIAL ============ -->
-    <section class="seg" id="seg-inti3" data-judul="Langkah Paste Special" data-min="10">
-      <p>Urutkan 7 langkah membuat <strong>Paste Link</strong> dari Excel ke Word menggunakan tombol ▲ ▼. Setelah yakin, klik <em>Cek Urutan</em>.</p>
-      <div data-widget="sortlist" data-src="sl-paste" id="sl-paste-widget"></div>
-      <script type="application/json" id="sl-paste">
-      {"langkah":[
-        "Salin tabel di Excel (Ctrl+C)",
-        "Pindah ke dokumen Word",
-        "Klik Home → Paste → Paste Special",
-        "Pilih \"Microsoft Excel Worksheet Object\"",
-        "Centang opsi \"Paste Link\"",
-        "Klik OK, tabel tertaut muncul di Word",
-        "Simpan kedua file di folder yang sama agar link tidak putus"
-      ]}
-      </script>
-      <p class="note" style="margin-top:10px">💡 Langkah ke-7 sering dilupakan! Menyimpan kedua file dalam satu folder adalah kunci agar link tetap berfungsi saat file dipindahkan.</p>
-    </section>
-
-    <!-- ============ INTI 4: GAME DIAGNOSA LINK ============ -->
-    <section class="seg" id="seg-inti4" data-judul="Game Diagnosa Link Putus" data-min="10">
-      <p>Setiap skenario menampilkan "pesan error" seperti yang muncul di dokumen Word. Pilih solusi yang paling tepat dari tiga opsi.</p>
-      <div id="diagnosa-area"></div>
-      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button class="btn" type="button" id="btn-cek-diagnosa">Periksa Semua Jawaban</button>
-        <span class="quiz" id="skor-diagnosa" style="font-weight:700;font-size:1.05rem"></span>
-      </div>
-    </section>
-
-    <!-- ============ PRAKTIK ============ -->
-    <section class="seg" id="seg-praktik" data-judul="Praktik: Simulator Lengkap OLE" data-min="25">
-      <p>Lembar kerja di bawah menampilkan data operasional RS Sehat Citra. Amati bagaimana tiga jenis dokumen Word bereaksi saat data diubah.</p>
-      <h4>Spreadsheet Data RS Sehat Citra</h4>
-      <div class="praktik-sheet">
-        <table id="tbl-praktik">
-          <thead><tr><th>Poli</th><th>Kunjungan</th><th>Pendapatan</th><th>Pasien Baru</th></tr></thead>
-          <tbody id="praktik-body">
-            <tr><td>Poli Umum</td><td><input type="number" class="prak-cell" data-row="0" data-col="1" value="445"></td><td><input type="text" class="prak-cell" data-row="0" data-col="2" value="Rp 89 jt"></td><td><input type="number" class="prak-cell" data-row="0" data-col="3" value="120"></td></tr>
-            <tr><td>Poli Gigi</td><td><input type="number" class="prak-cell" data-row="1" data-col="1" value="187"></td><td><input type="text" class="prak-cell" data-row="1" data-col="2" value="Rp 42 jt"></td><td><input type="number" class="prak-cell" data-row="1" data-col="3" value="45"></td></tr>
-            <tr><td>Poli Anak</td><td><input type="number" class="prak-cell" data-row="2" data-col="1" value="312"></td><td><input type="text" class="prak-cell" data-row="2" data-col="2" value="Rp 67 jt"></td><td><input type="number" class="prak-cell" data-row="2" data-col="3" value="89"></td></tr>
-            <tr><td>Kandungan</td><td><input type="number" class="prak-cell" data-row="3" data-col="1" value="98"></td><td><input type="text" class="prak-cell" data-row="3" data-col="2" value="Rp 55 jt"></td><td><input type="number" class="prak-cell" data-row="3" data-col="3" value="23"></td></tr>
-            <tr><td>Poli THT</td><td><input type="number" class="prak-cell" data-row="4" data-col="1" value="134"></td><td><input type="text" class="prak-cell" data-row="4" data-col="2" value="Rp 29 jt"></td><td><input type="number" class="prak-cell" data-row="4" data-col="3" value="38"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><button class="btn accent" type="button" id="btn-update-gigi">Update Data Poli Gigi (Simulasi Koreksi HIS)</button></p>
-      <h4>Tiga Dokumen Word: Amati Perbedaannya</h4>
-      <div class="praktik-docs">
-        <div class="word-doc">
-          <h5>📄 Laporan Direktur (Linked)</h5>
-          <span class="badge-status ok" id="badge-linked">Terkini ✓</span>
-          <div id="doc-linked-table" style="margin-top:8px"></div>
-        </div>
-        <div class="word-doc">
-          <h5>📁 Laporan Arsip (Embedded)</h5>
-          <span class="badge-status bad" id="badge-embedded">Tidak Sinkron ✗</span>
-          <div id="doc-embedded-table" style="margin-top:8px"></div>
-          <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Data snapshot saat halaman dimuat. Double-click untuk edit (di Word nyata).</p>
-        </div>
-        <div class="word-doc">
-          <h5>📋 Surat Edaran (Paste Biasa)</h5>
-          <span class="badge-status bad" id="badge-paste">Tidak Sinkron ✗</span>
-          <div id="doc-paste-table" style="margin-top:8px"></div>
-          <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Teks statis, tidak pernah berubah.</p>
-        </div>
-      </div>
-      <h4>Kuis Pengamatan</h4>
-      <div data-widget="quiz" data-src="quiz-praktik" class="quiz"></div>
-      <script type="application/json" id="quiz-praktik">
-      {"judul":"Kuis Praktik","soal":[
-        {"q":"Setelah mengklik 'Update Data Poli Gigi', dokumen mana yang langsung berubah?","opsi":["Laporan Arsip (Embedded)","Laporan Direktur (Linked)","Surat Edaran (Paste Biasa)","Semua dokumen berubah"],"benar":1,"jelas":"Hanya dokumen Linked yang terhubung ke data sumber dan ikut berubah secara otomatis."},
-        {"q":"Dokumen mana yang paling cocok untuk arsip permanen bulan Januari yang tidak perlu diubah lagi?","opsi":["Laporan Direktur (Linked)","Laporan Arsip (Embedded)","Surat Edaran (Paste Biasa)","Tidak ada yang cocok"],"benar":1,"jelas":"Embedded cocok karena data tersimpan mandiri di dalam file, tidak bergantung pada file Excel asli."},
-        {"q":"Dokumen mana yang paling cocok untuk laporan harian yang datanya sering diperbarui?","opsi":["Laporan Arsip (Embedded)","Surat Edaran (Paste Biasa)","Laporan Direktur (Linked)","Semua sama saja"],"benar":2,"jelas":"Linked selalu sinkron dengan sumber. Ideal untuk laporan rutin yang datanya terus diperbarui."}
-      ]}
-      </script>
-      <div class="tugas-lab">
-        <h4>Tugas Lab: Word + Excel Nyata</h4>
-        <ol>
-          <li>Buat file Excel baru: <code>Kunjungan_RS.xlsx</code>. Isi tabel 3 poli × 3 bulan (data fiktif).</li>
-          <li>Buka Word baru: <code>Laporan_Bulanan.docx</code>. Gunakan <strong>Paste Special → Paste Link → Microsoft Excel Worksheet Object</strong>.</li>
-          <li>Simpan kedua file dalam <strong>satu folder</strong> yang sama.</li>
-          <li>Ubah satu angka di Excel, lalu buka Word dan klik kanan → <em>Update Link</em>. Verifikasi perubahan.</li>
-          <li>Buat dokumen kedua: <code>Laporan_Arsip.docx</code>. Gunakan <strong>Paste Special → Embed</strong>. Bandingkan ukuran kedua file.</li>
+      <p style="margin-top:12px"><button class="btn sec" id="btn-bandingkan" type="button">Bandingkan (Toggle Buruk/Baik)</button></p>
+      <div id="checklist-beda" style="margin-top:12px;display:none">
+        <h4>6 Perbedaan Utama</h4>
+        <ol style="font-size:.95rem">
+          <li>Font minimum: Buruk 8–10 pt &rarr; Baik 14–22 pt (terbaca dari 3 m)</li>
+          <li>Jumlah poin: Buruk 15 poin &rarr; Baik 3 poin (1 slide 1 fokus)</li>
+          <li>Warna latar: Buruk merah menyilaukan &rarr; Baik putih bersih</li>
+          <li>Konsistensi font: Buruk campuran Impact+Arial &rarr; Baik satu font sistem</li>
+          <li>Whitespace: Buruk penuh sesak &rarr; Baik ada ruang napas</li>
+          <li>Judul: Buruk panjang + kapital semua &rarr; Baik singkat dan informatif</li>
         </ol>
-        <p class="kriteria"><strong>Kriteria penilaian:</strong> 1) Link berfungsi dan ter-update, 2) Embed mandiri dapat dibuka tanpa Excel, 3) Kedua file tersimpan satu folder, 4) Laporan menggunakan data fiktif RS.</p>
       </div>
     </section>
 
-    <!-- ============ POST-TEST ============ -->
+    <section class="seg" id="seg-dasar2" data-judul="Kontras Warna Slide" data-min="6">
+      <p>Pilih warna teks dan warna latar. Rasio kontras dihitung otomatis menggunakan formula luminansi WCAG.</p>
+      <div class="contrast-wrap">
+        <div class="preset-btns">
+          <button class="btn sec" type="button" onclick="setPreset('#000000','#ffffff')">Hitam-Putih</button>
+          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#0b7285')">Putih-Biru RS</button>
+          <button class="btn sec" type="button" onclick="setPreset('#ffff00','#ffffff')">Kuning-Putih (gagal)</button>
+          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#444444')">Putih-Abu</button>
+        </div>
+        <div class="color-row">
+          <label>Warna Teks<input type="color" id="warna-teks" value="#000000" oninput="hitungKontras()"></label>
+          <label>Warna Latar<input type="color" id="warna-latar" value="#ffffff" oninput="hitungKontras()"></label>
+        </div>
+        <div class="contrast-result">Rasio kontras: <span id="rasio-val">21:1</span></div>
+        <span class="contrast-badge pass" id="badge-wcag">✓ AA Lulus (≥4,5:1)</span>
+        <div class="contrast-preview" id="contrast-preview" style="background:#ffffff;color:#000000">
+          Contoh Teks RS Sehat Citra, apakah ini terbaca dengan jelas?
+        </div>
+      </div>
+    </section>
+
+    <section class="seg" id="seg-dasar3" data-judul="Aturan Teks Slide" data-min="6">
+      <p>Atur jumlah kata dan ukuran font. Peringatan merah muncul jika melampaui batas standar.</p>
+      <div class="grid2">
+        <div>
+          <div style="margin-bottom:12px">
+            <label style="display:grid;grid-template-columns:160px 1fr 80px;gap:8px;align-items:center;font-size:.9rem">
+              Jumlah kata/slide
+              <input type="range" id="sl-kata" min="5" max="200" value="80" oninput="updateSlideTeks()">
+              <output id="out-kata">80</output>
+            </label>
+            <label style="display:grid;grid-template-columns:160px 1fr 80px;gap:8px;align-items:center;font-size:.9rem;margin-top:8px">
+              Ukuran font (pt)
+              <input type="range" id="sl-font" min="8" max="36" value="18" oninput="updateSlideTeks()">
+              <output id="out-font">18 pt</output>
+            </label>
+          </div>
+          <div class="aturan-warn" id="warn-kata">Terlalu banyak kata! Batas aman: maks 150 kata per slide. Perpecah menjadi beberapa slide.</div>
+          <div class="aturan-warn" id="warn-font">Font terlalu kecil! Minimum 18 pt agar terbaca dari 3 meter.</div>
+        </div>
+        <div>
+          <div class="slide-teks-demo" id="slide-teks-demo">
+            <div class="judul-demo" id="demo-judul" style="font-size:22px">Kunjungan Pasien November 2026</div>
+            <div id="demo-isi" style="font-size:18px;margin-top:8px;line-height:1.5">
+              Total 1.254 pasien • Poli Umum tertinggi • BOR 78%
+            </div>
+          </div>
+        </div>
+      </div>
+      <h4>Tiga Aturan Emas Teks Slide</h4>
+      <details><summary>1. Satu Slide, Satu Pesan</summary>
+        <div><p>Setiap slide harus menyampaikan <strong>satu ide utama</strong>. Penonton tidak bisa membaca teks panjang dan mendengarkan pembicara sekaligus. Jika ada 3 topik berbeda, buat 3 slide terpisah.</p><p><em>Contoh baik:</em> "Kunjungan Poli Umum Naik 12% November". bukan "Ringkasan Kunjungan Semua Poli November-Desember 2026".</p></div>
+      </details>
+      <details><summary>2. Maksimal 6 Poin per Slide</summary>
+        <div><p>Jika slide membutuhkan lebih dari 6 bullet point, pisahkan menjadi beberapa slide atau gunakan tabel ringkas. Terlalu banyak poin = tidak ada yang penting.</p><p>Aturan tambahan: setiap poin maksimal <strong>6–8 kata</strong>. Gunakan kata kunci, bukan kalimat lengkap.</p></div>
+      </details>
+      <details><summary>3. Font Minimum 24 pt (Judul 36 pt)</summary>
+        <div><p>Untuk presentasi di ruang rapat atau aula: judul minimal <strong>36 pt</strong>, isi minimal <strong>24 pt</strong>. Jika tidak yakin, coba berdiri 3 meter dari layar dan baca sendiri sebelum presentasi.</p><p>Font sans-serif (Arial, Calibri) lebih mudah dibaca pada proyektor daripada serif (Times New Roman).</p></div>
+      </details>
+    </section>
+
+    <section class="seg" id="seg-dasar4" data-judul="Animasi yang Membantu" data-min="5">
+      <p>Untuk setiap jenis animasi berikut, klik "Membantu" atau "Mengganggu". Lihat skor di akhir.</p>
+      <div id="quiz-anim-container"></div>
+      <div id="quiz-anim-skor" aria-live="polite" style="font-weight:700;margin:10px 0;display:none"></div>
+      <button class="btn" id="btn-cek-anim" type="button" style="display:none">Lihat Skor &amp; Penjelasan</button>
+    </section>
+
+    <section class="seg" id="seg-inti1" data-judul="Data Storytelling" data-min="7">
+      <h4>Angka vs Cerita: klik tombol untuk beralih tampilan</h4>
+      <div class="story-toggle-bar">
+        <button class="btn sec" id="btn-toggle-story" type="button">Tampilkan Cerita</button>
+        <span id="story-label" style="color:var(--muted);font-size:.9rem">Sekarang: Tampilan Angka Mentah</span>
+      </div>
+      <div class="story-panels">
+        <div class="story-panel raw" id="panel-raw">
+          <h5>Angka Mentah: Data BOR/LOS Triwulan III (Fiktif)</h5>
+          <table class="data">
+            <thead><tr><th>Indikator</th><th>Jul</th><th>Agt</th><th>Sep</th></tr></thead>
+            <tbody>
+              <tr><td>BOR (%)</td><td>81</td><td>78</td><td>71</td></tr>
+              <tr><td>LOS (hari)</td><td>6.2</td><td>6.8</td><td>8.1</td></tr>
+              <tr><td>TOI (hari)</td><td>2.1</td><td>2.4</td><td>1.1</td></tr>
+              <tr><td>BTO (kali)</td><td>42</td><td>40</td><td>37</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="story-panel narasi" id="panel-narasi" hidden>
+          <h5>Narasi Cerita: Data yang Sama, Konteks Berbeda</h5>
+          <p>Selama Triwulan III, RS Harapan Medika mengalami <span class="hilite bad">tekanan kapasitas yang memburuk</span>: BOR turun dari <strong>81%</strong> di Juli menjadi <span class="hilite bad">71%</span> di September, di bawah ambang batas optimal 60-85%.</p>
+          <p>Lebih mengkhawatirkan, LOS melonjak dari <span class="hilite ok">6,2 hari</span> (normal) ke <span class="hilite bad">8,1 hari</span>, pasien dirawat lebih lama, mengindikasikan kemungkinan komplikasi atau hambatan discharge.</p>
+          <p>TOI yang menyempit ke <span class="hilite bad">1,1 hari</span> berarti TT hampir tidak sempat "bernapas" antara pasien. Tren ini perlu tindakan segera di bulan Oktober.</p>
+        </div>
+      </div>
+      <h4>5 Prinsip Data Storytelling</h4>
+      <ol class="principles">
+        <li><strong>Konteks:</strong> Selalu tampilkan data dalam konteks (bandingkan dengan target, periode lalu, atau standar).</li>
+        <li><strong>Fokus:</strong> Satu pesan utama per slide, jangan semuanya sekaligus.</li>
+        <li><strong>Visual:</strong> Pilih grafik yang sesuai dengan pesan, bukan sekadar "keren".</li>
+        <li><strong>Narasi:</strong> Rangkai data menjadi alur cerita: situasi → masalah → rekomendasi.</li>
+        <li><strong>Relevansi:</strong> Sesuaikan kedalaman data dengan kebutuhan audiens (direktur vs staf klinis).</li>
+      </ol>
+    </section>
+
+    <section class="seg" id="seg-inti2" data-judul="Kalkulator Indikator Mutu RS" data-min="7">
+      <p>Ubah angka input di bawah, hasil, rumus, dan status normal tampil otomatis.</p>
+      <div class="calc-inputs">
+        <div class="calc-field"><label for="inp-tt">Tempat Tidur (TT)</label><input type="number" id="inp-tt" min="1" max="1000" value="100"></div>
+        <div class="calc-field"><label for="inp-hp">Hari Perawatan (HP)</label><input type="number" id="inp-hp" min="0" max="400000" value="22500"></div>
+        <div class="calc-field"><label for="inp-pk">Pasien Keluar (PK)</label><input type="number" id="inp-pk" min="1" max="100000" value="3000"></div>
+        <div class="calc-field"><label for="inp-per">Periode (hari)</label><input type="number" id="inp-per" min="1" max="366" value="365"></div>
+      </div>
+      <div class="ind-grid" id="ind-grid-result"></div>
+      <p class="note"><strong>Catatan:</strong> Data default fiktif RS Harapan Medika. Nilai normal: BOR 60–85%, LOS 6–9 hari, TOI 1–3 hari, BTO 40–50 kali/tahun.</p>
+    </section>
+
+    <section class="seg" id="seg-inti3" data-judul="Hyperlink & Navigasi Non-Linear" data-min="6">
+      <p>Presentasi PPT tidak harus linear. Klik tombol nomor slide untuk lompat langsung, ini meniru fitur <strong>Hyperlink</strong> dan <strong>Action Button</strong> di PPT nyata.</p>
+      <div class="minideck" id="minideck-p10"></div>
+      <h4>Kapan pakai navigasi non-linear?</h4>
+      <div class="grid2">
+        <div class="card"><strong>Hyperlink teks/gambar</strong> → Buka slide tertentu, URL, atau file lain. Cocok untuk referensi atau lampiran yang jarang dibuka.</div>
+        <div class="card"><strong>Action Button</strong> → Tombol navigasi standar (Home, Back, Forward, Info). Cocok untuk presentasi booth/kiosk.</div>
+        <div class="card"><strong>Slide Zoom</strong> → Thumbnail interaktif yang bisa "dizoom" ke slide target. Cocok untuk dasbor dengan section berbeda.</div>
+        <div class="card"><strong>Zoom to Section</strong> → Mirip Slide Zoom tapi untuk seluruh section. Cocok untuk presentasi panjang dengan bab-bab.</div>
+      </div>
+    </section>
+
+    <section class="seg" id="seg-inti4" data-judul="Rehearse Timings & Timer Latihan" data-min="6">
+      <p>Latih presentasi dengan timer per slide. Set target waktu, klik Mulai, dan lihat selisih aktual vs target.</p>
+      <div id="rehearsal-widget"></div>
+    </section>
+
+    <section class="seg" id="seg-praktik" data-judul="Praktik: Editor Slide dan Builder Dasbor" data-min="20">
+      <h4>Bagian A: editor slide mini</h4>
+      <p>Pilih layout, isi konten, pilih warna, dan lihat penilaian otomatis. Tujuan: capai 3/3 kriteria terpenuhi.</p>
+      <h4>1. Pilih Layout Slide</h4>
+      <div class="layout-kartu" id="layout-kartu"></div>
+      <div class="grid2" style="align-items:start">
+        <div>
+          <h4>2. Isi Konten</h4>
+          <div class="editor-form" id="editor-form"></div>
+          <h4>3. Pilih Warna Latar</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn sec" type="button" onclick="setSlideWarna('#ffffff','#12303a')">Putih Profesional</button>
+            <button class="btn sec" type="button" onclick="setSlideWarna('#0b7285','#ffffff')">Biru Teal RS</button>
+            <button class="btn sec" type="button" onclick="setSlideWarna('#f5f5f0','#12303a')">Abu Netral</button>
+          </div>
+          <h4>Penilaian Otomatis</h4>
+          <div class="penilai" id="penilai"></div>
+          <div style="margin-top:8px;font-weight:700;font-size:1.05rem" id="skor-editor" aria-live="polite"></div>
+        </div>
+        <div>
+          <h4>4. Pratinjau Slide</h4>
+          <div class="slide-editor-preview" id="slide-editor-preview"></div>
+        </div>
+      </div>
+
+      <h4>Bagian B: builder dasbor indikator</h4>
+      <p>Pilih 4 indikator dari 8 yang tersedia, pilih jenis visual, lalu lihat pratinjau dasbor.</p>
+      <div id="dashbuilder-widget"></div>
+
+      <div class="tugas-lab">
+        <h4>Tugas Lab: Presentasi Kinerja RS di PowerPoint Nyata</h4>
+        <p><strong>Kasus:</strong> bidang mutu RS Harapan Medika (fiktif) meminta presentasi kinerja untuk rapat direksi, maksimal 5 menit. Data indikator ada di berkas di bawah.</p>
+        <p><a class="btn sec" href="unduhan/data-indikator-rs.xlsx" download style="display:inline-block;text-decoration:none">Unduh data-indikator-rs.xlsx</a></p>
+        <ol>
+          <li>Buat presentasi baru berukuran 16:9 dengan satu jenis font dan satu skema warna. Pastikan kontras teks dan latar minimal 4,5:1.</li>
+          <li>Slide 1: judul laporan dan nama penyusun (layout Judul + Subjudul).</li>
+          <li>Slide 2: <strong>menu navigasi</strong> berisi 4 tombol atau teks bertautan (hyperlink) ke slide indikator.</li>
+          <li>Slide 3 sampai 6: satu indikator per slide (pilih 4 dari data), dengan grafik yang tepat, satu kalimat judul yang bercerita, dan maksimal 3 poin. Setiap slide punya <em>action button</em> "Kembali ke Menu".</li>
+          <li>Slide 7: simpulan dan rekomendasi, maksimal 3 poin.</li>
+          <li>Ketentuan desain: judul minimal 36 pt, isi minimal 24 pt, maksimal 6 poin per slide, animasi hanya muncul per poin (Appear atau Fade).</li>
+          <li>Latih dengan <em>Rehearse Timings</em> sampai total di bawah 5 menit, lalu simpan sebagai <em>Nama_NIM_P11.pptx</em> dan ekspor ke PDF.</li>
+        </ol>
+        <p class="kriteria"><strong>Kriteria (RPS CPMK-4):</strong> 1) Kelengkapan 4 indikator dengan grafik yang tepat (40%). 2) Navigasi hyperlink berfungsi (30%). 3) Kualitas narasi data storytelling (30%). Ketentuan desain (konsistensi warna dan font, keterbacaan, kepadatan isi) wajib dipenuhi.</p>
+      </div>
+    </section>
+
     <section class="seg" id="seg-post" data-judul="Post-test" data-min="7">
       <div data-widget="quiz" data-src="quiz-post" data-role="post" class="quiz"></div>
       <script type="application/json" id="quiz-post">
-      {"judul":"Post-test","soal":[
-        {"q":"Cara memperbarui link yang putus di Microsoft Word adalah …","opsi":["Hapus lalu paste ulang dari Excel","File → Info → Edit Links to Files","Insert → Object","Print Preview → Refresh"],"benar":1,"jelas":"Word menyediakan dialog Edit Links melalui File → Info → Edit Links to Files untuk mengubah lokasi sumber."},
-        {"q":"Embed paling cocok untuk …","opsi":["Laporan harian yang datanya sering berubah","Dokumen final yang akan dikirim tanpa menyertakan Excel","Presentasi online real-time","Basis data besar"],"benar":1,"jelas":"Embed membuat dokumen mandiri, penerima tidak perlu memiliki file Excel asli."},
-        {"q":"Ukuran file Word yang berisi objek Embed dibandingkan dengan yang berisi Link adalah …","opsi":["Lebih kecil","Sama besar","Lebih besar","Tidak tentu"],"benar":2,"jelas":"Embed menyisipkan seluruh data objek ke dalam file Word, sehingga ukurannya lebih besar."},
-        {"q":"Saat Anda double-click objek Embed di Word, yang terjadi adalah …","opsi":["Excel terbuka sebagai jendela terpisah","Mode edit objek in-place aktif di dalam Word","Objek terhapus dari dokumen","Objek tersalin ke clipboard"],"benar":1,"jelas":"OLE Embedding memungkinkan edit in-place, antarmuka Excel muncul di dalam Word tanpa membuka jendela baru."},
-        {"q":"Kelemahan utama Paste Link dibandingkan Paste biasa adalah …","opsi":["Data tidak dapat diedit","Bergantung pada keberadaan dan lokasi file sumber","Tidak mendukung tabel","Hanya berjalan di Windows"],"benar":1,"jelas":"Link akan putus jika file Excel sumber dipindah, diganti nama, atau dihapus."}
+      {"judul":"Post-test Pertemuan 11","soal":[
+        {"q":"Untuk presentasi di ruang besar, ukuran font judul sebaiknya minimal:","opsi":["18 pt","24 pt","36 pt","48 pt"],"benar":2,"jelas":"Judul slide minimal 36 pt agar terbaca dari jarak 3–5 meter. Isi minimal 24 pt."},
+        {"q":"Animasi 'muncul per poin saat diklik' termasuk animasi yang:","opsi":["Mengganggu konsentrasi audience","Dekoratif semata","Fungsional, membantu fokus pada poin yang dibahas","Tidak perlu karena memperlambat"],"benar":2,"jelas":"Animasi Appear/Fade per poin membantu pembicara mengontrol alur dan audience fokus pada poin yang sedang dibahas."},
+        {"q":"Manakah contoh penerapan prinsip 'fokus' dalam data storytelling?","opsi":["Memasukkan semua tabel data di satu slide","Membuat satu kalimat headline yang meringkas pesan utama slide","Menggunakan 10 warna berbeda untuk tiap grafik","Menghapus semua grafik dan hanya menampilkan tabel"],"benar":1,"jelas":"Prinsip fokus = satu pesan utama per slide, diperkuat headline yang kuat."},
+        {"q":"Rumus BTO yang benar adalah …","opsi":["Pasien Keluar × Tempat Tidur","Hari Perawatan ÷ Pasien Keluar","Pasien Keluar ÷ Tempat Tidur","(TT × Periode − HP) ÷ PK"],"benar":2,"jelas":"BTO = Pasien Keluar ÷ Tempat Tidur, menunjukkan berapa kali rata-rata TT dipakai dalam setahun."},
+        {"q":"Fitur 'Rehearse Timings' di PowerPoint berguna untuk …","opsi":["Menambah animasi otomatis","Merekam berapa lama tiap slide ditampilkan saat latihan","Membuat hyperlink antar slide","Mengubah ukuran font secara otomatis"],"benar":1,"jelas":"Rehearse Timings merekam durasi tiap slide agar slide berpindah otomatis sesuai ritme latihan."}
       ]}
       </script>
       <h4>Perbandingan Pre-test vs Post-test</h4>
       <div data-widget="banding"></div>
     </section>
 
-    <!-- ============ PENUTUP ============ -->
     <section class="seg" id="seg-penutup" data-judul="Penutup" data-min="3">
-      <h4>Ringkasan Pertemuan 11</h4>
+      <h4>5 Poin Ringkasan</h4>
       <ol>
-        <li><strong>Paste Biasa</strong> menghasilkan salinan statis, cocok untuk arsip final yang tidak perlu diperbarui.</li>
-        <li><strong>Embed</strong> menyisipkan objek mandiri ke dalam Word, file tujuan bisa dibuka tanpa Excel, tetapi ukurannya lebih besar.</li>
-        <li><strong>Paste Link</strong> menciptakan tautan hidup, perubahan di Excel langsung tercermin di Word, ideal untuk laporan rutin.</li>
-        <li>Link putus jika file sumber berpindah lokasi, berganti nama, atau terhapus, selalu simpan kedua file dalam satu folder.</li>
-        <li>Gunakan <strong>File → Info → Edit Links to Files</strong> di Word untuk memperbaiki link yang putus.</li>
+        <li><strong>Desain slide:</strong> 1 slide 1 pesan, maksimal 6 poin, judul minimal 36 pt dan isi minimal 24 pt.</li>
+        <li><strong>Kontras warna</strong> teks dan latar minimal 4,5:1 (WCAG AA). Animasi hanya yang fungsional, misalnya muncul per poin.</li>
+        <li><strong>Data storytelling</strong> mengubah angka menjadi narasi berstruktur: situasi, masalah, rekomendasi.</li>
+        <li><strong>BOR, LOS, TOI, BTO</strong> adalah indikator efisiensi utama RS dengan rentang normal masing-masing. BOR ideal 60–85%.</li>
+        <li><strong>Hyperlink, Action Button, dan Rehearse Timings</strong> membuat presentasi bisa dinavigasi bebas dan tepat waktu.</li>
       </ol>
       <h4>Refleksi</h4>
-      <div data-widget="reflect" data-key="krs-p11-refleksi" data-prompt="Situasi di RS mana yang akan kamu perbaiki dengan OLE? Dan apa yang masih membingungkan dari materi hari ini?"></div>
-      <p class="note"><strong>Tindak lanjut (Pertemuan 12):</strong> Integrasi Excel ke PowerPoint, grafik dinamis untuk presentasi rapat koordinasi RS.</p>
+      <div data-widget="reflect" data-key="refleksi-p11" data-prompt="Satu hal yang paling berguna hari ini, dan satu hal tentang data storytelling yang masih ingin kamu perjelas:"></div>
+      <p class="note"><strong>Tindak lanjut:</strong> Sebelum pertemuan 12, pastikan terinstal Microsoft Word dan Excel. Kita akan menghubungkan kedua aplikasi secara dinamis menggunakan OLE (Object Linking &amp; Embedding).</p>
     </section>
-
   </main>
 </div>
-
 <script>
 "use strict";
-const KONFIG={kode:"krs-p11",nomor:"11",judul:"Integrasi Office Bagian 1: Object Linking & Embedding",cpmk:"CPMK-5: Mampu mengintegrasikan data secara dinamis antar-aplikasi perkantoran untuk keperluan pelaporan manajemen RS.",tujuan:["Memahami konsep OLE (Object Linking and Embedding)","Membedakan Link vs Embed vs Paste biasa","Menghubungkan tabel Excel ke dokumen Word secara dinamis"],totalMenit:90};
+const KONFIG = {
+  kode: "krs-p11",
+  nomor: "11",
+  judul: "Microsoft PowerPoint: Desain Slide, Data Storytelling, dan Dasbor",
+  cpmk: "CPMK-4: Mampu mendesain slide presentasi laporan kinerja RS yang profesional serta menyajikan data indikator RS secara dinamis dan interaktif.",
+  tujuan: [
+    "Menerapkan prinsip desain slide formal: teks, kontras warna, dan animasi fungsional",
+    "Memahami konsep data storytelling dalam konteks RS",
+    "Menghitung indikator mutu RS: BOR, LOS, TOI, BTO",
+    "Merancang presentasi dan dasbor interaktif di PowerPoint dengan hyperlink"
+  ],
+  totalMenit: 90
+};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (props || {})) {
+    const v = props[k];
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(KONFIG.kode + "-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(KONFIG.kode + "-" + k, JSON.stringify(v)); } catch { } }
+};
+function getData(id) { return JSON.parse(document.getElementById(id).textContent); }
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function mmss(s) { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+let uid = 0; const nextId = p => p + "-" + (++uid);
 
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-function h(tag,props,...kids){const e=document.createElement(tag);for(const k in(props||{})){const v=props[k];if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v);}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
-const store={get(k,d){try{const v=localStorage.getItem(KONFIG.kode+"-"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(KONFIG.kode+"-"+k,JSON.stringify(v));}catch(e){}}};
-function getData(id){return JSON.parse(document.getElementById(id).textContent);}
-function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-let uid=0;const nextId=p=>p+"-"+(++uid);
-
-const W={};
-W.quiz=el=>{
-  const d=getData(el.dataset.src);
-  const key="quiz-"+(el.dataset.role||el.dataset.src);
-  const saved=store.get(key,{jawab:{}});
-  const jawab=saved.jawab||{};
-  const skorEl=h("p",{class:"skor","aria-live":"polite"});
-  const items=[];
-  function hitung(){let b=0;for(const i in jawab)if(jawab[i]===d.soal[i].benar)b++;const n=Object.keys(jawab).length;skorEl.textContent="Skor: "+b+" / "+d.soal.length+(n<d.soal.length?"  (terjawab "+n+")":"");store.set(key,{jawab,skor:b,total:d.soal.length,selesai:n===d.soal.length});document.dispatchEvent(new CustomEvent("krs:skor"));}
-  function tampil(i,pilih){const it=items[i],s=d.soal[i];it.labels.forEach((l,j)=>{l.classList.toggle("benar",j===s.benar);l.classList.toggle("salah",j===pilih&&j!==s.benar);});it.fb.textContent=(pilih===s.benar?"Benar. ":"Belum tepat. ")+(s.jelas||"");}
-  d.soal.forEach((s,i)=>{
-    const name=nextId("q");
-    const fb=h("p",{class:"fb","aria-live":"polite"});
-    const labels=s.opsi.map((o,j)=>{const inp=h("input",{type:"radio",name,value:j,onchange:()=>{jawab[i]=j;tampil(i,j);hitung();}});if(jawab[i]===j)inp.checked=true;return h("label",{},inp," ",o);});
-    items.push({labels,fb});
-    el.append(h("fieldset",{},h("legend",{},(i+1)+". "+s.q),labels,fb));
-    if(jawab[i]!==undefined)tampil(i,jawab[i]);
+const W = {};
+W.quiz = el => {
+  const d = getData(el.dataset.src);
+  const key = "quiz-" + (el.dataset.role || el.dataset.src);
+  const saved = store.get(key, { jawab: {} });
+  const jawab = saved.jawab || {};
+  const skorEl = h("p", { class: "skor", "aria-live": "polite" });
+  const items = [];
+  function hitung() {
+    let b = 0; for (const i in jawab) if (jawab[i] === d.soal[i].benar) b++;
+    const n = Object.keys(jawab).length;
+    skorEl.textContent = "Skor: " + b + " / " + d.soal.length + (n < d.soal.length ? "  (terjawab " + n + ")" : "");
+    store.set(key, { jawab, skor: b, total: d.soal.length, selesai: n === d.soal.length });
+    document.dispatchEvent(new CustomEvent("krs:skor"));
+  }
+  function tampil(i, pilih) {
+    const it = items[i], s = d.soal[i];
+    it.labels.forEach((l, j) => { l.classList.toggle("benar", j === s.benar); l.classList.toggle("salah", j === pilih && j !== s.benar); });
+    it.fb.textContent = (pilih === s.benar ? "Benar. " : "Belum tepat. ") + (s.jelas || "");
+  }
+  d.soal.forEach((s, i) => {
+    const name = nextId("q");
+    const fb = h("p", { class: "fb", "aria-live": "polite" });
+    const labels = s.opsi.map((o, j) => {
+      const inp = h("input", { type: "radio", name, value: j, onchange: () => { jawab[i] = j; tampil(i, j); hitung(); } });
+      if (jawab[i] === j) inp.checked = true;
+      return h("label", {}, inp, " ", o);
+    });
+    items.push({ labels, fb });
+    el.append(h("fieldset", {}, h("legend", {}, (i + 1) + ". " + s.q), labels, fb));
+    if (jawab[i] !== undefined) tampil(i, jawab[i]);
   });
-  el.append(skorEl,h("button",{class:"btn sec",type:"button",onclick:()=>{for(const k in jawab)delete jawab[k];$$("input",el).forEach(x=>x.checked=false);items.forEach(it=>{it.labels.forEach(l=>l.classList.remove("benar","salah"));it.fb.textContent="";});hitung();}},"Ulangi"));
+  el.append(skorEl, h("button", { class: "btn sec", type: "button", onclick: () => {
+    for (const k in jawab) delete jawab[k];
+    $$("input", el).forEach(x => x.checked = false);
+    items.forEach(it => { it.labels.forEach(l => l.classList.remove("benar", "salah")); it.fb.textContent = ""; });
+    hitung();
+  } }, "Ulangi"));
   hitung();
 };
-
-W.banding=el=>{
-  function baris(role,nama,cls){const track=h("i"),val=h("span",{},"–");el.append(h("div",{class:"row "+cls},h("span",{},nama),h("div",{class:"track"},track),val));return()=>{const s=store.get("quiz-"+role,null);if(!s||!s.selesai){track.style.width="0";val.textContent="–";return;}const p=Math.round(s.skor/s.total*100);track.style.width=p+"%";val.textContent=p+"%";};}
+W.banding = el => {
+  function baris(role, nama, cls) {
+    const track = h("i"), val = h("span", {}, "–");
+    el.append(h("div", { class: "row " + cls }, h("span", {}, nama), h("div", { class: "track" }, track), val));
+    return () => {
+      const s = store.get("quiz-" + role, null);
+      if (!s || !s.selesai) { track.style.width = "0"; val.textContent = "–"; return; }
+      const p = Math.round(s.skor / s.total * 100);
+      track.style.width = p + "%"; val.textContent = p + "%";
+    };
+  }
   el.classList.add("banding");
-  const a=baris("pre","Pre-test","pre"),b=baris("post","Post-test","post");
-  const up=()=>{a();b();};
-  document.addEventListener("krs:skor",up);up();
+  const a = baris("pre", "Pre-test", "pre"), b = baris("post", "Post-test", "post");
+  const up = () => { a(); b(); };
+  document.addEventListener("krs:skor", up); up();
+};
+W.reflect = el => {
+  const key = "ref-" + (el.dataset.key || "x");
+  const ta = h("textarea", { class: "reflect", "aria-label": el.dataset.prompt || "Refleksi" });
+  ta.value = store.get(key, "");
+  ta.addEventListener("input", () => store.set(key, ta.value));
+  el.append(h("p", {}, el.dataset.prompt || "Tuliskan refleksi singkat:"), ta);
 };
 
-W.sortlist=el=>{
-  const d=getData(el.dataset.src);
-  let order=d.langkah.map((_,i)=>i);
-  do{order=shuffle(order);}while(order.length>1&&order.every((v,i)=>v===i));
-  let dicek=false;
-  const ol=h("ol",{class:"sl"}),hasil=h("p",{class:"skor","aria-live":"polite"});
-  function gerak(i,dlt){const j=i+dlt;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];dicek=false;r();}
-  function r(){ol.textContent="";order.forEach((v,i)=>{const li=h("li",{class:dicek?(v===i?"benar":"salah"):""},h("span",{},(i+1)+"."),h("span",{class:"txt"},d.langkah[v]),h("button",{type:"button","aria-label":"Naikkan",onclick:()=>gerak(i,-1)},"▲"),h("button",{type:"button","aria-label":"Turunkan",onclick:()=>gerak(i,1)},"▼"));ol.append(li);});}
-  el.append(ol,h("button",{class:"btn",type:"button",onclick:()=>{dicek=true;r();const b=order.filter((v,i)=>v===i).length;hasil.textContent=b===order.length?"✔ Urutan sudah benar!":"Posisi benar: "+b+" dari "+order.length;}},"Cek Urutan"),hasil);
-  r();
-};
-
-W.reflect=el=>{
-  const key="ref-"+(el.dataset.key||"x");
-  const ta=h("textarea",{class:"reflect","aria-label":el.dataset.prompt||"Refleksi"});
-  ta.value=store.get(key,"");
-  ta.addEventListener("input",()=>store.set(key,ta.value));
-  el.append(h("p",{},el.dataset.prompt||"Tuliskan refleksi singkat:"),ta);
-};
-
-/* ============================================================
-   OLE Simulator: Inti 2
-   ============================================================ */
-(function initOLESim(){
-  const LABELS=["Poli Umum","Poli Gigi","Poli Anak"];
-  const DATA_AWAL=[[312,145,89],[98,52,34],[156,78,67]];
-  // snapshot saat load
-  const SNAPSHOT=DATA_AWAL.map(r=>r.slice());
-  let sumber=DATA_AWAL.map(r=>r.slice());
-
-  function buatTabel(data,editable){
-    const tbl=document.createElement("table");
-    tbl.style.cssText="width:100%;border-collapse:collapse;font-size:.82rem";
-    const hd=tbl.createTHead().insertRow();
-    ["Poli","Jan","Feb","Mar"].forEach(t=>{const th=document.createElement("th");th.textContent=t;th.style.cssText="border:1px solid var(--line);padding:3px 6px;background:var(--primary-soft)";hd.appendChild(th);});
-    const tb=tbl.createTBody();
-    data.forEach((row,i)=>{
-      const tr=tb.insertRow();
-      const td0=tr.insertCell();td0.textContent=LABELS[i];td0.style.cssText="border:1px solid var(--line);padding:3px 6px;font-weight:600;background:var(--primary-soft)";
-      row.forEach((v,j)=>{
-        const td=tr.insertCell();td.style.cssText="border:1px solid var(--line);padding:3px 6px;text-align:right";
-        if(editable){
-          const inp=document.createElement("input");inp.type="number";inp.value=v;
-          inp.style.cssText="width:100%;border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-size:.82rem;text-align:right;background:var(--surface)";
-          inp.dataset.row=i;inp.dataset.col=j;
-          inp.addEventListener("input",function(){sumber[this.dataset.row][this.dataset.col]=Number(this.value)||0;updateLinked();});
-          td.appendChild(inp);
-        }else{td.textContent=v;}
-      });
-    });
-    return tbl;
-  }
-
-  const area=document.getElementById("ole-sim-area");
-  if(!area)return;
-  area.textContent="";
-  area.style.display="grid";
-  area.style.gridTemplateColumns="repeat(auto-fit,minmax(195px,1fr))";
-  area.style.gap="12px";
-
-  // Panel Sumber
-  const pSrc=document.createElement("div");pSrc.className="ole-panel";
-  pSrc.innerHTML='<h5>📊 Sumber (Excel) <span class="badge-status ok">Aktif</span></h5><p style="font-size:.78rem;color:var(--muted);margin:0 0 6px">RS Sehat Citra – Laporan Kunjungan</p>';
-  const srcTable=buatTabel(sumber,true);
-  pSrc.appendChild(srcTable);
-  area.appendChild(pSrc);
-
-  // Panel Linked
-  const pLinked=document.createElement("div");pLinked.className="ole-panel linked";
-  pLinked.innerHTML='<h5>🔗 Linked (Word) <span class="badge-status ok" id="badge-linked2">Terkini ✓</span></h5>';
-  const linkedDiv=document.createElement("div");pLinked.appendChild(linkedDiv);
-  area.appendChild(pLinked);
-
-  // Panel Embedded
-  const pEmbed=document.createElement("div");pEmbed.className="ole-panel embedded";
-  pEmbed.innerHTML='<h5>📱 Embedded (Word) <span class="badge-status bad">Tidak Sinkron ✗</span></h5>';
-  const embedDiv=document.createElement("div");pEmbed.appendChild(embedDiv);
-  area.appendChild(pEmbed);
-
-  // Panel Paste Biasa
-  const pPaste=document.createElement("div");pPaste.className="ole-panel paste";
-  pPaste.innerHTML='<h5>📷 Paste Biasa (Word) <span class="badge-status bad">Tidak Sinkron ✗</span></h5>';
-  const pasteDiv=document.createElement("div");pPaste.appendChild(pasteDiv);
-  area.appendChild(pPaste);
-
-  function updateLinked(){linkedDiv.textContent="";linkedDiv.appendChild(buatTabel(sumber,false));}
-  function initStatic(){embedDiv.textContent="";embedDiv.appendChild(buatTabel(SNAPSHOT,false));pasteDiv.textContent="";pasteDiv.appendChild(buatTabel(SNAPSHOT,false));}
-  updateLinked();initStatic();
-
-  // Tombol ubah
-  const btnUbah=document.getElementById("btn-ubah-sumber");
-  const editForm=document.getElementById("ole-edit-form");
-  if(btnUbah)btnUbah.addEventListener("click",()=>{editForm.style.display=editForm.style.display==="none"?"block":"none";});
-  const btnApply=document.getElementById("btn-ole-apply");
-  if(btnApply)btnApply.addEventListener("click",()=>{
-    const row=parseInt(document.getElementById("ole-row-sel").value,10);
-    const val=parseInt(document.getElementById("ole-val-inp").value,10)||0;
-    if(row>=0&&row<3){sumber[row][0]=val;const inputs=pSrc.querySelectorAll("input[type=number]");inputs.forEach(inp=>{if(parseInt(inp.dataset.row,10)===row&&parseInt(inp.dataset.col,10)===0)inp.value=val;});updateLinked();}
+function initTabs() {
+  $$(".tabs").forEach(box => {
+    const tabs = $$(".tablist button", box), panels = $$(":scope > .tabpanel", box);
+    function pilih(i) { tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; }); panels.forEach((p, k) => { p.hidden = k !== i; }); }
+    tabs.forEach((t, i) => t.addEventListener("click", () => pilih(i)));
+    pilih(0);
   });
-  const btnReset=document.getElementById("btn-reset-sumber");
-  if(btnReset)btnReset.addEventListener("click",()=>{sumber=DATA_AWAL.map(r=>r.slice());area.textContent="";initOLESim();});
-})();
+}
 
-/* ============================================================
-   Diagnosa Link Putus: Inti 4
-   ============================================================ */
-(function initDiagnosa(){
-  const skenario=[
-    {no:1,error:'⚠ Kesalahan: File sumber tidak ditemukan.\nPath: D:\\Laporan\\Kunjungan_Jan.xlsx\nFile tidak ada di lokasi tersebut.',opsi:["Hapus link dan paste ulang data","Update link dengan lokasi baru melalui dialog Edit Links","Tutup Word dan restart komputer"],benar:1},
-    {no:2,error:'⚠ Kesalahan: Link tidak valid.\nPath: D:\\Laporan\\Laporan_Jan.xlsx\n(File sebelumnya: Laporan_Jan.xlsx, sekarang: Lap-Jan-2026.xlsx)',opsi:["Abaikan saja, data tidak penting","Update link atau kembalikan nama file ke nama semula","Install ulang Microsoft Office"],benar:1},
-    {no:3,error:'⚠ Peringatan: Link tidak dapat diperbarui.\nFile sumber tidak ditemukan di komputer ini.',opsi:["Kirim kedua file (Word + Excel) sekaligus dalam satu folder","Hanya kirim file Word saja","Konversi Word ke PDF dulu"],benar:0},
-    {no:4,error:'⚠ Kesalahan: Drive tidak ditemukan.\nPath: D:\\Laporan\\Data_RS.xlsx\n(Drive D: tidak ada, berubah menjadi E:)',opsi:["Beli hard disk baru","Update link ke jalur baru di Drive E:, atau gunakan jalur relatif","Simpan file ke cloud dulu"],benar:1},
-    {no:5,error:'⚠ Kesalahan kritis: File sumber telah dihapus permanen.\nFile tidak ditemukan di Recycle Bin.',opsi:["Biarkan saja, Word masih bisa dibuka","Pulihkan file dari backup atau buat ulang link dari data baru","Hapus dokumen Word juga"],benar:1}
+/* === Story toggle === */
+function initStoryToggle() {
+  const btn = $("#btn-toggle-story"), lbl = $("#story-label");
+  const raw = $("#panel-raw"), nar = $("#panel-narasi");
+  if (!btn) return;
+  let isNarasi = false;
+  btn.addEventListener("click", () => {
+    isNarasi = !isNarasi;
+    raw.hidden = isNarasi;
+    nar.hidden = !isNarasi;
+    btn.textContent = isNarasi ? "Tampilkan Angka Mentah" : "Tampilkan Cerita";
+    lbl.textContent = "Sekarang: " + (isNarasi ? "Tampilan Cerita Naratif" : "Tampilan Angka Mentah");
+  });
+}
+
+/* === Kalkulator Indikator === */
+function getStatus(key, val) {
+  if (key === "bor") return val < 60 ? "Rendah (< 60%)" : val > 85 ? "Tinggi (> 85%)" : "Normal";
+  if (key === "los") return val < 6 ? "Pendek (< 6 hr)" : val > 9 ? "Panjang (> 9 hr)" : "Normal";
+  if (key === "toi") return val < 1 ? "Sempit (< 1 hr)" : val > 3 ? "Longgar (> 3 hr)" : "Normal";
+  if (key === "bto") return val < 40 ? "Rendah (< 40)" : val > 50 ? "Tinggi (> 50)" : "Normal";
+  return "";
+}
+function getClass(key, val) {
+  if (key === "bor") return (val >= 60 && val <= 85) ? "ok" : (val < 40 || val > 95) ? "bad" : "warn";
+  if (key === "los") return (val >= 6 && val <= 9) ? "ok" : (val < 3 || val > 15) ? "bad" : "warn";
+  if (key === "toi") return (val >= 1 && val <= 3) ? "ok" : (val < 0.5 || val > 6) ? "bad" : "warn";
+  if (key === "bto") return (val >= 40 && val <= 50) ? "ok" : (val < 20 || val > 70) ? "bad" : "warn";
+  return "";
+}
+function initKalkulator() {
+  const grid = $("#ind-grid-result");
+  if (!grid) return;
+  const defs = [
+    { key: "bor", nama: "BOR", satuan: "%", desimal: 1, rumus: "(HP ÷ (TT × Periode)) × 100", normal: "60–85%" },
+    { key: "los", nama: "LOS", satuan: " hari", desimal: 1, rumus: "HP ÷ PK", normal: "6–9 hari" },
+    { key: "toi", nama: "TOI", satuan: " hari", desimal: 1, rumus: "((TT × Periode) − HP) ÷ PK", normal: "1–3 hari" },
+    { key: "bto", nama: "BTO", satuan: " kali", desimal: 1, rumus: "PK ÷ TT", normal: "40–50/tahun" }
   ];
-  const area=document.getElementById("diagnosa-area");
-  if(!area)return;
-  const jawab={};
-  skenario.forEach((sk,idx)=>{
-    const card=document.createElement("div");card.className="diagnosa-card";
-    const errorDiv=document.createElement("div");errorDiv.className="diagnosa-error";
-    errorDiv.textContent="Skenario "+sk.no+": "+sk.error;
-    card.appendChild(errorDiv);
-    const opsiDiv=document.createElement("div");opsiDiv.className="diagnosa-opsi";
-    const name="diag-"+idx;
-    sk.opsi.forEach((o,j)=>{
-      const label=document.createElement("label");
-      const inp=document.createElement("input");inp.type="radio";inp.name=name;inp.value=j;
-      inp.addEventListener("change",()=>{jawab[idx]=j;});
-      label.appendChild(inp);label.appendChild(document.createTextNode(" "+o));
-      opsiDiv.appendChild(label);
-    });
-    card.appendChild(opsiDiv);
-    area.appendChild(card);
+  const cards = {};
+  defs.forEach(d => {
+    const valEl = h("div", { class: "val" }, "—");
+    const statusEl = h("div", { class: "status" }, "—");
+    const card = h("div", { class: "ind-card" },
+      h("div", { class: "lbl" }, d.nama),
+      valEl,
+      h("div", { class: "rumus" }, d.rumus),
+      h("div", { style: "font-size:.8rem;color:var(--muted)" }, "Normal: " + d.normal),
+      statusEl
+    );
+    grid.append(card);
+    cards[d.key] = { card, valEl, statusEl, d };
   });
-
-  const btnCek=document.getElementById("btn-cek-diagnosa");
-  const skorEl=document.getElementById("skor-diagnosa");
-  if(btnCek)btnCek.addEventListener("click",()=>{
-    let benar=0;
-    const cards=area.querySelectorAll(".diagnosa-card");
-    skenario.forEach((sk,idx)=>{
-      const labels=cards[idx].querySelectorAll("label");
-      labels.forEach((lbl,j)=>{lbl.classList.remove("benar","salah");if(j===sk.benar)lbl.classList.add("benar");else if(jawab[idx]===j)lbl.classList.add("salah");});
-      if(jawab[idx]===sk.benar)benar++;
+  function calc() {
+    const tt = parseFloat($("#inp-tt").value) || 1;
+    const hp = parseFloat($("#inp-hp").value) || 0;
+    const pk = parseFloat($("#inp-pk").value) || 1;
+    const per = parseFloat($("#inp-per").value) || 365;
+    const vals = {
+      bor: (hp / (tt * per)) * 100,
+      los: hp / pk,
+      toi: ((tt * per) - hp) / pk,
+      bto: pk / tt
+    };
+    Object.keys(cards).forEach(key => {
+      const { card, valEl, statusEl, d } = cards[key];
+      const v = vals[key];
+      const fmt = isNaN(v) || !isFinite(v) ? "—" : v.toFixed(d.desimal) + d.satuan;
+      valEl.textContent = fmt;
+      statusEl.textContent = isNaN(v) ? "—" : getStatus(key, v);
+      card.className = "ind-card " + (isNaN(v) ? "" : getClass(key, v));
     });
-    skorEl.textContent="Skor: "+benar+" / "+skenario.length;
-  });
-})();
-
-/* ============================================================
-   Praktik OLE, spreadsheet + dokumen Word
-   ============================================================ */
-(function initPraktik(){
-  const POLI=["Poli Umum","Poli Gigi","Poli Anak","Kandungan","Poli THT"];
-  const COLS=["Kunjungan","Pendapatan","Pasien Baru"];
-  let data=[[445,"Rp 89 jt",120],[187,"Rp 42 jt",45],[312,"Rp 67 jt",89],[98,"Rp 55 jt",23],[134,"Rp 29 jt",38]];
-  const snapshot=data.map(r=>r.slice());
-
-  function buatTabelDoc(rows){
-    const tbl=document.createElement("table");tbl.style.cssText="width:100%;border-collapse:collapse;font-size:.8rem";
-    const hd=tbl.createTHead().insertRow();
-    ["Poli",...COLS].forEach(t=>{const th=document.createElement("th");th.textContent=t;th.style.cssText="border:1px solid var(--line);padding:3px 6px;background:var(--primary-soft)";hd.appendChild(th);});
-    const tb=tbl.createTBody();
-    rows.forEach((row,i)=>{
-      const tr=tb.insertRow();
-      const td0=tr.insertCell();td0.textContent=POLI[i];td0.style.cssText="border:1px solid var(--line);padding:3px 6px;font-weight:600";
-      row.forEach(v=>{const td=tr.insertCell();td.textContent=v;td.style.cssText="border:1px solid var(--line);padding:3px 6px;text-align:right";});
-    });
-    return tbl;
+    store.set("kalkulator", { tt, hp, pk, per });
   }
-
-  function renderLinked(){const d=document.getElementById("doc-linked-table");if(d){d.textContent="";d.appendChild(buatTabelDoc(data));}}
-  function renderStatic(){
-    const de=document.getElementById("doc-embedded-table");if(de){de.textContent="";de.appendChild(buatTabelDoc(snapshot));}
-    const dp=document.getElementById("doc-paste-table");if(dp){dp.textContent="";dp.appendChild(buatTabelDoc(snapshot));}
+  const saved = store.get("kalkulator", null);
+  if (saved) {
+    if (saved.tt) $("#inp-tt").value = saved.tt;
+    if (saved.hp) $("#inp-hp").value = saved.hp;
+    if (saved.pk) $("#inp-pk").value = saved.pk;
+    if (saved.per) $("#inp-per").value = saved.per;
   }
-  renderLinked();renderStatic();
-
-  // Sinkronkan input spreadsheet
-  document.querySelectorAll(".prak-cell").forEach(inp=>{
-    inp.addEventListener("input",function(){
-      const r=parseInt(this.dataset.row,10),c=parseInt(this.dataset.col,10)-1;
-      if(r>=0&&c>=0){data[r][c]=this.value;renderLinked();}
-    });
+  ["#inp-tt","#inp-hp","#inp-pk","#inp-per"].forEach(sel => {
+    const el = $(sel); if (el) el.addEventListener("input", calc);
   });
-
-  // Tombol update Gigi
-  const btn=document.getElementById("btn-update-gigi");
-  if(btn)btn.addEventListener("click",()=>{
-    data[1]=[201,"Rp 48 jt",52];
-    // Update input cells
-    document.querySelectorAll('.prak-cell[data-row="1"]').forEach(inp=>{
-      const c=parseInt(inp.dataset.col,10);
-      if(c===1)inp.value=201;
-      else if(c===2)inp.value="Rp 48 jt";
-      else if(c===3)inp.value=52;
-    });
-    renderLinked();
-    // flash linked doc
-    const linkedDoc=document.getElementById("doc-linked-table");
-    if(linkedDoc){linkedDoc.style.outline="3px solid var(--ok)";setTimeout(()=>{linkedDoc.style.outline="";},1500);}
-  });
-})();
-
-/* ============================================================
-   Timer, agenda, progres segmen
-   ============================================================ */
-function initSegmen(){
-  const segs=$$("section.seg"),agenda=$("#agenda");
-  let mulai=0;const links=[];
-  segs.forEach((s,i)=>{
-    const min=Number(s.dataset.min||0),judul=s.dataset.judul||("Segmen "+(i+1));
-    const head=h("div",{class:"seg-head"},h("h3",{},judul));
-    s.prepend(head);
-    const a=h("a",{href:"#"+s.id},h("span",{class:"mnt"},mulai+"–"+(mulai+min)+"'"),h("span",{},judul),h("span",{class:"tick","aria-label":"selesai"},"✓"));
-    agenda.append(a);links.push({a,s});mulai+=min;  });
-  if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.a.setAttribute("aria-current",String(l.s===e.target)));}),{rootMargin:"-20% 0px -70% 0px"});segs.forEach(s=>io.observe(s));}
+  calc();
 }
 
-function isiHero(){
-  document.title="Pertemuan "+KONFIG.nomor+": "+KONFIG.judul+" | Komputer Rumah Sakit";
-  $("#hdr-judul").textContent=KONFIG.judul;
-  $("#hdr-sub").textContent="Komputer Rumah Sakit · Pertemuan "+KONFIG.nomor;
-  $("#hero-kode").textContent="Pertemuan "+KONFIG.nomor+" · "+KONFIG.cpmk.split(":")[0];
-  $("#hero-judul").textContent=KONFIG.judul;
-  $("#hero-cpmk").textContent=KONFIG.cpmk;
-  KONFIG.tujuan.forEach(t=>$("#hero-tujuan").append(h("li",{},t)));
+/* === Mini deck (navigasi non-linear) === */
+function initMiniDeck() {
+  const wrap = $("#minideck-p10");
+  if (!wrap) return;
+  const slides = [
+    { judul: "Ringkasan Kinerja Oktober", isi: "BOR Oktober: 71% (turun dari 82%). LOS: 8,1 hari (di atas normal). Tren memburuk selama 3 bulan terakhir. [→ Klik slide 2 untuk detail BOR, slide 3 untuk LOS, slide 4 untuk rekomendasi]" },
+    { judul: "Detail BOR: Trend Turun", isi: "Juli: 81% ✓ | Agustus: 78% ✓ | September: 71% ⚠. Penyebab: refurbishment bangsal Anggrek (20 TT tidak aktif). Proyeksi Oktober setelah renovasi selesai: kembali ke 78–80%." },
+    { judul: "Analisis LOS: Mengapa Naik?", isi: "LOS naik ke 8,1 hari (normal: 6–9). Faktor: 1) Kasus DM dengan komplikasi meningkat 18%. 2) Hambatan discharge pasien BPJS (verifikasi berkas 2 hari). Rekomendasi: percepat proses discharge planning." },
+    { judul: "Rekomendasi & Tindak Lanjut", isi: "1. Aktifkan kembali 20 TT bangsal Anggrek paling lambat 15 Nov. 2. Buat SOP discharge planning ≤ 24 jam untuk pasien BPJS. 3. Monitor BOR mingguan, target kembali ke 80% pada Desember." }
+  ];
+  let cur = 0;
+  const navBar = h("div", { class: "deck-nav" });
+  const jumpDiv = h("div", { class: "jump-btns", "aria-label": "Lompat ke slide" });
+  const slideArea = h("div", { class: "slide-area" });
+  const slideFrame = h("div", { class: "slide-frame" });
+  const btnPrev = h("button", { class: "btn sec", type: "button", onclick: () => go(cur - 1) }, "◀");
+  const btnNext = h("button", { class: "btn sec", type: "button", onclick: () => go(cur + 1) }, "▶");
+  const posLabel = h("span", { style: "color:var(--muted);font-size:.9rem" });
+  const jumpBtns = slides.map((_, i) => h("button", { type: "button", "aria-label": "Slide " + (i+1), onclick: () => go(i) }, String(i + 1)));
+  jumpBtns.forEach(b => jumpDiv.append(b));
+  navBar.append(btnPrev, jumpDiv, btnNext, posLabel);
+  wrap.append(navBar, slideArea);
+  slideArea.append(slideFrame);
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    const s = slides[cur];
+    slideFrame.textContent = "";
+    const numEl = h("span", { class: "slide-num" }, (cur + 1) + " / " + slides.length);
+    const h4El = h("h4", {}, s.judul);
+    const pEl = h("p", {}, s.isi);
+    h4El.append(numEl);
+    slideFrame.append(h4El, pEl);
+    jumpBtns.forEach((b, i) => b.classList.toggle("aktif", i === cur));
+    posLabel.textContent = " Slide " + (cur+1) + " / " + slides.length;
+    btnPrev.disabled = cur === 0;
+    btnNext.disabled = cur === slides.length - 1;
+  }
+  go(0);
 }
+
+/* === Rehearsal timer === */
+function initRehearsal() {
+  const wrap = $("#rehearsal-widget");
+  if (!wrap) return;
+  const slideNames = ["Pembuka & Ringkasan", "Detail BOR", "Analisis LOS", "Rekomendasi", "Penutup & Q&A"];
+  const targets = [30, 45, 45, 45, 15]; // detik default
+  let aktif = -1, tid = null;
+  const actuals = slideNames.map(() => 0);
+  const rows = [];
+  const tbl = h("table", { class: "rehear-table" });
+  const thead = h("thead", {}, h("tr", {},
+    h("th", {}, "Slide"), h("th", {}, "Target"), h("th", {}, "Aktual"), h("th", {}, "Selisih"), h("th", {}, "Status")
+  ));
+  tbl.append(thead);
+  const tbody = h("tbody");
+  tbl.append(tbody);
+  slideNames.forEach((nm, i) => {
+    const targInp = h("input", { type: "number", min: "5", max: "300", value: targets[i], style: "width:70px;border:1px solid var(--line);border-radius:4px;padding:2px 6px;background:var(--surface)", "aria-label": "Target detik slide " + (i+1),
+      onchange: () => { targets[i] = parseInt(targInp.value) || 30; update(); } });
+    const actEl = h("td", { class: "aktif-row" }, "0:00");
+    const diffEl = h("td", {}, "—");
+    const statEl = h("td", {}, "—");
+    const tr = h("tr", {}, h("td", {}, nm), h("td", {}, targInp, h("span", {}, " dtk")), actEl, diffEl, statEl);
+    rows.push({ tr, actEl, diffEl, statEl });
+    tbody.append(tr);
+  });
+  function update() {
+    rows.forEach((r, i) => {
+      const a = actuals[i], t = targets[i];
+      r.actEl.textContent = mmss(a);
+      if (a === 0) { r.diffEl.textContent = "—"; r.statEl.textContent = "—"; r.actEl.className = aktif === i ? "aktif-row" : ""; return; }
+      const diff = a - t;
+      r.diffEl.textContent = (diff >= 0 ? "+" : "") + mmss(Math.abs(diff));
+      r.diffEl.className = diff > 5 ? "over" : diff < -5 ? "ok" : "";
+      r.statEl.textContent = diff > 10 ? "⚠ Melebihi" : diff > 0 ? "Sedikit lebih" : "Tepat ✓";
+      r.statEl.className = diff > 10 ? "over" : diff < -5 ? "ok" : "";
+    });
+  }
+  const ctrlDiv = h("div", { style: "display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap" });
+  const selSlide = h("select", { "aria-label": "Pilih slide", style: "padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)" });
+  slideNames.forEach((nm, i) => selSlide.append(h("option", { value: i }, "Slide " + (i+1) + ": " + nm)));
+  const btnMulai = h("button", { class: "btn", type: "button", onclick: () => {
+    if (tid) { clearInterval(tid); tid = null; btnMulai.textContent = "▶ Lanjut"; return; }
+    aktif = parseInt(selSlide.value);
+    tid = setInterval(() => { actuals[aktif]++; update(); }, 1000);
+    btnMulai.textContent = "⏸ Jeda";
+  } }, "▶ Mulai");
+  const btnNext = h("button", { class: "btn sec", type: "button", onclick: () => {
+    if (tid) { clearInterval(tid); tid = null; }
+    aktif = Math.min(aktif + 1, slideNames.length - 1);
+    selSlide.value = aktif;
+    btnMulai.textContent = "▶ Mulai";
+    update();
+  } }, "Slide Berikutnya ▶");
+  const btnReset = h("button", { class: "btn sec", type: "button", onclick: () => {
+    if (tid) { clearInterval(tid); tid = null; }
+    aktif = -1; actuals.fill(0);
+    btnMulai.textContent = "▶ Mulai"; update();
+  } }, "Reset");
+  const timerEl = h("div", { style: "font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);min-width:80px" }, "0:00");
+  let dispTid = null;
+  function startDisplay() {
+    if (dispTid) clearInterval(dispTid);
+    dispTid = setInterval(() => { if (aktif >= 0) timerEl.textContent = mmss(actuals[aktif]); }, 200);
+  }
+  startDisplay();
+  ctrlDiv.append(h("label", {}, "Slide: ", selSlide), btnMulai, btnNext, btnReset, timerEl);
+  wrap.append(h("p", { style: "font-size:.9rem;color:var(--muted)" }, "Set target waktu tiap slide (detik), pilih slide, klik Mulai. Tombol 'Slide Berikutnya' otomatis beralih ke slide selanjutnya."), ctrlDiv, tbl);
+  update();
+}
+
+/* === Dashboard Builder === */
+function initDashBuilder() {
+  const wrap = $("#dashbuilder-widget");
+  if (!wrap) return;
+  const inds = [
+    { id:"bor", nama:"BOR", val:"74%", desc:"Bed Occupancy Rate" },
+    { id:"los", nama:"LOS", val:"7,2 hr", desc:"Length of Stay" },
+    { id:"toi", nama:"TOI", val:"2,1 hr", desc:"Turn Over Interval" },
+    { id:"bto", nama:"BTO", val:"38 kali", desc:"Bed Turn Over" },
+    { id:"ndr", nama:"NDR", val:"18‰", desc:"Net Death Rate" },
+    { id:"gdr", nama:"GDR", val:"32‰", desc:"Gross Death Rate" },
+    { id:"alos", nama:"ALOS", val:"6,8 hr", desc:"Avg. Length of Stay" },
+    { id:"poli", nama:"Kunjungan Poli", val:"4.120", desc:"Kunjungan rawat jalan" }
+  ];
+  const visTypes = ["Angka Besar","Bar Chart","Gauge"];
+  let selected = new Set(["bor","los","toi","bto"]);
+  const visChoice = {}; inds.forEach(i => visChoice[i.id] = "Angka Besar");
+
+  const outer = h("div", { class: "dash-builder" });
+  const picker = h("div", { class: "dash-picker" });
+  picker.append(h("h5", {}, "Pilih 4 Indikator:"));
+  inds.forEach(ind => {
+    const cb = h("input", { type: "checkbox", id: "db-" + ind.id, "aria-label": ind.nama, onchange: () => {
+      if (cb.checked) { if (selected.size < 4) selected.add(ind.id); else { cb.checked = false; return; } }
+      else selected.delete(ind.id);
+      renderPreview();
+    } });
+    cb.checked = selected.has(ind.id);
+    const sel = h("select", { "aria-label": "Jenis visual " + ind.nama, style: "font-size:.8rem;margin-left:4px;border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--surface)",
+      onchange: () => { visChoice[ind.id] = sel.value; renderPreview(); } });
+    visTypes.forEach(t => sel.append(h("option", { value: t, selected: t === visChoice[ind.id] }, t)));
+    picker.append(h("label", {}, cb, h("span", {}, " " + ind.nama + " "), sel));
+  });
+
+  const preview = h("div", {});
+  preview.append(h("h5", { style: "margin:0 0 8px" }, "Pratinjau Dasbor (4 panel):"));
+  const grid = h("div", { class: "dash-preview" });
+  preview.append(grid);
+  outer.append(picker, preview);
+  wrap.append(outer);
+
+  function makeGaugeSVG(pct) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox","0 0 100 54");
+    svg.setAttribute("aria-hidden","true");
+    const bg = document.createElementNS(ns, "path");
+    bg.setAttribute("d","M10,50 A40,40 0 0,1 90,50");
+    bg.setAttribute("fill","none"); bg.setAttribute("stroke","var(--line)"); bg.setAttribute("stroke-width","10");
+    const p = Math.min(1, Math.max(0, pct));
+    const angle = Math.PI * p;
+    const x = 50 + 40 * Math.cos(Math.PI - angle);
+    const y = 50 - 40 * Math.sin(Math.PI - angle);
+    const arc = document.createElementNS(ns, "path");
+    arc.setAttribute("d","M10,50 A40,40 0 0," + (p > 0.5 ? 1 : 0) + " " + x.toFixed(1) + "," + y.toFixed(1));
+    arc.setAttribute("fill","none"); arc.setAttribute("stroke","var(--primary)"); arc.setAttribute("stroke-width","10");
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("x","50"); lbl.setAttribute("y","48"); lbl.setAttribute("text-anchor","middle");
+    lbl.setAttribute("style","font-size:12px;font-weight:700;fill:var(--ink)");
+    lbl.textContent = Math.round(p * 100) + "%";
+    svg.append(bg, arc, lbl);
+    return svg;
+  }
+
+  function makeBarSVG(val, max) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox","0 0 100 40");
+    svg.setAttribute("aria-hidden","true");
+    const bg = document.createElementNS(ns, "rect");
+    bg.setAttribute("x","0"); bg.setAttribute("y","10"); bg.setAttribute("width","100"); bg.setAttribute("height","20"); bg.setAttribute("rx","4"); bg.setAttribute("fill","var(--primary-soft)");
+    const w = Math.min(100, Math.max(0, (val / max) * 100));
+    const bar = document.createElementNS(ns, "rect");
+    bar.setAttribute("x","0"); bar.setAttribute("y","10"); bar.setAttribute("width", w.toFixed(1)); bar.setAttribute("height","20"); bar.setAttribute("rx","4"); bar.setAttribute("fill","var(--primary)");
+    svg.append(bg, bar);
+    return svg;
+  }
+
+  function renderPreview() {
+    grid.textContent = "";
+    const selList = inds.filter(i => selected.has(i.id));
+    if (selList.length === 0) { grid.append(h("p", { style: "color:var(--muted)" }, "Pilih minimal 1 indikator.")); return; }
+    selList.slice(0, 4).forEach(ind => {
+      const vis = visChoice[ind.id];
+      const panel = h("div", { class: "dash-panel" });
+      if (vis === "Angka Besar") {
+        panel.append(h("div", { class: "big-num" }, ind.val));
+      } else if (vis === "Gauge") {
+        const pct = parseFloat(ind.val) / 100 || 0.74;
+        panel.append(makeGaugeSVG(pct));
+      } else {
+        const num = parseFloat(ind.val) || 50;
+        panel.append(makeBarSVG(num, num * 1.5));
+        panel.append(h("div", { style: "font-size:.85rem;color:var(--muted)" }, ind.val));
+      }
+      panel.append(h("div", { class: "panel-label" }, ind.nama + ": " + ind.desc));
+      grid.append(panel);
+    });
+  }
+  renderPreview();
+}
+
+/* === PowerPoint Dasar: slide buruk vs baik === */
+let bandingTampil=false;
 document.addEventListener("DOMContentLoaded",()=>{
+  const btn=document.getElementById("btn-bandingkan");
+  if(btn)btn.addEventListener("click",()=>{
+    bandingTampil=!bandingTampil;
+    const ck=document.getElementById("checklist-beda");
+    if(ck)ck.style.display=bandingTampil?"block":"none";
+    btn.textContent=bandingTampil?"Sembunyikan Perbandingan":"Bandingkan (Toggle Buruk/Baik)";
+  });
+});
+
+/* INTI 2: KONTRAS WCAG */
+function hexToRgb(hex){hex=hex.replace(/^#/,"");if(hex.length===3)hex=hex.split("").map(c=>c+c).join("");const n=parseInt(hex,16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};}
+function linearize(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
+function luminance(hex){const {r,g,b}=hexToRgb(hex);return 0.2126*linearize(r)+0.7152*linearize(g)+0.0722*linearize(b);}
+function kontrasRasio(h1,h2){const L1=Math.max(luminance(h1),luminance(h2)),L2=Math.min(luminance(h1),luminance(h2));return(L1+0.05)/(L2+0.05);}
+
+function hitungKontras(){
+  const teks=document.getElementById("warna-teks").value;
+  const latar=document.getElementById("warna-latar").value;
+  const r=kontrasRasio(teks,latar);
+  document.getElementById("rasio-val").textContent=r.toFixed(1)+":1";
+  const pass=r>=4.5;
+  const badge=document.getElementById("badge-wcag");
+  badge.textContent=pass?"✓ AA Lulus (≥4,5:1)":"✗ Gagal AA (<4,5:1)";
+  badge.className="contrast-badge "+(pass?"pass":"fail");
+  const prev=document.getElementById("contrast-preview");
+  prev.style.background=latar;prev.style.color=teks;
+}
+function setPreset(teks,latar){
+  document.getElementById("warna-teks").value=teks;
+  document.getElementById("warna-latar").value=latar;
+  hitungKontras();
+}
+
+/* INTI 3: ATURAN TEKS */
+function updateSlideTeks(){
+  const kata=parseInt(document.getElementById("sl-kata").value)||80;
+  const font=parseInt(document.getElementById("sl-font").value)||18;
+  document.getElementById("out-kata").textContent=kata;
+  document.getElementById("out-font").textContent=font+" pt";
+  const demoJudul=document.getElementById("demo-judul");
+  const demoIsi=document.getElementById("demo-isi");
+  if(demoJudul)demoJudul.style.fontSize=Math.max(font+4,12)+"px";
+  if(demoIsi)demoIsi.style.fontSize=font+"px";
+  document.getElementById("warn-kata").className="aturan-warn"+(kata>150?" vis":"");
+  document.getElementById("warn-font").className="aturan-warn"+(font<18?" vis":"");
+}
+
+/* INTI 4: QUIZ ANIMASI */
+function initQuizAnim(){
+  const soal=[
+    {q:"Fly-in setiap huruf satu per satu untuk teks judul slide",benar:"Mengganggu",jelas:"Animasi per huruf sangat lambat dan mengganggu, audience menunggu terlalu lama sebelum bisa membaca isi."},
+    {q:"Fade-in halus saat berpindah ke section baru presentasi",benar:"Membantu",jelas:"Transisi ringan seperti Fade membantu audience menyadari perpindahan topik tanpa mengalihkan perhatian."},
+    {q:"Objek 'bounce' terus-menerus saat slide sedang diam",benar:"Mengganggu",jelas:"Gerakan konstan saat slide diam mengalihkan perhatian dari penjelasan pembicara."},
+    {q:"Bullet point muncul satu per satu saat pembicara mengklik",benar:"Membantu",jelas:"Animasi Appear/Fade per poin fungsional: audience fokus pada poin yang sedang dibahas, bukan membaca semuanya sekaligus."},
+    {q:"Transisi berbeda-beda (Random) di setiap pergantian slide",benar:"Mengganggu",jelas:"Konsistensi transisi penting. Variasi transisi random terlihat tidak profesional dan memecah konsentrasi."}
+  ];
+  const container=document.getElementById("quiz-anim-container");
+  let jawab=new Array(soal.length).fill(null);
+  soal.forEach((s,i)=>{
+    const div=h("div",{class:"anim-soal"});
+    div.append(h("p",{},(i+1)+". "+s.q));
+    const fb=h("div",{class:"anim-fb","aria-live":"polite"});
+    const btnM=h("button",{type:"button",class:"anim-btn",onclick:()=>pilih(i,"Membantu",btnM,btnG,fb,s)},"Membantu");
+    const btnG=h("button",{type:"button",class:"anim-btn",onclick:()=>pilih(i,"Mengganggu",btnM,btnG,fb,s)},"Mengganggu");
+    div.append(h("div",{class:"anim-btns"},btnM,btnG),fb);
+    container.append(div);
+  });
+  function pilih(i,jawaban,bM,bG,fb,s){
+    if(jawab[i]!==null)return;
+    jawab[i]=jawaban;
+    bM.className="anim-btn"+(jawab[i]==="Membantu"?"Membantu"===s.benar?" membantu":" mengganggu":"");
+    bG.className="anim-btn"+(jawab[i]==="Mengganggu"?"Mengganggu"===s.benar?" mengganggu":" membantu":"");
+    bM.disabled=true;bG.disabled=true;
+    fb.textContent=(jawaban===s.benar?"Benar! ":"Kurang tepat. ")+s.jelas;
+    if(jawab.filter(j=>j!==null).length===soal.length){
+      document.getElementById("btn-cek-anim").style.display="";
+    }
+  }
+  document.getElementById("btn-cek-anim").addEventListener("click",()=>{
+    const b=jawab.filter((j,i)=>j===soal[i].benar).length;
+    const sk=document.getElementById("quiz-anim-skor");
+    sk.style.display="";sk.textContent="Skor: "+b+" / "+soal.length+": "+(b===soal.length?"Sempurna!":b>=3?"Bagus!":"Pelajari lagi.");
+  });
+}
+
+/* PRAKTIK: EDITOR SLIDE */
+const LAYOUTS=[
+  {nama:"Judul + Subjudul",kode:"a",desc:"Slide pembuka",fields:[{id:"judul",label:"Judul (max 8 kata)",type:"input"},{id:"sub",label:"Subjudul (max 10 kata)",type:"input"}]},
+  {nama:"Judul + 4 Poin",kode:"b",desc:"Konten utama",fields:[{id:"judul",label:"Judul",type:"input"},{id:"p1",label:"Poin 1 (≤8 kata)",type:"input"},{id:"p2",label:"Poin 2 (≤8 kata)",type:"input"},{id:"p3",label:"Poin 3 (≤8 kata)",type:"input"},{id:"p4",label:"Poin 4 (≤8 kata)",type:"input"}]},
+  {nama:"Judul + 2 Kolom",kode:"c",desc:"Perbandingan",fields:[{id:"judul",label:"Judul",type:"input"},{id:"k1judul",label:"Kolom Kiri (judul)",type:"input"},{id:"k1isi",label:"Kolom Kiri (isi)",type:"input"},{id:"k2judul",label:"Kolom Kanan (judul)",type:"input"},{id:"k2isi",label:"Kolom Kanan (isi)",type:"input"}]},
+  {nama:"Judul + Angka Besar",kode:"d",desc:"Statistik kunci",fields:[{id:"judul",label:"Judul",type:"input"},{id:"angka",label:"Angka Besar",type:"input"},{id:"keterangan",label:"Keterangan singkat",type:"input"}]}
+];
+let layoutAktif=0;
+let slideWarna={bg:"#ffffff",teks:"#12303a"};
+let nilaiField={};
+
+function setSlideWarna(bg,teks){
+  slideWarna={bg,teks};
+  renderSlideEditor();
+  nilaiPenilaian();
+}
+
+function renderSlideEditor(){
+  const preview=document.getElementById("slide-editor-preview");
+  const L=LAYOUTS[layoutAktif];
+  const v=nilaiField;
+  preview.style.background=slideWarna.bg;
+  preview.style.color=slideWarna.teks;
+  preview.textContent="";
+  if(L.kode==="a"){
+    const judulEl=h("div",{style:"font-size:22px;font-weight:700;margin-bottom:8px"},v.judul||"Judul Slide");
+    const subEl=h("div",{style:"font-size:16px;opacity:.8"},v.sub||"Subjudul / nama penyusun");
+    preview.append(judulEl,subEl);
+  }else if(L.kode==="b"){
+    preview.append(h("div",{style:"font-size:20px;font-weight:700;margin-bottom:8px;border-bottom:2px solid;padding-bottom:4px"},v.judul||"Judul Slide"));
+    const ul=h("ul",{style:"margin:0;padding-left:20px;font-size:15px;line-height:1.8"});
+    ["p1","p2","p3","p4"].forEach(k=>{if(v[k])ul.append(h("li",{},v[k]));});
+    if(!ul.children.length)ul.append(h("li",{},"Poin pertama..."));
+    preview.append(ul);
+  }else if(L.kode==="c"){
+    preview.append(h("div",{style:"font-size:20px;font-weight:700;margin-bottom:8px"},v.judul||"Judul"));
+    const grid=h("div",{style:"display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1"});
+    const k1=h("div",{style:"border:1px solid;border-radius:6px;padding:8px;font-size:13px"});k1.append(h("div",{style:"font-weight:700;margin-bottom:4px"},v.k1judul||"Kiri"),h("div",{},v.k1isi||"Isi kolom kiri"));
+    const k2=h("div",{style:"border:1px solid;border-radius:6px;padding:8px;font-size:13px"});k2.append(h("div",{style:"font-weight:700;margin-bottom:4px"},v.k2judul||"Kanan"),h("div",{},v.k2isi||"Isi kolom kanan"));
+    grid.append(k1,k2);preview.append(grid);
+  }else if(L.kode==="d"){
+    preview.append(h("div",{style:"font-size:18px;font-weight:700;margin-bottom:4px"},v.judul||"Statistik Kunci"));
+    preview.append(h("div",{style:"font-size:48px;font-weight:900;color:var(--c1);line-height:1"},v.angka||"1.254"));
+    preview.append(h("div",{style:"font-size:14px;opacity:.8"},v.keterangan||"Total kunjungan bulan ini"));
+  }
+}
+
+function hitungPoin(str){return str?str.trim().split(/\s+/).filter(Boolean).length:0;}
+
+function nilaiPenilaian(){
+  const penilai=document.getElementById("penilai");const skor=document.getElementById("skor-editor");
+  penilai.textContent="";
+  const L=LAYOUTS[layoutAktif];let ok=0,total=3;
+  // Kriteria 1: jumlah poin
+  let poinOk=true;
+  if(L.kode==="b"){const poin=["p1","p2","p3","p4"].filter(k=>nilaiField[k]).length;poinOk=poin<=6;}
+  penilai.append(h("div",{class:"penilai-baris"},h("span",{},"Jumlah poin ≤6"),h("span",{class:"penilai-badge "+(poinOk?"ok":"no")},poinOk?"✓ Terpenuhi":"✗ Terlalu banyak")));
+  if(poinOk)ok++;
+  // Kriteria 2: panjang poin
+  let panjangOk=true;
+  if(L.kode==="b"){["p1","p2","p3","p4"].forEach(k=>{if(nilaiField[k]&&hitungPoin(nilaiField[k])>8)panjangOk=false;});}
+  penilai.append(h("div",{class:"penilai-baris"},h("span",{},"Panjang per poin ≤8 kata"),h("span",{class:"penilai-badge "+(panjangOk?"ok":"no")},panjangOk?"✓ Terpenuhi":"✗ Ada poin terlalu panjang")));
+  if(panjangOk)ok++;
+  // Kriteria 3: kontras
+  const r=kontrasRasio(slideWarna.teks,slideWarna.bg);const kontrasOk=r>=4.5;
+  penilai.append(h("div",{class:"penilai-baris"},h("span",{},"Kontras warna ≥4,5:1"),h("span",{class:"penilai-badge "+(kontrasOk?"ok":"no")},kontrasOk?"✓ "+r.toFixed(1)+":1":"✗ "+r.toFixed(1)+":1, terlalu rendah")));
+  if(kontrasOk)ok++;
+  skor.textContent="Total skor: "+ok+" / "+total+" kriteria terpenuhi";
+}
+
+function initEditorSlide(){
+  // Layout kartu
+  const kartuWrap=document.getElementById("layout-kartu");
+  LAYOUTS.forEach((L,i)=>{
+    const btn=h("button",{type:"button",class:"lk"+(i===0?" aktif":""),onclick:()=>{
+      layoutAktif=i;nilaiField={};
+      $$(".lk",kartuWrap).forEach((b,j)=>b.classList.toggle("aktif",j===i));
+      renderForm();renderSlideEditor();nilaiPenilaian();
+    }},h("div",{style:"font-weight:700"},L.nama),h("div",{style:"font-size:.8rem;opacity:.7"},L.desc));
+    kartuWrap.append(btn);
+  });
+  function renderForm(){
+    const form=document.getElementById("editor-form");form.textContent="";
+    LAYOUTS[layoutAktif].fields.forEach(f=>{
+      const inp=h("input",{type:"text","aria-label":f.label,placeholder:f.label,oninput:()=>{nilaiField[f.id]=inp.value;renderSlideEditor();nilaiPenilaian();}});
+      inp.value=nilaiField[f.id]||"";
+      form.append(h("label",{},h("span",{},f.label),inp));
+    });
+  }
+  renderForm();renderSlideEditor();nilaiPenilaian();
+}
+
+/* === Timer & agenda === */
+function initSegmen() {
+  const segs = $$("section.seg"), agenda = $("#agenda");
+  let mulai = 0;
+  const links = [];
+  segs.forEach((s, i) => {
+    const min = Number(s.dataset.min || 0), judul = s.dataset.judul || ("Segmen " + (i + 1));
+    const head = h("div", { class: "seg-head" }, h("h3", {}, judul));
+     s.prepend(head);
+    const a = h("a", { href: "#" + s.id }, h("span", { class: "mnt" }, mulai + "–" + (mulai + min) + "'"), h("span", {}, judul), h("span", { class: "tick", "aria-label": "selesai" }, "✓"));
+    agenda.append(a); links.push({ a, s }); mulai += min;
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.a.setAttribute("aria-current", String(l.s === e.target))); }), { rootMargin: "-20% 0px -70% 0px" });
+    segs.forEach(s => io.observe(s));
+  }
+}
+function isiHero() {
+  document.title = "Pertemuan " + KONFIG.nomor + ": " + KONFIG.judul + " | Komputer Rumah Sakit";
+  $("#hdr-judul").textContent = KONFIG.judul;
+  $("#hdr-sub").textContent = "Komputer Rumah Sakit · Pertemuan " + KONFIG.nomor;
+  $("#hero-kode").textContent = "Pertemuan " + KONFIG.nomor + " · " + KONFIG.cpmk.split(":")[0];
+  $("#hero-judul").textContent = KONFIG.judul;
+  $("#hero-cpmk").textContent = KONFIG.cpmk;
+  KONFIG.tujuan.forEach(t => $("#hero-tujuan").append(h("li", {}, t)));
+}
+document.addEventListener("DOMContentLoaded", () => {
   isiHero();
-  $$("[data-widget]").forEach(el=>{const fn=W[el.dataset.widget];if(!fn)return;try{fn(el);}catch(e){el.append(h("p",{class:"err"},"Widget gagal ("+el.dataset.widget+"): "+e.message));}});
-  initSegmen();
-  window.addEventListener("beforeprint",()=>$$("details").forEach(x=>x.setAttribute("open","")));
+  $$("[data-widget]").forEach(el => {
+    const fn = W[el.dataset.widget];
+    if (!fn) return;
+    try { fn(el); } catch (e) { el.append(h("p", { class: "err" }, "Widget gagal (" + el.dataset.widget + "): " + e.message)); }
+  });
+  initTabs(); initSegmen();
+  hitungKontras(); updateSlideTeks(); initQuizAnim(); initEditorSlide();
+  initStoryToggle(); initKalkulator(); initMiniDeck(); initRehearsal(); initDashBuilder();
+  window.addEventListener("beforeprint", () => $$("details").forEach(x => x.setAttribute("open", "")));
 });
 </script>
 

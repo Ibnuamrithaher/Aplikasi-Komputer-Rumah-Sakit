@@ -3,24 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pertemuan 10: Microsoft PowerPoint: Desain Slide, Data Storytelling | Komputer Rumah Sakit</title>
+<title>Pertemuan 10: Excel: Fungsi Logika, Lookup, dan PivotTable | Komputer Rumah Sakit</title>
 <style>
 :root{
-  --bg:#f6faf9; --surface:#ffffff; --ink:#12303a; --muted:#5b7480; --line:#d5e3e6;
-  --primary:#0b7285; --primary-ink:#ffffff; --primary-soft:#d3f0f4;
-  --accent:#e8590c; --ok:#2b8a3e; --ok-soft:#dff3e3; --warn:#e67700; --bad:#c92a2a; --bad-soft:#fbe1e1;
-  --c1:#0b7285; --c2:#e8590c; --c3:#7048e8; --c4:#2b8a3e; --c5:#c2255c; --c6:#f08c00; --c7:#1971c2; --c8:#5c940d;
-  --shadow:0 1px 2px rgba(18,48,58,.08),0 6px 18px rgba(18,48,58,.06);
-  --r:12px;
+  --bg:#f6faf9;--surface:#ffffff;--ink:#12303a;--muted:#5b7480;--line:#d5e3e6;
+  --primary:#0b7285;--primary-ink:#ffffff;--primary-soft:#d3f0f4;
+  --accent:#e8590c;--ok:#2b8a3e;--ok-soft:#dff3e3;--warn:#e67700;--bad:#c92a2a;--bad-soft:#fbe1e1;
+  --c1:#0b7285;--c2:#e8590c;--c3:#7048e8;--c4:#2b8a3e;--c5:#c2255c;--c6:#f08c00;--c7:#1971c2;--c8:#5c940d;
+  --shadow:0 1px 2px rgba(18,48,58,.08),0 6px 18px rgba(18,48,58,.06);--r:12px;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0e1b20; --surface:#15272e; --ink:#e6f1f3; --muted:#9bb2ba; --line:#27414a;
-    --primary:#3bc0d6; --primary-ink:#06222a; --primary-soft:#14414b;
-    --accent:#ff922b; --ok:#69db7c; --ok-soft:#173a22; --warn:#ffc078; --bad:#ff8787; --bad-soft:#4a1d1d;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
-  }
-}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0e1b20;--surface:#15272e;--ink:#e6f1f3;--muted:#9bb2ba;--line:#27414a;
+  --primary:#3bc0d6;--primary-ink:#06222a;--primary-soft:#14414b;
+  --accent:#ff922b;--ok:#69db7c;--ok-soft:#173a22;--warn:#ffc078;--bad:#ff8787;--bad-soft:#4a1d1d;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:light dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
@@ -56,7 +53,7 @@ main{min-width:0}
 .hero h2{margin:10px 0 6px;font-size:1.9rem;line-height:1.2}
 .hero p{margin:6px 0;opacity:.95}
 .hero ul{margin:8px 0 0;padding-left:20px}
-@media (prefers-color-scheme: dark){.hero{background:linear-gradient(135deg,#0e5560,#12707f)}}
+@media(prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#0e5560,#12707f)}}
 .seg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:90px}
 .seg-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .seg-head h3{margin:0;font-size:1.3rem;flex:1 1 240px;line-height:1.3}
@@ -69,6 +66,7 @@ h4{margin:18px 0 6px;font-size:1.1rem}
 p{margin:8px 0}
 .cerita{border-left:5px solid var(--accent);background:var(--bg);padding:10px 16px;border-radius:0 8px 8px 0;font-style:italic}
 .note{background:var(--primary-soft);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.warn-box{background:var(--bad-soft);border-radius:8px;padding:10px 14px;margin:12px 0}
 .err{color:var(--bad);font-weight:700}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
@@ -90,127 +88,63 @@ details>div,details>p{padding:8px 14px}
 .quiz label.salah{background:var(--bad-soft)}
 .quiz .fb{font-size:.95rem;margin:6px 0 0}
 .quiz .skor{font-weight:700;font-size:1.05rem;margin:10px 0}
-.sl{list-style:none;padding:0;margin:8px 0}
-.sl li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:var(--bg)}
-.sl li.benar{border-color:var(--ok);background:var(--ok-soft)}
-.sl li.salah{border-color:var(--bad);background:var(--bad-soft)}
-.sl .txt{flex:1}
-.sl button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 10px}
-.tablist{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
-.tablist button{border:0;background:none;padding:8px 16px;border-radius:8px 8px 0 0;font-weight:600;color:var(--muted)}
-.tablist button[aria-selected="true"]{background:var(--primary-soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--primary)}
-.tabpanel{padding:14px 4px}
-.tabpanel[hidden]{display:none}
+.dm{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.dm{grid-template-columns:1fr}}
+.dm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;margin:6px 0}
+.dm-slot{min-height:44px;border:2px dashed var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);text-align:left}
+.dm-slot.isi{border-style:solid;border-color:var(--primary)}
+.dm-slot.benar{border-color:var(--ok);background:var(--ok-soft)}
+.dm-slot.salah{border-color:var(--bad);background:var(--bad-soft)}
+.dm-bank{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.dm-item{border:2px solid var(--primary);background:var(--surface);border-radius:8px;padding:6px 12px}
+.dm-item.pilih{background:var(--primary);color:var(--primary-ink)}
+.hs-stage{position:relative;max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.hs-stage svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
+  border:3px solid #fff;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hs-dot{width:28px;height:28px;font-size:.85rem}
+.hs-dot[aria-pressed="true"]{background:var(--primary)}
+.hs-info{max-width:640px;margin:10px auto 0;min-height:70px;background:var(--primary-soft);border-radius:10px;padding:10px 14px}
+.checklist{list-style:none;padding:0;margin:8px 0}
+.checklist li{margin:4px 0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:4px 6px;border-radius:6px}
+.checklist input{width:20px;height:20px;margin-top:4px;flex:none}
+.checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+.prog{height:12px;background:var(--primary-soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.ms-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:480px}
+table.ms{border-collapse:collapse;font-size:.95rem;min-width:100%}
+table.ms th{background:var(--primary-soft);position:sticky;top:0;z-index:1;border:1px solid var(--line);padding:2px 8px;font-weight:600}
+table.ms th.rh{position:sticky;left:0;top:auto;z-index:1}
+table.ms td{border:1px solid var(--line);padding:0;min-width:96px}
+table.ms input{width:100%;border:0;background:transparent;padding:4px 8px;font-size:.95rem}
+table.ms input:focus{background:var(--primary-soft);outline:2px solid var(--primary);outline-offset:-2px}
+table.ms input.num{text-align:right}
+table.ms input.err{color:var(--bad)}
+.ms-bar{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.ms-bar .addr{min-width:54px;font-weight:700;background:var(--primary-soft);padding:2px 10px;border-radius:6px;text-align:center}
+.ms-bar .fx{flex:1;min-width:160px;font-family:ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--surface)}
+.shot{margin:12px 0;text-align:center}
+.shot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);background:#fff}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--bg);font-size:.9em}
+.excel-intro{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.excel-intro>div{flex:1 1 320px}
+.excel-logo{width:96px;height:96px;flex:none}
+.cs td{min-width:64px}
+.cs td button{display:block;width:100%;min-height:38px;border:0;background:transparent}
+.cs td button:hover{background:var(--primary-soft)}
+.tantangan{list-style:none;padding:0}
+.tantangan li{padding:6px 10px;margin:4px 0;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.95rem}
+.tantangan li.ok{background:var(--ok-soft);border-color:var(--ok)}
 textarea.reflect{width:100%;min-height:100px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface)}
 .banding{display:grid;gap:8px;max-width:520px}
 .banding .row{display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center}
 .banding .track{height:18px;background:var(--primary-soft);border-radius:99px;overflow:hidden}
 .banding .track i{display:block;height:100%;background:var(--primary);width:0;transition:width .4s}
 .banding .row.post .track i{background:var(--ok)}
-.prog{height:12px;background:var(--primary-soft);border-radius:99px;overflow:hidden;margin:8px 0}
-.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
-/* Custom P10 */
-.story-toggle-bar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
-.story-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.story-panel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
-.story-panel h5{margin:0 0 8px;font-size:1rem}
-.story-panel.raw h5{color:var(--muted)}
-.story-panel.narasi h5{color:var(--primary)}
-.hilite{background:#ffd43b;color:#000;padding:1px 4px;border-radius:3px;font-weight:600}
-.hilite.bad{background:var(--bad-soft);color:var(--bad)}
-.hilite.ok{background:var(--ok-soft);color:var(--ok)}
-.principles{counter-reset:pr;list-style:none;padding:0}
-.principles li{counter-increment:pr;padding:8px 12px 8px 48px;position:relative;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.principles li::before{content:counter(pr);position:absolute;left:12px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;line-height:24px;text-align:center}
-.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:12px 0}
-.ind-card{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:16px;text-align:center;transition:border-color .25s}
-.ind-card .val{font-size:2rem;font-weight:700;line-height:1.1;color:var(--primary)}
-.ind-card .lbl{font-size:.85rem;color:var(--muted);margin:4px 0}
-.ind-card .rumus{font-size:.78rem;font-family:ui-monospace,Consolas,monospace;color:var(--muted);background:var(--primary-soft);padding:3px 8px;border-radius:4px;display:inline-block;margin:6px 0}
-.ind-card .status{font-size:.85rem;font-weight:700;margin-top:6px;padding:3px 10px;border-radius:99px;display:inline-block}
-.ind-card.ok{border-color:var(--ok)}.ind-card.ok .val{color:var(--ok)}.ind-card.ok .status{background:var(--ok-soft);color:var(--ok)}
-.ind-card.warn{border-color:var(--warn)}.ind-card.warn .val{color:var(--warn)}.ind-card.warn .status{background:#fff3e0;color:var(--warn)}
-.ind-card.bad{border-color:var(--bad)}.ind-card.bad .val{color:var(--bad)}.ind-card.bad .status{background:var(--bad-soft);color:var(--bad)}
-.calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
-.calc-field{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.calc-field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px;font-weight:600}
-.calc-field input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--surface);font-size:1rem}
-.minideck{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.deck-nav{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--primary-soft);flex-wrap:wrap}
-.deck-nav .jump-btns{display:flex;gap:4px;flex-wrap:wrap}
-.deck-nav .jump-btns button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-weight:700}
-.deck-nav .jump-btns button.aktif{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
-.slide-area{padding:20px 24px;min-height:200px}
-.slide-frame{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;min-height:180px}
-.slide-frame h4{margin:0 0 10px;color:var(--primary)}
-.slide-frame .slide-num{font-size:.8rem;color:var(--muted);float:right}
-.rehear-table{width:100%;border-collapse:collapse;font-size:.95rem}
-.rehear-table th,.rehear-table td{border:1px solid var(--line);padding:7px 12px;text-align:center}
-.rehear-table th{background:var(--primary-soft)}
-.rehear-table td.aktif-row{background:var(--primary-soft);font-weight:700}
-.rehear-table td.over{color:var(--bad);font-weight:700}
-.rehear-table td.ok{color:var(--ok)}
-.dash-builder{display:grid;grid-template-columns:280px 1fr;gap:20px}
-.dash-picker{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
-.dash-picker h5{margin:0 0 10px;font-size:1rem}
-.dash-picker label{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:.95rem}
-.dash-picker label:hover{background:var(--primary-soft)}
-.dash-picker input[type=checkbox]{width:18px;height:18px}
-.dash-preview{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dash-panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.dash-panel .big-num{font-size:2.4rem;font-weight:700;color:var(--primary)}
-.dash-panel .panel-label{font-size:.85rem;color:var(--muted);margin-top:4px}
-.gauge-wrap{position:relative;width:100px;height:54px;overflow:hidden;margin:0 auto 6px}
-.gauge-wrap svg{width:100%;height:100%}
-/* Dari PowerPoint Dasar */
-/* Slide preview */
-.slide-16-9{aspect-ratio:16/9;border:2px solid #bbb;border-radius:8px;overflow:hidden;position:relative;box-shadow:var(--shadow);max-width:560px}
-.slide-buruk{background:#dd0000;color:#000;padding:16px;font-size:8.5px;line-height:1.3}
-.slide-buruk .judul{font-size:12px;font-family:Impact,sans-serif}
-.slide-buruk .isi{font-family:Arial,sans-serif}
-.slide-baik{background:#fff;color:#12303a;padding:20px 24px;display:flex;flex-direction:column;justify-content:center}
-.slide-baik .judul{font-size:22px;font-weight:700;color:#0b7285;margin-bottom:10px;border-bottom:3px solid #0b7285;padding-bottom:6px}
-.slide-baik .poin{font-size:14px;line-height:1.7;list-style:disc;padding-left:18px}
-.slide-panel-label{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
-/* Contrast checker */
-.contrast-wrap{max-width:480px}
-.color-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.color-row label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
-.color-row input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:2px}
-.contrast-result{font-size:1.2rem;font-weight:700;margin:8px 0}
-.contrast-badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
-.contrast-badge.pass{background:var(--ok-soft);color:var(--ok)}.contrast-badge.fail{background:var(--bad-soft);color:var(--bad)}
-.contrast-preview{padding:14px 18px;border-radius:8px;font-size:1rem;margin:10px 0;border:1px solid var(--line)}
-.preset-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-/* Aturan teks */
-.slide-teks-demo{aspect-ratio:16/9;border:2px solid #bbb;border-radius:8px;overflow:hidden;max-width:480px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px;background:var(--slidekulit,#ffffff);color:var(--slideteks,#111);position:relative}
-.slide-teks-demo .judul-demo{font-weight:700;line-height:1.2;color:var(--slideteks,#111)}
-.aturan-warn{background:var(--bad-soft);border-left:4px solid var(--bad);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.9rem;margin:6px 0;display:none}
-.aturan-warn.vis{display:block}
-/* Quiz animasi */
-.anim-soal{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--bg)}
-.anim-soal p{margin:0 0 8px;font-weight:700}
-.anim-btns{display:flex;gap:8px}
-.anim-btn{border:2px solid var(--line);border-radius:8px;padding:8px 16px;background:var(--surface);cursor:pointer;font-size:.9rem;transition:border-color .15s}
-.anim-btn:hover{border-color:var(--primary)}
-.anim-btn.membantu{border-color:var(--ok);background:var(--ok-soft)}
-.anim-btn.mengganggu{border-color:var(--bad);background:var(--bad-soft)}
-.anim-fb{font-size:.9rem;color:var(--muted);margin-top:4px}
-/* Slide editor */
-.layout-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:12px}
-.lk{border:2px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center;cursor:pointer;font-size:.85rem;background:var(--bg)}
-.lk:hover{border-color:var(--primary)}.lk.aktif{border-color:var(--primary);background:var(--primary-soft);font-weight:700}
-.editor-form{display:grid;gap:8px}
-.editor-form label{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:start;font-size:.9rem}
-.editor-form input,.editor-form textarea{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--surface);width:100%}
-.penilai{display:grid;gap:6px;margin-top:10px;font-size:.9rem}
-.penilai-baris{display:grid;grid-template-columns:1fr 80px;align-items:center;gap:8px}
-.penilai-badge{font-weight:700;text-align:right}
-.penilai-badge.ok{color:var(--ok)}.penilai-badge.no{color:var(--bad)}
-.slide-editor-preview{aspect-ratio:16/9;border:2px solid #bbb;border-radius:8px;overflow:hidden;max-width:540px;padding:18px 24px;display:flex;flex-direction:column;justify-content:center;margin:12px 0;box-shadow:var(--shadow)}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px}nav.agenda{position:static;max-height:none}nav.agenda .list{display:flex;flex-wrap:wrap}.story-panels{grid-template-columns:1fr}.dash-builder{grid-template-columns:1fr}}
-@media(max-width:600px){.ind-grid{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.kode-box{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:.95rem;display:inline-block;margin:2px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px}nav.agenda{position:static;max-height:none}nav.agenda .list{display:flex;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
   :root{--bg:#fff;--surface:#fff;--ink:#000;--line:#999;--muted:#333}
   body{font-size:12pt}
@@ -218,7 +152,6 @@ textarea.reflect{width:100%;min-height:100px;border:1px solid var(--line);border
   .wrap{display:block;padding:0}
   .seg,.hero{box-shadow:none;break-inside:avoid-page;border:1px solid #999}
   .hero{background:#fff;color:#000}
-  .tabpanel[hidden]{display:block!important}
 }
 
 /* Tanpa sidebar agenda, dengan layar penuh */
@@ -230,313 +163,361 @@ nav.agenda{display:none!important}
 </head>
 <body>
 <a class="skip" href="#konten">Lewati ke konten</a>
+
 <header class="top">
-  <h1><span id="hdr-judul">Memuat…</span><small id="hdr-sub">Komputer Rumah Sakit</small></h1>
+  <h1><span id="hdr-judul">Excel: Fungsi Logika, Lookup, dan PivotTable</span><small id="hdr-sub">Komputer Rumah Sakit · Pertemuan 10</small></h1>
   <button class="btn sec" type="button" id="btn-layar-penuh" aria-pressed="false">Layar penuh</button> <button class="btn" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
 </header>
+
 <div class="wrap">
   <nav class="agenda" aria-label="Agenda 90 menit">
     <h2>Agenda 90 menit</h2>
     <div class="list" id="agenda"></div>
   </nav>
+
   <main id="konten">
     <div class="hero">
-      <span class="kode" id="hero-kode"></span>
-      <h2 id="hero-judul"></h2>
+      <span class="kode" id="hero-kode">Pertemuan 10 · CPMK-2</span>
+      <h2 id="hero-judul">Excel: Fungsi Logika, Lookup, dan PivotTable</h2>
       <p id="hero-cpmk"></p>
       <ul id="hero-tujuan"></ul>
     </div>
 
+    <!-- ===== PRE-TEST ===== -->
     <section class="seg" id="seg-pre" data-judul="Pre-test" data-min="10">
-      <p>Jawab 5 soal ini jujur, tidak ada penalti. Ini hanya melihat titik awal kalian.</p>
+      <p>Jawab dulu tanpa takut salah, ini hanya untuk melihat titik awal kalian sebelum belajar.</p>
       <div data-widget="quiz" data-src="quiz-pre" data-role="pre" class="quiz"></div>
       <script type="application/json" id="quiz-pre">
-      {"judul":"Pre-test Pertemuan 10","soal":[
-        {"q":"Font minimum yang aman dibaca dari jarak 3 meter pada proyektor adalah:","opsi":["8 pt","12 pt","18 pt","24 pt"],"benar":3,"jelas":"Aturan umum presentasi: minimal 24 pt untuk isi, 36 pt atau lebih untuk judul. Di bawah 18 pt tidak terbaca dari kursi belakang."},
-        {"q":"Rasio kontras WCAG AA minimum untuk teks normal adalah:","opsi":["2:1","3:1","4,5:1","7:1"],"benar":2,"jelas":"WCAG AA mensyaratkan rasio kontras minimal 4,5:1 untuk teks normal (di bawah 18 pt) agar dapat dibaca penderita gangguan penglihatan."},
-        {"q":"Rumus BOR (Bed Occupancy Rate) yang benar adalah …","opsi":["(Pasien Keluar ÷ Tempat Tidur) × 100%","(Hari Perawatan ÷ (TT × Hari Periode)) × 100%","Hari Perawatan ÷ Pasien Keluar","(TT × Hari Periode) ÷ Pasien Keluar"],"benar":1,"jelas":"BOR mengukur persentase TT terpakai = HP ÷ (TT × Periode) × 100%."},
-        {"q":"'Data storytelling' dalam presentasi RS bertujuan …","opsi":["Menyembunyikan data negatif","Menambah slide sebanyak-banyaknya","Mengubah angka menjadi narasi yang mendorong keputusan","Menghapus grafik agar lebih ringkas"],"benar":2,"jelas":"Data storytelling menyajikan angka dengan konteks, narasi, dan visual yang memudahkan keputusan."},
-        {"q":"Fitur PowerPoint untuk navigasi non-linear (lompat ke slide mana saja) adalah …","opsi":["Slide Sorter","Presenter View","Action Button / Hyperlink","Rehearse Timings"],"benar":2,"jelas":"Action Button dan Hyperlink memungkinkan lompat ke slide mana pun tanpa urutan linear."}
-      ]}
+      {"judul": "Pre-test", "soal": [{"q": "Rumus =IF(D2<E2,\"Pesan ulang\",\"Aman\") menghasilkan \"Pesan ulang\" jika…", "opsi": ["D2 lebih besar dari E2", "D2 lebih kecil dari E2", "D2 sama dengan E2", "E2 kosong"], "benar": 1, "jelas": "IF menguji syarat D2<E2. Jika benar, hasilnya argumen kedua (\"Pesan ulang\"); jika salah, argumen ketiga (\"Aman\")."}, {"q": "Fungsi untuk menghitung banyaknya kunjungan Poli Anak dari sebuah daftar adalah…", "opsi": ["SUM", "COUNT", "COUNTIF", "AVERAGE"], "benar": 2, "jelas": "COUNTIF menghitung sel yang memenuhi satu syarat, misalnya sama dengan \"Poli Anak\". COUNT hanya menghitung sel berisi angka."}, {"q": "VLOOKUP dipakai untuk…", "opsi": ["Menjumlahkan angka bersyarat", "Mengambil data dari tabel acuan berdasarkan kode", "Mengurutkan data", "Membuat grafik"], "benar": 1, "jelas": "VLOOKUP mencari sebuah nilai (misalnya kode poli) di kolom pertama tabel acuan, lalu mengambil data di kolom lain pada baris yang sama."}, {"q": "Fitur untuk menampilkan hanya baris pasien BPJS tanpa menghapus baris lain adalah…", "opsi": ["Sort", "Filter", "Delete", "Hide Sheet"], "benar": 1, "jelas": "Filter menyembunyikan sementara baris yang tidak memenuhi kriteria. Data tidak hilang dan bisa ditampilkan lagi."}, {"q": "PivotTable paling tepat untuk…", "opsi": ["Mengetik surat", "Merekap data besar per kategori dengan cepat, misalnya jumlah kunjungan per poli", "Memberi warna sel", "Mengganti nama sheet"], "benar": 1, "jelas": "PivotTable meringkas data mentah menjadi tabel rekap (jumlah, total, rata-rata) per kategori hanya dengan menyeret kolom."}]}
       </script>
     </section>
 
-    <section class="seg" id="seg-dasar1" data-judul="Prinsip Desain Slide: Buruk vs Baik" data-min="7">
-      <p>Bandingkan dua versi slide presentasi laporan kunjungan RS. Klik "Bandingkan" untuk toggle.</p>
-      <div class="grid2">
-        <div id="panel-buruk">
-          <div class="slide-panel-label">Versi: Buruk</div>
-          <div class="slide-16-9 slide-buruk">
-            <div class="judul">LAPORAN KUNJUNGAN PASIEN BULANAN RS SEHAT CITRA - NOVEMBER 2026</div>
-            <div class="isi">
-              • Total kunjungan: 1.254 pasien<br>
-              • Poli Umum: 312 pasien (tertinggi)<br>
-              • Poli Gigi: 189 pasien<br>
-              • Poli Anak: 145 pasien<br>
-              • Poli THT: 98 pasien<br>
-              • Poli Jantung: 87 pasien<br>
-              • Poli Kandungan: 112 pasien<br>
-              • Poli Mata: 76 pasien<br>
-              • Poli Bedah: 65 pasien<br>
-              • IGD: 170 pasien<br>
-              • BPJS: 65% dari total<br>
-              • Umum: 35% dari total<br>
-              • BOR bulan ini: 78%<br>
-              • Target BOR: 80%<br>
-              • Catatan: perlu penambahan tenaga medis poli umum karena antrian rata-rata 45 menit
-            </div>
-          </div>
-        </div>
-        <div id="panel-baik">
-          <div class="slide-panel-label">Versi: Baik</div>
-          <div class="slide-16-9 slide-baik">
-            <div class="judul">Kunjungan Pasien: November 2026</div>
-            <ul class="poin">
-              <li>Total: <strong>1.254 pasien</strong></li>
-              <li>Poli Umum tertinggi: <strong>312 kunjungan</strong></li>
-              <li>BOR: <strong>78%</strong> (target 80%)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <p style="margin-top:12px"><button class="btn sec" id="btn-bandingkan" type="button">Bandingkan (Toggle Buruk/Baik)</button></p>
-      <div id="checklist-beda" style="margin-top:12px;display:none">
-        <h4>6 Perbedaan Utama</h4>
-        <ol style="font-size:.95rem">
-          <li>Font minimum: Buruk 8–10 pt &rarr; Baik 14–22 pt (terbaca dari 3 m)</li>
-          <li>Jumlah poin: Buruk 15 poin &rarr; Baik 3 poin (1 slide 1 fokus)</li>
-          <li>Warna latar: Buruk merah menyilaukan &rarr; Baik putih bersih</li>
-          <li>Konsistensi font: Buruk campuran Impact+Arial &rarr; Baik satu font sistem</li>
-          <li>Whitespace: Buruk penuh sesak &rarr; Baik ada ruang napas</li>
-          <li>Judul: Buruk panjang + kapital semua &rarr; Baik singkat dan informatif</li>
-        </ol>
-      </div>
-    </section>
+    <!-- ===== IF ===== -->
+    <section class="seg" id="seg-if" data-judul="Fungsi Logika IF" data-min="10">
+      <div class="note"><strong>Ikuti langsung di Excel.</strong> Unduh berkas latihan di bawah. Isinya sama persis dengan data pada gambar di bagian IF sampai PivotTable, tetapi sel yang dikerjakan masih kosong. Kerjakan bagian demi bagian secara berurutan, lalu cocokkan hasilmu dengan gambar.<br>
+        <a class="btn sec" href="unduhan/data-latihan-p10.xlsx" download style="display:inline-block;text-decoration:none;margin-top:8px">Unduh data-latihan-p10.xlsx</a></div>
+      <h4>Apa itu fungsi IF?</h4>
+      <p><strong>IF</strong> adalah fungsi untuk mengambil keputusan otomatis. Excel menguji sebuah <strong>syarat</strong>; jika syarat terpenuhi, Excel menampilkan hasil pertama, jika tidak, hasil kedua. Di bagian farmasi, misalnya, IF dapat memberi status <em>Pesan ulang</em> pada obat yang stoknya di bawah batas minimum, tanpa harus memeriksa satu per satu.</p>
+      <p style="text-align:center"><span class="kode-box" style="font-size:1.15rem">=IF(syarat, hasil_jika_benar, hasil_jika_salah)</span></p>
+      <table class="data">
+        <thead><tr><th>Bagian</th><th>Pada contoh</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td>Syarat (logical_test)</td><td><span class="kode-box">D2&lt;E2</span></td><td>Apakah stok lebih kecil dari stok minimum?</td></tr>
+          <tr><td>Hasil jika benar</td><td><span class="kode-box">"Pesan ulang"</span></td><td>Ditampilkan bila syarat terpenuhi</td></tr>
+          <tr><td>Hasil jika salah</td><td><span class="kode-box">"Aman"</span></td><td>Ditampilkan bila syarat tidak terpenuhi</td></tr>
+        </tbody>
+      </table>
+      <table class="data">
+        <thead><tr><th>Operator pembanding</th><th>Arti</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kode-box">=</span></td><td>sama dengan</td><td>F2="BPJS"</td></tr>
+          <tr><td><span class="kode-box">&lt;&gt;</span></td><td>tidak sama dengan</td><td>F2&lt;&gt;"BPJS"</td></tr>
+          <tr><td><span class="kode-box">&gt;</span> dan <span class="kode-box">&lt;</span></td><td>lebih besar dan lebih kecil</td><td>D2&gt;E2</td></tr>
+          <tr><td><span class="kode-box">&gt;=</span> dan <span class="kode-box">&lt;=</span></td><td>lebih besar atau sama dengan, lebih kecil atau sama dengan</td><td>C5&gt;=60</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>Teks selalu diapit tanda kutip ganda</strong> ("Aman"), sedangkan angka dan alamat sel tidak.</div>
 
-    <section class="seg" id="seg-dasar2" data-judul="Kontras Warna Slide" data-min="6">
-      <p>Pilih warna teks dan warna latar. Rasio kontras dihitung otomatis menggunakan formula luminansi WCAG.</p>
-      <div class="contrast-wrap">
-        <div class="preset-btns">
-          <button class="btn sec" type="button" onclick="setPreset('#000000','#ffffff')">Hitam-Putih</button>
-          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#0b7285')">Putih-Biru RS</button>
-          <button class="btn sec" type="button" onclick="setPreset('#ffff00','#ffffff')">Kuning-Putih (gagal)</button>
-          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#444444')">Putih-Abu</button>
-        </div>
-        <div class="color-row">
-          <label>Warna Teks<input type="color" id="warna-teks" value="#000000" oninput="hitungKontras()"></label>
-          <label>Warna Latar<input type="color" id="warna-latar" value="#ffffff" oninput="hitungKontras()"></label>
-        </div>
-        <div class="contrast-result">Rasio kontras: <span id="rasio-val">21:1</span></div>
-        <span class="contrast-badge pass" id="badge-wcag">✓ AA Lulus (≥4,5:1)</span>
-        <div class="contrast-preview" id="contrast-preview" style="background:#ffffff;color:#000000">
-          Contoh Teks RS Sehat Citra, apakah ini terbaca dengan jelas?
-        </div>
-      </div>
-    </section>
-
-    <section class="seg" id="seg-dasar3" data-judul="Aturan Teks Slide" data-min="6">
-      <p>Atur jumlah kata dan ukuran font. Peringatan merah muncul jika melampaui batas standar.</p>
-      <div class="grid2">
-        <div>
-          <div style="margin-bottom:12px">
-            <label style="display:grid;grid-template-columns:160px 1fr 80px;gap:8px;align-items:center;font-size:.9rem">
-              Jumlah kata/slide
-              <input type="range" id="sl-kata" min="5" max="200" value="80" oninput="updateSlideTeks()">
-              <output id="out-kata">80</output>
-            </label>
-            <label style="display:grid;grid-template-columns:160px 1fr 80px;gap:8px;align-items:center;font-size:.9rem;margin-top:8px">
-              Ukuran font (pt)
-              <input type="range" id="sl-font" min="8" max="36" value="18" oninput="updateSlideTeks()">
-              <output id="out-font">18 pt</output>
-            </label>
-          </div>
-          <div class="aturan-warn" id="warn-kata">Terlalu banyak kata! Batas aman: maks 150 kata per slide. Perpecah menjadi beberapa slide.</div>
-          <div class="aturan-warn" id="warn-font">Font terlalu kecil! Minimum 18 pt agar terbaca dari 3 meter.</div>
-        </div>
-        <div>
-          <div class="slide-teks-demo" id="slide-teks-demo">
-            <div class="judul-demo" id="demo-judul" style="font-size:22px">Kunjungan Pasien November 2026</div>
-            <div id="demo-isi" style="font-size:18px;margin-top:8px;line-height:1.5">
-              Total 1.254 pasien • Poli Umum tertinggi • BOR 78%
-            </div>
-          </div>
-        </div>
-      </div>
-      <h4>Tiga Aturan Emas Teks Slide</h4>
-      <details><summary>1. Satu Slide, Satu Pesan</summary>
-        <div><p>Setiap slide harus menyampaikan <strong>satu ide utama</strong>. Penonton tidak bisa membaca teks panjang dan mendengarkan pembicara sekaligus. Jika ada 3 topik berbeda, buat 3 slide terpisah.</p><p><em>Contoh baik:</em> "Kunjungan Poli Umum Naik 12% November". bukan "Ringkasan Kunjungan Semua Poli November-Desember 2026".</p></div>
-      </details>
-      <details><summary>2. Maksimal 6 Poin per Slide</summary>
-        <div><p>Jika slide membutuhkan lebih dari 6 bullet point, pisahkan menjadi beberapa slide atau gunakan tabel ringkas. Terlalu banyak poin = tidak ada yang penting.</p><p>Aturan tambahan: setiap poin maksimal <strong>6–8 kata</strong>. Gunakan kata kunci, bukan kalimat lengkap.</p></div>
-      </details>
-      <details><summary>3. Font Minimum 24 pt (Judul 36 pt)</summary>
-        <div><p>Untuk presentasi di ruang rapat atau aula: judul minimal <strong>36 pt</strong>, isi minimal <strong>24 pt</strong>. Jika tidak yakin, coba berdiri 3 meter dari layar dan baca sendiri sebelum presentasi.</p><p>Font sans-serif (Arial, Calibri) lebih mudah dibaca pada proyektor daripada serif (Times New Roman).</p></div>
-      </details>
-    </section>
-
-    <section class="seg" id="seg-dasar4" data-judul="Animasi yang Membantu" data-min="5">
-      <p>Untuk setiap jenis animasi berikut, klik "Membantu" atau "Mengganggu". Lihat skor di akhir.</p>
-      <div id="quiz-anim-container"></div>
-      <div id="quiz-anim-skor" aria-live="polite" style="font-weight:700;margin:10px 0;display:none"></div>
-      <button class="btn" id="btn-cek-anim" type="button" style="display:none">Lihat Skor &amp; Penjelasan</button>
-    </section>
-
-    <section class="seg" id="seg-inti1" data-judul="Data Storytelling" data-min="7">
-      <h4>Angka vs Cerita: klik tombol untuk beralih tampilan</h4>
-      <div class="story-toggle-bar">
-        <button class="btn sec" id="btn-toggle-story" type="button">Tampilkan Cerita</button>
-        <span id="story-label" style="color:var(--muted);font-size:.9rem">Sekarang: Tampilan Angka Mentah</span>
-      </div>
-      <div class="story-panels">
-        <div class="story-panel raw" id="panel-raw">
-          <h5>Angka Mentah: Data BOR/LOS Triwulan III (Fiktif)</h5>
-          <table class="data">
-            <thead><tr><th>Indikator</th><th>Jul</th><th>Agt</th><th>Sep</th></tr></thead>
-            <tbody>
-              <tr><td>BOR (%)</td><td>81</td><td>78</td><td>71</td></tr>
-              <tr><td>LOS (hari)</td><td>6.2</td><td>6.8</td><td>8.1</td></tr>
-              <tr><td>TOI (hari)</td><td>2.1</td><td>2.4</td><td>1.1</td></tr>
-              <tr><td>BTO (kali)</td><td>42</td><td>40</td><td>37</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="story-panel narasi" id="panel-narasi" hidden>
-          <h5>Narasi Cerita: Data yang Sama, Konteks Berbeda</h5>
-          <p>Selama Triwulan III, RS Harapan Medika mengalami <span class="hilite bad">tekanan kapasitas yang memburuk</span>: BOR turun dari <strong>81%</strong> di Juli menjadi <span class="hilite bad">71%</span> di September, di bawah ambang batas optimal 60-85%.</p>
-          <p>Lebih mengkhawatirkan, LOS melonjak dari <span class="hilite ok">6,2 hari</span> (normal) ke <span class="hilite bad">8,1 hari</span>, pasien dirawat lebih lama, mengindikasikan kemungkinan komplikasi atau hambatan discharge.</p>
-          <p>TOI yang menyempit ke <span class="hilite bad">1,1 hari</span> berarti TT hampir tidak sempat "bernapas" antara pasien. Tren ini perlu tindakan segera di bulan Oktober.</p>
-        </div>
-      </div>
-      <h4>5 Prinsip Data Storytelling</h4>
-      <ol class="principles">
-        <li><strong>Konteks:</strong> Selalu tampilkan data dalam konteks (bandingkan dengan target, periode lalu, atau standar).</li>
-        <li><strong>Fokus:</strong> Satu pesan utama per slide, jangan semuanya sekaligus.</li>
-        <li><strong>Visual:</strong> Pilih grafik yang sesuai dengan pesan, bukan sekadar "keren".</li>
-        <li><strong>Narasi:</strong> Rangkai data menjadi alur cerita: situasi → masalah → rekomendasi.</li>
-        <li><strong>Relevansi:</strong> Sesuaikan kedalaman data dengan kebutuhan audiens (direktur vs staf klinis).</li>
+      <h4>Cara menggunakan IF</h4>
+      <p class="kriteria"><strong>Berkas latihan:</strong> lembar <em>Stok Obat</em>, isi kolom F (Status).</p>
+      <figure class="shot"><img src="gambar/p10-if-1.png" alt="Mengetik rumus IF di sel F2; sel D2 dan E2 diberi kotak berwarna dan muncul petunjuk IF(logical_test, [value_if_true], [value_if_false])" loading="lazy"></figure>
+      <ol>
+        <li>Klik sel <strong>F2</strong> (kolom Status), lalu ketik <span class="kode-box">=IF(D2&lt;E2,"Pesan ulang","Aman")</span>.</li>
+        <li>Sel yang dibandingkan, <strong>D2</strong> (Stok) dan <strong>E2</strong> (Stok Minimum), diberi kotak berwarna.</li>
+        <li>Petunjuk di bawah sel menunjukkan urutan argumen: syarat, hasil jika benar, hasil jika salah. Tutup kurung lalu tekan <kbd>Enter</kbd>.</li>
+        <li>Formula Bar menampilkan rumus yang sedang diketik.</li>
       </ol>
+      <figure class="shot"><img src="gambar/p10-if-2.png" alt="Kolom Status terisi Aman dan Pesan ulang setelah rumus disalin; Formula Bar menampilkan rumus IF untuk baris 3" loading="lazy"></figure>
+      <ol>
+        <li>Salin rumus ke bawah dengan fill handle. Untuk baris 3, Formula Bar menampilkan <span class="kode-box">=IF(D3&lt;E3,"Pesan ulang","Aman")</span>.</li>
+        <li>Seluruh kolom Status terisi otomatis. Kalau angka stok diubah, statusnya ikut berubah.</li>
+      </ol>
+      <h4>Cek pemahaman</h4>
+      <div data-widget="quiz" data-src="quiz-if" class="quiz"></div>
+      <script type="application/json" id="quiz-if">
+      {"soal": [{"q": "Stok Vitamin C 510 dan stok minimum 250. Hasil =IF(D6<E6,\"Pesan ulang\",\"Aman\") adalah…", "opsi": ["Pesan ulang", "Aman", "510", "#VALUE!"], "benar": 1, "jelas": "510 tidak lebih kecil dari 250, jadi syarat salah dan hasilnya argumen ketiga: \"Aman\"."}, {"q": "Rumus untuk menulis \"Ditanggung BPJS\" jika F2 berisi BPJS, selain itu \"Bayar sendiri\" adalah…", "opsi": ["=IF(F2=BPJS,Ditanggung BPJS,Bayar sendiri)", "=IF(F2=\"BPJS\",\"Ditanggung BPJS\",\"Bayar sendiri\")", "=IF(\"BPJS\",F2,\"Bayar sendiri\")", "=IF(F2<>\"BPJS\",\"Ditanggung BPJS\",\"Bayar sendiri\")"], "benar": 1, "jelas": "Teks BPJS harus diapit tanda kutip, dan hasil benar ditulis lebih dulu daripada hasil salah."}]}
+      </script>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/if-function-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2" target="_blank" rel="noopener">IF function</a></p>
     </section>
 
-    <section class="seg" id="seg-inti2" data-judul="Kalkulator Indikator Mutu RS" data-min="7">
-      <p>Ubah angka input di bawah, hasil, rumus, dan status normal tampil otomatis.</p>
-      <div class="calc-inputs">
-        <div class="calc-field"><label for="inp-tt">Tempat Tidur (TT)</label><input type="number" id="inp-tt" min="1" max="1000" value="100"></div>
-        <div class="calc-field"><label for="inp-hp">Hari Perawatan (HP)</label><input type="number" id="inp-hp" min="0" max="400000" value="22500"></div>
-        <div class="calc-field"><label for="inp-pk">Pasien Keluar (PK)</label><input type="number" id="inp-pk" min="1" max="100000" value="3000"></div>
-        <div class="calc-field"><label for="inp-per">Periode (hari)</label><input type="number" id="inp-per" min="1" max="366" value="365"></div>
-      </div>
-      <div class="ind-grid" id="ind-grid-result"></div>
-      <p class="note"><strong>Catatan:</strong> Data default fiktif RS Harapan Medika. Nilai normal: BOR 60–85%, LOS 6–9 hari, TOI 1–3 hari, BTO 40–50 kali/tahun.</p>
+    <!-- ===== VLOOKUP ===== -->
+    <section class="seg" id="seg-lookup" data-judul="VLOOKUP dan XLOOKUP" data-min="10">
+      <h4>Mengambil data dari tabel acuan</h4>
+      <p>Petugas pendaftaran biasanya hanya mencatat <strong>kode poli</strong> (P01, P02, …). Nama poli dan tarifnya tersimpan di <strong>tabel acuan</strong>. Dengan <strong>VLOOKUP</strong>, Excel mencari kode itu di tabel acuan lalu mengambil nama poli atau tarifnya, sehingga tidak perlu mengetik ulang dan tidak ada salah ketik tarif.</p>
+      <p style="text-align:center"><span class="kode-box" style="font-size:1.1rem">=VLOOKUP(nilai_dicari, tabel_acuan, nomor_kolom, FALSE)</span></p>
+      <table class="data">
+        <thead><tr><th>Argumen</th><th>Pada contoh</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td>nilai_dicari (lookup_value)</td><td><span class="kode-box">D2</span></td><td>Kode poli pasien yang dicari</td></tr>
+          <tr><td>tabel_acuan (table_array)</td><td><span class="kode-box">$I$2:$K$7</span></td><td>Tabel kode, nama poli, dan tarif. Kode harus berada di kolom <strong>pertama</strong>. Dikunci dengan $.</td></tr>
+          <tr><td>nomor_kolom (col_index_num)</td><td><span class="kode-box">2</span> atau <span class="kode-box">3</span></td><td>Kolom ke-berapa di tabel acuan yang diambil: 2 = Nama Poli, 3 = Tarif</td></tr>
+          <tr><td>range_lookup</td><td><span class="kode-box">FALSE</span></td><td>Cari yang sama persis (exact match)</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Cara menggunakan VLOOKUP</h4>
+      <p class="kriteria"><strong>Berkas latihan:</strong> lembar <em>Kunjungan</em>, isi kolom E (Nama Poli) dan G (Tarif). Tabel acuan ada di I1:K7.</p>
+      <figure class="shot"><img src="gambar/p10-vlookup-1.png" alt="Mengetik rumus VLOOKUP di sel E2; tabel acuan I2 sampai K7 diberi kotak berwarna dan muncul pilihan FALSE - Exact match" loading="lazy"></figure>
+      <ol>
+        <li>Klik sel <strong>E2</strong> (Nama Poli) lalu ketik <span class="kode-box">=VLOOKUP(D2,$I$2:$K$7,2,FALSE)</span>.</li>
+        <li><strong>Tabel acuan</strong> I2:K7 diberi kotak berwarna. Pilih rentangnya dengan mouse lalu tekan <kbd>F4</kbd> agar terkunci ($).</li>
+        <li>Petunjuk menampilkan urutan argumen <em>VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</em>.</li>
+        <li>Saat mengetik argumen terakhir, Excel menawarkan <strong>FALSE - Exact match</strong>. Pilih ini.</li>
+        <li>Formula Bar menampilkan rumus yang sedang diketik.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-vlookup-2.png" alt="Kolom Nama Poli dan Tarif terisi otomatis; Formula Bar menampilkan VLOOKUP dengan nomor kolom 3 untuk Tarif" loading="lazy"></figure>
+      <ol>
+        <li>Untuk kolom <strong>Tarif</strong>, rumusnya sama tetapi nomor kolom diganti <strong>3</strong>: <span class="kode-box">=VLOOKUP(D3,$I$2:$K$7,3,FALSE)</span>.</li>
+        <li>Kolom <strong>Nama Poli</strong> terisi otomatis untuk 25 kunjungan.</li>
+        <li>Kolom <strong>Tarif</strong> terisi otomatis. Kalau tarif di tabel acuan diubah, semua tarif ikut berubah.</li>
+      </ol>
+      <div class="warn-box"><strong>Muncul #N/A?</strong> Artinya kode tidak ditemukan di tabel acuan. Penyebab umum: kode salah ketik, ada spasi berlebih, tabel acuan tidak dikunci dengan $, atau argumen terakhir bukan FALSE.</div>
+      <h4>XLOOKUP: cara yang lebih baru</h4>
+      <p><strong>XLOOKUP</strong> adalah penerus VLOOKUP di Excel 365 dan Excel 2021. Kolom acuan dan kolom hasil ditunjuk langsung, sehingga tidak perlu menghitung nomor kolom, kode tidak harus berada di kolom pertama, dan pencarian otomatis sama persis.</p>
+      <p style="text-align:center"><span class="kode-box" style="font-size:1.1rem">=XLOOKUP(nilai_dicari, kolom_acuan, kolom_hasil)</span></p>
+      <table class="data">
+        <thead><tr><th></th><th>VLOOKUP</th><th>XLOOKUP</th></tr></thead>
+        <tbody>
+          <tr><td>Rumus Nama Poli</td><td><span class="kode-box">=VLOOKUP(D2,$I$2:$K$7,2,FALSE)</span></td><td><span class="kode-box">=XLOOKUP(D2,$I$2:$I$7,$J$2:$J$7)</span></td></tr>
+          <tr><td>Menentukan kolom hasil</td><td>Nomor kolom (2)</td><td>Rentang kolom langsung ($J$2:$J$7)</td></tr>
+          <tr><td>Letak kolom acuan</td><td>Harus paling kiri</td><td>Boleh di mana saja</td></tr>
+          <tr><td>Tersedia di</td><td>Semua versi Excel</td><td>Excel 365 dan Excel 2021 ke atas</td></tr>
+        </tbody>
+      </table>
+      <p class="kriteria"><strong>Berkas latihan:</strong> lembar <em>Kunjungan</em>, isi kolom Q (Nama Poli (XLOOKUP)). Hasilnya harus sama dengan kolom E.</p>
+      <figure class="shot"><img src="gambar/p10-xlookup-1.png" alt="Mengetik rumus XLOOKUP di sel Q2; kolom acuan I2 sampai I7 dan kolom hasil J2 sampai J7 diberi kotak berwarna dan muncul petunjuk XLOOKUP" loading="lazy"></figure>
+      <ol>
+        <li>Klik sel <strong>Q2</strong> lalu ketik <span class="kode-box">=XLOOKUP(D2,$I$2:$I$7,$J$2:$J$7)</span>.</li>
+        <li><strong>Kolom acuan</strong> (lookup_array): kolom Kode Poli, I2:I7.</li>
+        <li><strong>Kolom hasil</strong> (return_array): kolom Nama Poli, J2:J7. Untuk tarif, cukup ganti menjadi $K$2:$K$7.</li>
+        <li>Petunjuk menampilkan argumen XLOOKUP. Tiga argumen terakhir dalam kurung siku boleh dikosongkan. Tutup kurung lalu tekan <kbd>Enter</kbd>.</li>
+        <li>Formula Bar menampilkan rumus yang sedang diketik.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-xlookup-2.png" alt="Kolom Nama Poli (XLOOKUP) terisi dan sama dengan kolom Nama Poli hasil VLOOKUP; Formula Bar menampilkan rumus XLOOKUP baris 3" loading="lazy"></figure>
+      <ol>
+        <li>Setelah disalin ke bawah, Formula Bar baris 3 menampilkan <span class="kode-box">=XLOOKUP(D3,$I$2:$I$7,$J$2:$J$7)</span>.</li>
+        <li>Kolom Q terisi nama poli.</li>
+        <li>Hasilnya sama persis dengan kolom E dari VLOOKUP. Keduanya benar, tinggal pilih sesuai versi Excel yang dipakai.</li>
+      </ol>
+      <div class="note">Kalau muncul <strong>#NAME?</strong> saat mengetik XLOOKUP, berarti versi Excel yang dipakai belum mendukung XLOOKUP. Gunakan VLOOKUP.</div>
+      <h4>Cek pemahaman</h4>
+      <div data-widget="quiz" data-src="quiz-lookup" class="quiz"></div>
+      <script type="application/json" id="quiz-lookup">
+      {"soal": [{"q": "Tabel acuan berisi Kode | Nama Poli | Tarif. Untuk mengambil Tarif, nomor kolom VLOOKUP adalah…", "opsi": ["1", "2", "3", "4"], "benar": 2, "jelas": "Kolom dihitung dari kiri tabel acuan: Kode = 1, Nama Poli = 2, Tarif = 3."}, {"q": "Hasil VLOOKUP menunjukkan #N/A pada beberapa baris setelah rumus disalin. Penyebab paling mungkin…", "opsi": ["Kertas belum A4", "Tabel acuan tidak dikunci dengan $ sehingga rentangnya bergeser", "Data terlalu banyak", "Kolom terlalu sempit"], "benar": 1, "jelas": "Tanpa referensi absolut, rentang tabel acuan ikut turun saat disalin, sehingga kode di baris atas tabel acuan tidak lagi tercakup."}]}
+      </script>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/vlookup-function-0bbc8083-26fe-4963-8ab8-93a18ad188a1" target="_blank" rel="noopener">VLOOKUP function</a><br>
+      2. <a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" target="_blank" rel="noopener">XLOOKUP function</a></p>
     </section>
 
-    <section class="seg" id="seg-inti3" data-judul="Hyperlink & Navigasi Non-Linear" data-min="6">
-      <p>Presentasi PPT tidak harus linear. Klik tombol nomor slide untuk lompat langsung, ini meniru fitur <strong>Hyperlink</strong> dan <strong>Action Button</strong> di PPT nyata.</p>
-      <div class="minideck" id="minideck-p10"></div>
-      <h4>Kapan pakai navigasi non-linear?</h4>
-      <div class="grid2">
-        <div class="card"><strong>Hyperlink teks/gambar</strong> → Buka slide tertentu, URL, atau file lain. Cocok untuk referensi atau lampiran yang jarang dibuka.</div>
-        <div class="card"><strong>Action Button</strong> → Tombol navigasi standar (Home, Back, Forward, Info). Cocok untuk presentasi booth/kiosk.</div>
-        <div class="card"><strong>Slide Zoom</strong> → Thumbnail interaktif yang bisa "dizoom" ke slide target. Cocok untuk dasbor dengan section berbeda.</div>
-        <div class="card"><strong>Zoom to Section</strong> → Mirip Slide Zoom tapi untuk seluruh section. Cocok untuk presentasi panjang dengan bab-bab.</div>
-      </div>
+    <!-- ===== COUNTIF SUMIF ===== -->
+    <section class="seg" id="seg-countif" data-judul="COUNTIF dan SUMIF" data-min="10">
+      <h4>Menghitung dan menjumlahkan dengan syarat</h4>
+      <p>Di Pertemuan 07 kita memakai <strong>COUNT</strong> dan <strong>SUM</strong> untuk seluruh data. Sering kali yang dibutuhkan hanya sebagian, misalnya <em>berapa kunjungan Poli Mata?</em> atau <em>berapa total tarif Poli THT?</em> Untuk itu dipakai versi bersyarat: <strong>COUNTIF</strong> dan <strong>SUMIF</strong>.</p>
+      <table class="data">
+        <thead><tr><th>Fungsi</th><th>Bentuk</th><th>Kegunaan</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td><strong>COUNTIF</strong></td><td><span class="kode-box">=COUNTIF(rentang, syarat)</span></td><td>Menghitung banyaknya sel yang memenuhi syarat</td><td><span class="kode-box">=COUNTIF($E$2:$E$26,M2)</span> menghitung kunjungan poli yang tertulis di M2</td></tr>
+          <tr><td><strong>SUMIF</strong></td><td><span class="kode-box">=SUMIF(rentang_syarat, syarat, rentang_jumlah)</span></td><td>Menjumlahkan angka pada baris yang memenuhi syarat</td><td><span class="kode-box">=SUMIF($E$2:$E$26,M2,$G$2:$G$26)</span> menjumlahkan tarif poli di M2</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Syarat bisa berupa alamat sel (<span class="kode-box">M2</span>), teks (<span class="kode-box">"Poli Mata"</span>), atau pembanding (<span class="kode-box">"&gt;100000"</span>). Rentang dikunci dengan <strong>$</strong> agar tidak bergeser saat rumus disalin ke poli berikutnya.</div>
+
+      <h4>Cara menggunakan COUNTIF dan SUMIF</h4>
+      <p class="kriteria"><strong>Berkas latihan:</strong> lembar <em>Kunjungan</em>, isi tabel rekap N2:O7. Kolom Nama Poli dan Tarif harus sudah terisi dari bagian VLOOKUP.</p>
+      <figure class="shot"><img src="gambar/p10-countif-1.png" alt="Mengetik rumus COUNTIF di sel N2 dengan rentang E2 sampai E26 dan syarat M2; muncul petunjuk COUNTIF(range, criteria)" loading="lazy"></figure>
+      <ol>
+        <li>Klik sel <strong>N2</strong> lalu ketik <span class="kode-box">=COUNTIF($E$2:$E$26,M2)</span>.</li>
+        <li><strong>Rentang</strong> yang diperiksa: kolom Nama Poli, E2 sampai E26.</li>
+        <li><strong>Syarat</strong>: nama poli di sel M2 (Poli Umum).</li>
+        <li>Petunjuk menampilkan bentuk fungsi <em>COUNTIF(range, criteria)</em>. Tutup kurung, tekan <kbd>Enter</kbd>, lalu salin ke bawah.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-countif-2.png" alt="Tabel rekap per poli berisi Jumlah Kunjungan dari COUNTIF dan Total Tarif dari SUMIF; Formula Bar menampilkan rumus SUMIF" loading="lazy"></figure>
+      <ol>
+        <li>Formula Bar menampilkan rumus SUMIF di sel O2: <span class="kode-box">=SUMIF($E$2:$E$26,M2,$G$2:$G$26)</span>.</li>
+        <li>Kolom <strong>Jumlah Kunjungan</strong> terisi dari COUNTIF.</li>
+        <li>Kolom <strong>Total Tarif</strong> terisi dari SUMIF. Misalnya Poli THT: 7 kunjungan dengan total Rp 700.000.</li>
+      </ol>
+      <h4>Cek pemahaman</h4>
+      <div data-widget="quiz" data-src="quiz-countif" class="quiz"></div>
+      <script type="application/json" id="quiz-countif">
+      {"soal": [{"q": "Rumus untuk menghitung banyaknya pasien BPJS di kolom F2:F26 adalah…", "opsi": ["=COUNT(F2:F26)", "=COUNTIF(F2:F26,\"BPJS\")", "=SUMIF(F2:F26,\"BPJS\")", "=SUM(F2:F26)"], "benar": 1, "jelas": "COUNTIF menghitung sel yang isinya sama dengan \"BPJS\"."}, {"q": "Pada =SUMIF(E2:E26,\"Poli Anak\",G2:G26), angka yang dijumlahkan diambil dari…", "opsi": ["E2:E26", "G2:G26", "\"Poli Anak\"", "Seluruh tabel"], "benar": 1, "jelas": "Argumen ketiga (rentang_jumlah) adalah kolom angka yang dijumlahkan, yaitu Tarif di G2:G26."}]}
+      </script>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34" target="_blank" rel="noopener">Use the COUNTIF function in Microsoft Excel</a><br>
+      2. <a href="https://support.microsoft.com/en-us/office/sumif-function-169b8c99-c05c-4483-a712-1697a653039b" target="_blank" rel="noopener">SUMIF function</a></p>
     </section>
 
-    <section class="seg" id="seg-inti4" data-judul="Rehearse Timings & Timer Latihan" data-min="6">
-      <p>Latih presentasi dengan timer per slide. Set target waktu, klik Mulai, dan lihat selisih aktual vs target.</p>
-      <div id="rehearsal-widget"></div>
+    <!-- ===== SORT FILTER CF ===== -->
+    <section class="seg" id="seg-filter" data-judul="Sort, Filter, dan Conditional Formatting" data-min="10">
+      <h4>Mengurutkan dan menyaring data</h4>
+      <p class="kriteria"><strong>Berkas latihan:</strong> filter di lembar <em>Kunjungan</em> (A1:G26), Conditional Formatting di lembar <em>Stok Obat</em> (F2:F16).</p>
+      <p><strong>Sort</strong> mengurutkan baris, misalnya dari tarif terbesar atau tanggal terbaru. <strong>Filter</strong> menampilkan hanya baris yang memenuhi kriteria, misalnya hanya pasien Poli Anak, tanpa menghapus baris lainnya. Keduanya ada di tab <strong>Data</strong>, grup <strong>Sort &amp; Filter</strong>.</p>
+      <figure class="shot"><img src="gambar/p10-filter-1.png" alt="Tab Data dengan grup Sort and Filter berisi tombol Sort A to Z, Sort Z to A, Sort, dan Filter" loading="lazy"></figure>
+      <ol>
+        <li>Tombol <strong>A→Z</strong> dan <strong>Z→A</strong> mengurutkan cepat berdasarkan kolom yang dipilih. Tombol <strong>Sort</strong> membuka pengurutan bertingkat, misalnya per poli lalu per tanggal.</li>
+        <li>Klik di dalam tabel, lalu klik <strong>Filter</strong> (atau <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>). Muncul tombol panah di setiap judul kolom.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-filter-2.png" alt="Menu filter kolom Nama Poli terbuka dengan pilihan Sort A to Z, Sort Z to A, dan daftar centang nama poli" loading="lazy"></figure>
+      <ol>
+        <li>Klik <strong>tombol panah</strong> di judul kolom Nama Poli.</li>
+        <li>Menu ini juga menyediakan <strong>Sort A to Z</strong> dan <strong>Sort Z to A</strong> untuk kolom tersebut.</li>
+        <li>Hapus centang <em>(Select All)</em>, lalu centang hanya poli yang ingin ditampilkan, misalnya <strong>Poli Anak</strong>.</li>
+        <li>Klik <strong>OK</strong>.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-filter-3.png" alt="Hasil filter: hanya baris Poli Anak yang tampil, nomor baris berwarna biru dan ikon filter muncul di judul kolom" loading="lazy"></figure>
+      <ol>
+        <li>Ikon corong pada judul kolom menandakan kolom itu sedang difilter.</li>
+        <li>Nomor baris berubah biru dan melompat: baris lain hanya <strong>disembunyikan</strong>, tidak dihapus. Pilih <em>Clear Filter</em> untuk menampilkan semuanya lagi.</li>
+      </ol>
+      <div class="warn-box"><strong>Hati-hati:</strong> filter menyembunyikan <em>seluruh baris</em> pada lembar kerja. Tabel lain yang berada di baris yang sama (misalnya tabel rekap di samping) ikut tersembunyi. Letakkan tabel rekap di lembar terpisah atau di bawah data.</div>
+
+      <h4>Conditional Formatting: memberi warna otomatis</h4>
+      <p><strong>Conditional Formatting</strong> memberi warna pada sel yang memenuhi syarat, sehingga data penting langsung terlihat, misalnya obat yang harus dipesan ulang.</p>
+      <figure class="shot"><img src="gambar/p10-cf-1.png" alt="Menu Conditional Formatting terbuka dengan submenu Highlight Cells Rules berisi Greater Than, Less Than, Between, Equal To, dan lainnya" loading="lazy"></figure>
+      <ol>
+        <li>Blok sel yang akan diberi warna, misalnya kolom Status <strong>F2:F16</strong>.</li>
+        <li>Di tab <strong>Home</strong>, klik <strong>Conditional Formatting</strong>.</li>
+        <li>Pilih <strong>Highlight Cells Rules</strong>.</li>
+        <li>Pilih aturan <strong>Equal To...</strong> (sama dengan). Ada juga Greater Than, Less Than, Between, dan Text that Contains.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-cf-2.png" alt="Kotak dialog Equal To berisi teks Pesan ulang dengan format Light Red Fill with Dark Red Text" loading="lazy"></figure>
+      <ol>
+        <li>Ketik nilai yang dicari: <strong>Pesan ulang</strong>.</li>
+        <li>Pilih warna, misalnya <em>Light Red Fill with Dark Red Text</em>. Pratinjaunya langsung terlihat di lembar kerja.</li>
+        <li>Klik <strong>OK</strong>.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-cf-3.png" alt="Kolom Status dengan sel Pesan ulang berwarna merah muda" loading="lazy"></figure>
+      <ol>
+        <li>Semua sel berisi <em>Pesan ulang</em> berwarna merah. Karena Status berasal dari rumus IF, warnanya ikut berubah saat stok diperbarui.</li>
+      </ol>
+      <h4>Cek pemahaman</h4>
+      <div data-widget="quiz" data-src="quiz-filter" class="quiz"></div>
+      <script type="application/json" id="quiz-filter">
+      {"soal": [{"q": "Setelah filter Poli Anak dipasang, data poli lain…", "opsi": ["Terhapus permanen", "Disembunyikan sementara dan bisa ditampilkan lagi", "Pindah ke sheet baru", "Berubah menjadi Poli Anak"], "benar": 1, "jelas": "Filter hanya menyembunyikan baris. Pilih Clear Filter untuk menampilkannya kembali."}, {"q": "Untuk memberi warna merah otomatis pada stok yang kurang dari 100, gunakan…", "opsi": ["Sort Z to A", "Conditional Formatting > Highlight Cells Rules > Less Than", "Format Painter", "Insert > Shapes"], "benar": 1, "jelas": "Aturan Less Than memberi warna pada sel yang nilainya lebih kecil dari angka yang ditentukan."}]}
+      </script>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/sort-data-in-a-range-or-table-62d0b95d-2a90-4610-a6ae-2e545c4a4654" target="_blank" rel="noopener">Sort data in a range or table in Excel</a><br>
+      2. <a href="https://support.microsoft.com/en-us/office/filter-data-in-a-range-or-table-01832226-31b5-4568-8806-38c37dcc180e" target="_blank" rel="noopener">Filter data in a range or table in Excel</a><br>
+      3. <a href="https://support.microsoft.com/en-us/office/use-conditional-formatting-to-highlight-information-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" target="_blank" rel="noopener">Use conditional formatting to highlight information in Excel</a></p>
     </section>
 
-    <section class="seg" id="seg-praktik" data-judul="Praktik: Editor Slide dan Builder Dasbor" data-min="20">
-      <h4>Bagian A: editor slide mini</h4>
-      <p>Pilih layout, isi konten, pilih warna, dan lihat penilaian otomatis. Tujuan: capai 3/3 kriteria terpenuhi.</p>
-      <h4>1. Pilih Layout Slide</h4>
-      <div class="layout-kartu" id="layout-kartu"></div>
-      <div class="grid2" style="align-items:start">
-        <div>
-          <h4>2. Isi Konten</h4>
-          <div class="editor-form" id="editor-form"></div>
-          <h4>3. Pilih Warna Latar</h4>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <button class="btn sec" type="button" onclick="setSlideWarna('#ffffff','#12303a')">Putih Profesional</button>
-            <button class="btn sec" type="button" onclick="setSlideWarna('#0b7285','#ffffff')">Biru Teal RS</button>
-            <button class="btn sec" type="button" onclick="setSlideWarna('#f5f5f0','#12303a')">Abu Netral</button>
-          </div>
-          <h4>Penilaian Otomatis</h4>
-          <div class="penilai" id="penilai"></div>
-          <div style="margin-top:8px;font-weight:700;font-size:1.05rem" id="skor-editor" aria-live="polite"></div>
-        </div>
-        <div>
-          <h4>4. Pratinjau Slide</h4>
-          <div class="slide-editor-preview" id="slide-editor-preview"></div>
-        </div>
-      </div>
+    <!-- ===== PIVOT ===== -->
+    <section class="seg" id="seg-pivot" data-judul="PivotTable" data-min="10">
+      <h4>Apa itu PivotTable?</h4>
+      <p><strong>PivotTable</strong> meringkas data mentah yang panjang menjadi tabel rekap hanya dengan menyeret nama kolom, tanpa menulis rumus. Rekap kunjungan per poli per jenis pasien yang dengan COUNTIF membutuhkan banyak rumus, dengan PivotTable selesai dalam satu menit.</p>
+      <table class="data">
+        <thead><tr><th>Area</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rows</strong></td><td>Kategori yang menjadi baris</td><td>Nama Poli</td></tr>
+          <tr><td><strong>Columns</strong></td><td>Kategori yang menjadi kolom</td><td>Jenis Pasien (BPJS, Umum, Asuransi)</td></tr>
+          <tr><td><strong>Values</strong></td><td>Angka yang dihitung: Count (jumlah data), Sum (total), Average (rata-rata)</td><td>Count of No_RM = jumlah kunjungan</td></tr>
+          <tr><td><strong>Filters</strong></td><td>Penyaring untuk seluruh PivotTable</td><td>Hanya bulan November</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>Syarat data untuk PivotTable:</strong> setiap kolom punya judul, tidak ada baris atau kolom kosong di tengah data, dan satu baris = satu kejadian (misalnya satu kunjungan).</div>
 
-      <h4>Bagian B: builder dasbor indikator</h4>
-      <p>Pilih 4 indikator dari 8 yang tersedia, pilih jenis visual, lalu lihat pratinjau dasbor.</p>
-      <div id="dashbuilder-widget"></div>
+      <h4>Cara membuat PivotTable</h4>
+      <p class="kriteria"><strong>Berkas latihan:</strong> dari data lembar <em>Kunjungan</em> (A1:G26). Hapus filter dulu agar semua 25 kunjungan ikut terhitung.</p>
+      <figure class="shot"><img src="gambar/p10-pivot-1.png" alt="Tab Insert dengan menu PivotTable terbuka dan pilihan From Table/Range" loading="lazy"></figure>
+      <ol>
+        <li>Klik salah satu sel di dalam data kunjungan. Buka tab <strong>Insert</strong>, klik <strong>PivotTable</strong>.</li>
+        <li>Pilih <strong>From Table/Range</strong>.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-pivot-2.png" alt="Kotak dialog PivotTable from table or range berisi Table/Range Kunjungan A1 sampai G26 dengan pilihan New Worksheet" loading="lazy"></figure>
+      <ol>
+        <li>Periksa <strong>Table/Range</strong>: Excel otomatis memilih seluruh data (Kunjungan!$A$1:$G$26).</li>
+        <li>Pilih <strong>New Worksheet</strong> agar PivotTable dibuat di lembar baru.</li>
+        <li>Klik <strong>OK</strong>.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-pivot-3.png" alt="PivotTable jumlah kunjungan per poli dan jenis pasien, dengan panel PivotTable Fields berisi area Rows, Columns, dan Values" loading="lazy"></figure>
+      <ol>
+        <li>Hasil: tabel jumlah kunjungan per poli (baris) dan per jenis pasien (kolom), lengkap dengan <em>Grand Total</em>.</li>
+        <li>Panel <strong>PivotTable Fields</strong> berisi daftar judul kolom data. Centang atau seret kolom ke area di bawahnya.</li>
+        <li><strong>Rows</strong>: Nama Poli.</li>
+        <li><strong>Columns</strong>: Jenis Pasien.</li>
+        <li><strong>Values</strong>: No_RM yang dihitung (Count), diberi nama <em>Jumlah Kunjungan</em>. Untuk total tarif, seret <em>Tarif</em> ke Values (otomatis Sum).</li>
+      </ol>
+      <div class="note">Kalau data sumber berubah, klik kanan PivotTable lalu pilih <strong>Refresh</strong>. PivotTable tidak memperbarui dirinya sendiri seperti rumus.</div>
+      <h4>Cek pemahaman</h4>
+      <div data-widget="quiz" data-src="quiz-pivot" class="quiz"></div>
+      <script type="application/json" id="quiz-pivot">
+      {"soal": [{"q": "Untuk melihat total tarif per poli di PivotTable, kolom Tarif diletakkan di area…", "opsi": ["Rows", "Columns", "Values", "Filters"], "benar": 2, "jelas": "Angka yang dihitung atau dijumlahkan selalu diletakkan di Values. Tarif otomatis dijumlahkan (Sum)."}, {"q": "Data kunjungan bertambah 10 baris, tetapi PivotTable belum berubah. Yang perlu dilakukan…", "opsi": ["Membuat ulang dari awal", "Refresh (dan perluas sumber data bila barisnya di luar rentang)", "Menyimpan file", "Menghapus Grand Total"], "benar": 1, "jelas": "PivotTable diperbarui dengan Refresh. Jika data baru berada di luar rentang awal, ubah sumbernya lewat Change Data Source."}]}
+      </script>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576" target="_blank" rel="noopener">Create a PivotTable to analyze worksheet data</a></p>
+    </section>
 
+    <!-- ===== PRAKTIK ===== -->
+    <section class="seg" id="seg-praktik" data-judul="Praktik: Rekap Farmasi dan Kunjungan Poli" data-min="20">
       <div class="tugas-lab">
-        <h4>Tugas Lab: Presentasi Kinerja RS di PowerPoint Nyata</h4>
-        <p><strong>Kasus:</strong> bidang mutu RS Harapan Medika (fiktif) meminta presentasi kinerja untuk rapat direksi, maksimal 5 menit. Data indikator ada di berkas di bawah.</p>
-        <p><a class="btn sec" href="unduhan/data-indikator-rs.xlsx" download style="display:inline-block;text-decoration:none">Unduh data-indikator-rs.xlsx</a></p>
+        <h4>Tugas Lab: Rekap Farmasi dan Kunjungan Poli di Excel Nyata</h4>
+        <p><strong>Kasus:</strong> RS Harapan Bersama (fiktif) meminta rekap stok obat dan kunjungan rawat jalan November 2026. Data berada di tiga lembar: <strong>Stok Obat</strong> (20 obat), <strong>Kunjungan</strong> (40 kunjungan), dan <strong>Tabel Tarif</strong> (acuan 7 poli). Semua hasil wajib memakai rumus atau fitur Excel, bukan diketik manual.</p>
+        <p><a class="btn sec" href="unduhan/data-tugas-p10.xlsx" download style="display:inline-block;text-decoration:none">Unduh data-tugas-p10.xlsx</a></p>
+        <h4>Tahap A: lembar Stok Obat</h4>
         <ol>
-          <li>Buat presentasi baru berukuran 16:9 dengan satu jenis font dan satu skema warna. Pastikan kontras teks dan latar minimal 4,5:1.</li>
-          <li>Slide 1: judul laporan dan nama penyusun (layout Judul + Subjudul).</li>
-          <li>Slide 2: <strong>menu navigasi</strong> berisi 4 tombol atau teks bertautan (hyperlink) ke slide indikator.</li>
-          <li>Slide 3 sampai 6: satu indikator per slide (pilih 4 dari data), dengan grafik yang tepat, satu kalimat judul yang bercerita, dan maksimal 3 poin. Setiap slide punya <em>action button</em> "Kembali ke Menu".</li>
-          <li>Slide 7: simpulan dan rekomendasi, maksimal 3 poin.</li>
-          <li>Ketentuan desain: judul minimal 36 pt, isi minimal 24 pt, maksimal 6 poin per slide, animasi hanya muncul per poin (Appear atau Fade).</li>
-          <li>Latih dengan <em>Rehearse Timings</em> sampai total di bawah 5 menit, lalu simpan sebagai <em>Nama_NIM_P10.pptx</em> dan ekspor ke PDF.</li>
+          <li>Isi kolom <strong>Status</strong> dengan IF: "Pesan ulang" jika Stok lebih kecil dari Stok Minimum, selain itu "Aman".</li>
+          <li>Beri warna merah pada sel Status yang berisi "Pesan ulang" dengan Conditional Formatting.</li>
+          <li>Di sel G2, hitung jumlah obat berstatus "Pesan ulang" dengan COUNTIF.</li>
         </ol>
-        <p class="kriteria"><strong>Kriteria (RPS CPMK-4):</strong> 1) Kelengkapan 4 indikator dengan grafik yang tepat (40%). 2) Navigasi hyperlink berfungsi (30%). 3) Kualitas narasi data storytelling (30%). Ketentuan desain (konsistensi warna dan font, keterbacaan, kepadatan isi) wajib dipenuhi.</p>
+        <h4>Tahap B: lembar Kunjungan</h4>
+        <ol start="4">
+          <li>Isi kolom <strong>Nama Poli</strong> dan <strong>Tarif</strong> dengan VLOOKUP dari lembar <em>Tabel Tarif</em>. Tabel acuannya berada di lembar lain, jadi rentangnya ditulis seperti <span class="kode-box">'Tabel Tarif'!$A$2:$C$8</span>.</li>
+          <li>Isi kolom <strong>Keterangan Bayar</strong> dengan IF: "Ditanggung BPJS" jika Jenis Pasien BPJS, selain itu "Bayar sendiri".</li>
+          <li>Lengkapi tabel rekap J1:L8: <strong>Jumlah Kunjungan</strong> per poli dengan COUNTIF dan <strong>Total Tarif</strong> per poli dengan SUMIF.</li>
+          <li>Urutkan data kunjungan berdasarkan <strong>Tarif</strong> dari terbesar, lalu pasang Filter dan tampilkan hanya pasien <strong>BPJS</strong>. Ambil tangkapan layar hasil filter dan tempelkan di lembar baru bernama <em>Bukti Filter</em>, lalu hapus filternya.</li>
+        </ol>
+        <h4>Tahap C: PivotTable dan interpretasi</h4>
+        <ol start="8">
+          <li>Buat PivotTable di lembar baru: Rows = Nama Poli, Columns = Jenis Pasien, Values = jumlah kunjungan (Count of No_RM). Tambahkan juga Sum of Tarif.</li>
+          <li>Tulis <strong>3 kalimat</strong> interpretasi di bawah PivotTable: poli dengan kunjungan terbanyak, poli dengan total tarif terbesar, dan proporsi pasien BPJS.</li>
+          <li>Simpan sebagai <em>Nama_NIM_P10.xlsx</em> dan kumpulkan.</li>
+        </ol>
+        <p class="kriteria"><strong>Kriteria penilaian:</strong> 1) IF benar untuk Status dan Keterangan Bayar. 2) VLOOKUP lintas lembar benar dengan tabel acuan terkunci dan argumen FALSE. 3) COUNTIF dan SUMIF menghasilkan rekap per poli yang tepat. 4) Sort, Filter, dan Conditional Formatting diterapkan sesuai perintah. 5) PivotTable tersusun benar dan interpretasi memuat angka. 6) Tidak ada nilai yang diketik manual; file .xlsx dengan nama sesuai.</p>
       </div>
     </section>
 
+    <!-- ===== POST-TEST ===== -->
     <section class="seg" id="seg-post" data-judul="Post-test" data-min="7">
+      <p>Jawab setelah mengikuti seluruh materi. Bandingkan dengan skor pre-test kalian.</p>
       <div data-widget="quiz" data-src="quiz-post" data-role="post" class="quiz"></div>
       <script type="application/json" id="quiz-post">
-      {"judul":"Post-test Pertemuan 10","soal":[
-        {"q":"Untuk presentasi di ruang besar, ukuran font judul sebaiknya minimal:","opsi":["18 pt","24 pt","36 pt","48 pt"],"benar":2,"jelas":"Judul slide minimal 36 pt agar terbaca dari jarak 3–5 meter. Isi minimal 24 pt."},
-        {"q":"Animasi 'muncul per poin saat diklik' termasuk animasi yang:","opsi":["Mengganggu konsentrasi audience","Dekoratif semata","Fungsional, membantu fokus pada poin yang dibahas","Tidak perlu karena memperlambat"],"benar":2,"jelas":"Animasi Appear/Fade per poin membantu pembicara mengontrol alur dan audience fokus pada poin yang sedang dibahas."},
-        {"q":"Manakah contoh penerapan prinsip 'fokus' dalam data storytelling?","opsi":["Memasukkan semua tabel data di satu slide","Membuat satu kalimat headline yang meringkas pesan utama slide","Menggunakan 10 warna berbeda untuk tiap grafik","Menghapus semua grafik dan hanya menampilkan tabel"],"benar":1,"jelas":"Prinsip fokus = satu pesan utama per slide, diperkuat headline yang kuat."},
-        {"q":"Rumus BTO yang benar adalah …","opsi":["Pasien Keluar × Tempat Tidur","Hari Perawatan ÷ Pasien Keluar","Pasien Keluar ÷ Tempat Tidur","(TT × Periode − HP) ÷ PK"],"benar":2,"jelas":"BTO = Pasien Keluar ÷ Tempat Tidur, menunjukkan berapa kali rata-rata TT dipakai dalam setahun."},
-        {"q":"Fitur 'Rehearse Timings' di PowerPoint berguna untuk …","opsi":["Menambah animasi otomatis","Merekam berapa lama tiap slide ditampilkan saat latihan","Membuat hyperlink antar slide","Mengubah ukuran font secara otomatis"],"benar":1,"jelas":"Rehearse Timings merekam durasi tiap slide agar slide berpindah otomatis sesuai ritme latihan."}
-      ]}
+      {"judul": "Post-test", "soal": [{"q": "Hasil =IF(C5>=60,\"Lulus\",\"Tidak lulus\") jika C5 berisi 60 adalah…", "opsi": ["Lulus", "Tidak lulus", "#VALUE!", "60"], "benar": 0, "jelas": "Syarat C5>=60 (lebih besar atau sama dengan) bernilai benar ketika C5 = 60, sehingga hasilnya \"Lulus\"."}, {"q": "Rumus yang benar untuk menjumlahkan Tarif (G2:G26) khusus Poli Mata (nama poli di E2:E26) adalah…", "opsi": ["=SUM(E2:E26,\"Poli Mata\")", "=SUMIF(E2:E26,\"Poli Mata\",G2:G26)", "=COUNTIF(G2:G26,\"Poli Mata\")", "=SUMIF(G2:G26,\"Poli Mata\",E2:E26)"], "benar": 1, "jelas": "SUMIF(rentang_syarat, syarat, rentang_jumlah): syarat dicek di E2:E26, angka yang dijumlahkan di G2:G26."}, {"q": "Mengapa tabel acuan di VLOOKUP ditulis $I$2:$K$7 (dengan tanda $)?", "opsi": ["Agar tampil sebagai mata uang", "Agar rentang tabel acuan tidak bergeser saat rumus disalin ke bawah", "Agar VLOOKUP lebih cepat", "Tanda $ wajib di semua rumus"], "benar": 1, "jelas": "Referensi absolut mengunci tabel acuan. Tanpa $, saat rumus disalin, rentangnya ikut bergeser dan sebagian baris tidak ditemukan (#N/A)."}, {"q": "Argumen FALSE pada VLOOKUP berarti…", "opsi": ["Mencari nilai yang paling mendekati", "Mencari nilai yang sama persis", "Mengabaikan huruf besar", "Mengembalikan nilai kosong"], "benar": 1, "jelas": "FALSE = exact match (cocok persis). Untuk kode poli atau nomor RM selalu gunakan FALSE."}, {"q": "Pada PivotTable, kolom \"Nama Poli\" diletakkan di area Rows dan \"No_RM\" di area Values (Count). Hasilnya adalah…", "opsi": ["Daftar nomor RM", "Jumlah kunjungan per poli", "Total tarif per poli", "Rata-rata umur pasien"], "benar": 1, "jelas": "Rows menentukan kategori baris (tiap poli), Values dengan Count menghitung banyaknya data, sehingga hasilnya jumlah kunjungan per poli."}]}
       </script>
       <h4>Perbandingan Pre-test vs Post-test</h4>
       <div data-widget="banding"></div>
     </section>
 
+    <!-- ===== PENUTUP ===== -->
     <section class="seg" id="seg-penutup" data-judul="Penutup" data-min="3">
-      <h4>5 Poin Ringkasan</h4>
+      <h4>Ringkasan 5 Poin Kunci</h4>
       <ol>
-        <li><strong>Desain slide:</strong> 1 slide 1 pesan, maksimal 6 poin, judul minimal 36 pt dan isi minimal 24 pt.</li>
-        <li><strong>Kontras warna</strong> teks dan latar minimal 4,5:1 (WCAG AA). Animasi hanya yang fungsional, misalnya muncul per poin.</li>
-        <li><strong>Data storytelling</strong> mengubah angka menjadi narasi berstruktur: situasi, masalah, rekomendasi.</li>
-        <li><strong>BOR, LOS, TOI, BTO</strong> adalah indikator efisiensi utama RS dengan rentang normal masing-masing. BOR ideal 60–85%.</li>
-        <li><strong>Hyperlink, Action Button, dan Rehearse Timings</strong> membuat presentasi bisa dinavigasi bebas dan tepat waktu.</li>
+        <li><strong>IF</strong> memberi hasil berbeda berdasarkan syarat: <span class="kode-box">=IF(syarat, jika_benar, jika_salah)</span>. Teks diapit tanda kutip.</li>
+        <li><strong>VLOOKUP</strong> mengambil data dari tabel acuan berdasarkan kode; kunci tabel acuan dengan $ dan pakai FALSE. XLOOKUP adalah versi barunya.</li>
+        <li><strong>COUNTIF</strong> menghitung dan <strong>SUMIF</strong> menjumlahkan data yang memenuhi syarat, misalnya per poli.</li>
+        <li><strong>Sort</strong> mengurutkan, <strong>Filter</strong> menyembunyikan sementara, dan <strong>Conditional Formatting</strong> mewarnai data penting secara otomatis.</li>
+        <li><strong>PivotTable</strong> merekap data besar dengan menyeret kolom ke Rows, Columns, dan Values; perbarui dengan Refresh.</li>
       </ol>
       <h4>Refleksi</h4>
-      <div data-widget="reflect" data-key="refleksi-p10" data-prompt="Satu hal yang paling berguna hari ini, dan satu hal tentang data storytelling yang masih ingin kamu perjelas:"></div>
-      <p class="note"><strong>Tindak lanjut:</strong> Sebelum pertemuan 11, pastikan terinstal Microsoft Word dan Excel. Kita akan menghubungkan kedua aplikasi secara dinamis menggunakan OLE (Object Linking &amp; Embedding).</p>
+      <div data-widget="reflect" data-key="refleksi-p10" data-prompt="Satu hal paling berguna hari ini dan satu hal yang masih membingungkan:"></div>
+      <p class="note"><strong>Tindak lanjut:</strong> Pertemuan 11: Microsoft PowerPoint. Rekap dan grafik dari Excel akan disajikan menjadi slide laporan kinerja RS.</p>
     </section>
+
   </main>
 </div>
+
 <script>
 "use strict";
 const KONFIG = {
   kode: "krs-p10",
   nomor: "10",
-  judul: "Microsoft PowerPoint: Desain Slide, Data Storytelling, dan Dasbor",
-  cpmk: "CPMK-4: Mampu mendesain slide presentasi laporan kinerja RS yang profesional serta menyajikan data indikator RS secara dinamis dan interaktif.",
-  tujuan: [
-    "Menerapkan prinsip desain slide formal: teks, kontras warna, dan animasi fungsional",
-    "Memahami konsep data storytelling dalam konteks RS",
-    "Menghitung indikator mutu RS: BOR, LOS, TOI, BTO",
-    "Merancang presentasi dan dasbor interaktif di PowerPoint dengan hyperlink"
-  ],
+  judul: "Excel: Fungsi Logika, Lookup, dan PivotTable",
+  cpmk: "CPMK-2: Mampu mengolah dan merekap data administrasi RS dengan fungsi logika, lookup, dan PivotTable di MS Excel.",
+  tujuan: ["Menggunakan fungsi IF untuk memberi status otomatis", "Mengambil data dari tabel acuan dengan VLOOKUP (dan mengenal XLOOKUP)", "Menghitung dan menjumlahkan data bersyarat dengan COUNTIF dan SUMIF", "Mengurutkan, menyaring, dan mewarnai data dengan Sort, Filter, dan Conditional Formatting", "Merekap data kunjungan dengan PivotTable"],
   totalMenit: 90
 };
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 function h(tag, props, ...kids) {
@@ -555,12 +536,11 @@ function h(tag, props, ...kids) {
   return e;
 }
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(KONFIG.kode + "-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(KONFIG.kode + "-" + k, JSON.stringify(v)); } catch { } }
+  get(k, d) { try { const v = localStorage.getItem(KONFIG.kode + "-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(KONFIG.kode + "-" + k, JSON.stringify(v)); } catch (e) {} }
 };
 function getData(id) { return JSON.parse(document.getElementById(id).textContent); }
 function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
-function mmss(s) { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 let uid = 0; const nextId = p => p + "-" + (++uid);
 
 const W = {};
@@ -603,6 +583,7 @@ W.quiz = el => {
   } }, "Ulangi"));
   hitung();
 };
+
 W.banding = el => {
   function baris(role, nama, cls) {
     const track = h("i"), val = h("span", {}, "–");
@@ -619,12 +600,256 @@ W.banding = el => {
   const up = () => { a(); b(); };
   document.addEventListener("krs:skor", up); up();
 };
+
+W.dragmatch = el => {
+  const d = getData(el.dataset.src);
+  const bankItems = shuffle(d.pairs.map(p => p.kanan));
+  let placed = d.pairs.map(() => null);
+  let pilih = null, dicek = false;
+  const root = h("div", { class: "dm" }), kiri = h("div"), bank = h("div", { class: "dm-bank" });
+  const hasil = h("p", { class: "skor", "aria-live": "polite" });
+  function lepas(slot) { if (pilih !== null) { placed = placed.map(x => (x === pilih ? null : x)); placed[slot] = pilih; pilih = null; dicek = false; r(); } }
+  function r() {
+    kiri.textContent = ""; bank.textContent = "";
+    d.pairs.forEach((p, i) => {
+      const t = placed[i] !== null ? bankItems[placed[i]] : "";
+      const cls = ["dm-slot"]; if (t) cls.push("isi");
+      if (dicek) cls.push(t === p.kanan ? "benar" : "salah");
+      const s = h("button", { type: "button", class: cls.join(" "), onclick: () => { if (pilih !== null) lepas(i); else if (placed[i] !== null) { placed[i] = null; dicek = false; r(); } },
+        ondragover: e => e.preventDefault(), ondrop: e => { e.preventDefault(); const k = Number(e.dataTransfer.getData("text/plain")); if (!isNaN(k)) { pilih = k; lepas(i); } } }, t || "…");
+      kiri.append(h("div", { class: "dm-row" }, h("div", { class: "card" }, p.kiri), s));
+    });
+    bankItems.forEach((t, k) => {
+      if (placed.includes(k)) return;
+      bank.append(h("button", { type: "button", draggable: "true", class: "dm-item" + (pilih === k ? " pilih" : ""),
+        onclick: () => { pilih = pilih === k ? null : k; r(); },
+        ondragstart: e => e.dataTransfer.setData("text/plain", String(k)) }, t));
+    });
+  }
+  const cek = h("button", { class: "btn", type: "button", onclick: () => {
+    dicek = true; r();
+    const b = d.pairs.filter((p, i) => placed[i] !== null && bankItems[placed[i]] === p.kanan).length;
+    hasil.textContent = "Benar " + b + " dari " + d.pairs.length;
+  } }, "Periksa");
+  const reset = h("button", { class: "btn sec", type: "button", onclick: () => { placed = d.pairs.map(() => null); pilih = null; dicek = false; hasil.textContent = ""; r(); } }, "Ulangi");
+  root.append(kiri, bank); el.append(root, h("p", {}, cek, " ", reset), hasil); r();
+};
+
+W.hotspot = el => {
+  const info = $(".hs-info", el), dots = $$(".hs-dot", el);
+  dots.forEach(b => {
+    b.setAttribute("aria-label", b.dataset.judul);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      dots.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      info.textContent = "";
+      info.append(h("strong", {}, b.dataset.judul), h("br"), b.dataset.teks);
+    });
+  });
+};
+
+W.checklist = el => {
+  const key = "cek-" + (el.dataset.key || nextId("c"));
+  const saved = store.get(key, []);
+  const lis = $$(":scope > li", el);
+  const bar = h("i"), txt = h("span", { class: "kriteria" });
+  function up() {
+    const n = lis.filter(l => $("input", l).checked).length;
+    bar.style.width = (n / lis.length * 100) + "%"; txt.textContent = n + " / " + lis.length + " selesai";
+    store.set(key, lis.map(l => $("input", l).checked));
+  }
+  lis.forEach((li, i) => {
+    const t = li.textContent, cb = h("input", { type: "checkbox", onchange: up });
+    cb.checked = !!saved[i];
+    li.textContent = ""; li.append(h("label", {}, cb, h("span", {}, t)));
+  });
+  el.after(h("div", { class: "prog" }, bar), txt); up();
+};
+
 W.reflect = el => {
   const key = "ref-" + (el.dataset.key || "x");
   const ta = h("textarea", { class: "reflect", "aria-label": el.dataset.prompt || "Refleksi" });
   ta.value = store.get(key, "");
   ta.addEventListener("input", () => store.set(key, ta.value));
   el.append(h("p", {}, el.dataset.prompt || "Tuliskan refleksi singkat:"), ta);
+};
+
+W.carisel = el => {
+  const K = 6, B = 8, N = 6;
+  let ronde = 0, benar = 0, target = "", selesai = false;
+  const addr = h("span", { class: "addr" }, "–"), info = h("p", { class: "skor", "aria-live": "polite" }), fb = h("p", { class: "fb", "aria-live": "polite" });
+  function baru() {
+    target = kolHuruf(Math.floor(Math.random() * K)) + (1 + Math.floor(Math.random() * B));
+    info.textContent = "Soal " + (ronde + 1) + " dari " + N + ": klik sel " + target;
+  }
+  function klik(id) {
+    addr.textContent = id;
+    if (selesai) return;
+    if (id === target) { benar++; fb.textContent = "Benar."; } else fb.textContent = "Itu sel " + id + ", bukan " + target + ". Huruf = kolom, angka = baris.";
+    ronde++;
+    if (ronde >= N) { selesai = true; info.textContent = "Selesai. Benar " + benar + " dari " + N + "."; } else baru();
+  }
+  const tbl = h("table", { class: "ms cs" }), head = h("tr", {}, h("th", { class: "rh" }, ""));
+  for (let c = 0; c < K; c++) head.append(h("th", { scope: "col" }, kolHuruf(c)));
+  tbl.append(h("thead", {}, head));
+  const tb = h("tbody");
+  for (let r = 1; r <= B; r++) {
+    const tr = h("tr", {}, h("th", { class: "rh", scope: "row" }, r));
+    for (let c = 0; c < K; c++) {
+      const id = kolHuruf(c) + r;
+      tr.append(h("td", {}, h("button", { type: "button", "aria-label": "Sel " + id, onclick: () => klik(id) }, "")));
+    }
+    tb.append(tr);
+  }
+  tbl.append(tb);
+  el.append(h("div", { class: "ms-bar" }, h("span", {}, "Name Box:"), addr), info, h("div", { class: "ms-wrap" }, tbl), fb,
+    h("p", {}, h("button", { class: "btn sec", type: "button", onclick: () => { ronde = 0; benar = 0; selesai = false; fb.textContent = ""; addr.textContent = "–"; baru(); } }, "Ulangi")));
+  baru();
+};
+
+/* === PARSER-AWAL === */
+function kolHuruf(n) { return String.fromCharCode(65 + n); }
+function parseRef(s) { const m = /^([A-Z])(\d+)$/.exec(s.toUpperCase()); return m ? { c: m[1].charCodeAt(0) - 65, r: parseInt(m[2], 10) - 1 } : null; }
+function tokenisasi(s) {
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    let m = /^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i));
+    if (m) { t.push({ t: "n", v: parseFloat(m[0]) }); i += m[0].length; continue; }
+    m = /^[A-Za-z]+\d*/.exec(s.slice(i));
+    if (m) {
+      const nm = m[0], nx = s[i + nm.length];
+      if (nx === "(") t.push({ t: "f", v: nm.toUpperCase() });
+      else if (/^[A-Za-z]+\d+$/.test(nm)) t.push({ t: "r", v: nm.toUpperCase() });
+      else throw new Error("#NAME?");
+      i += nm.length; continue;
+    }
+    if ("+-*/(),:;".includes(c)) { t.push({ t: c === ";" ? "," : c }); i++; continue; }
+    throw new Error("#ERROR");
+  }
+  return t;
+}
+function evalRumus(src, getCell) {
+  const tk = tokenisasi(src.replace(/\$/g, "")); let p = 0;
+  const peek = () => tk[p] && tk[p].t, ambil = () => tk[p++];
+  const jml = x => { if (Array.isArray(x)) throw new Error("#VALUE!"); if (x === null) return 0; if (typeof x === "string") throw new Error("#VALUE!"); return x; };
+  function expr() { let v = term(); while (peek() === "+" || peek() === "-") { const o = ambil().t; const r = term(); v = o === "+" ? jml(v) + jml(r) : jml(v) - jml(r); } return v; }
+  function term() { let v = unary(); while (peek() === "*" || peek() === "/") { const o = ambil().t; const r = unary(); if (o === "*") v = jml(v) * jml(r); else { const d = jml(r); if (d === 0) throw new Error("#DIV/0!"); v = jml(v) / d; } } return v; }
+  function unary() { if (peek() === "-") { ambil(); return -jml(unary()); } if (peek() === "+") { ambil(); return jml(unary()); } return primary(); }
+  function ref(tok) { const a = parseRef(tok.v); if (!a) throw new Error("#REF!"); return a; }
+  function primary() {
+    const k = ambil(); if (!k) throw new Error("#ERROR");
+    if (k.t === "n") return k.v;
+    if (k.t === "(") { const v = expr(); if (ambil() == null || tk[p - 1].t !== ")") throw new Error("#ERROR"); return v; }
+    if (k.t === "r") {
+      const a = ref(k);
+      if (peek() === ":") {
+        ambil(); const k2 = ambil(); if (!k2 || k2.t !== "r") throw new Error("#ERROR");
+        const b = ref(k2), out = [];
+        for (let r = Math.min(a.r, b.r); r <= Math.max(a.r, b.r); r++) for (let c = Math.min(a.c, b.c); c <= Math.max(a.c, b.c); c++) out.push(getCell(c, r));
+        return out;
+      }
+      return getCell(a.c, a.r);
+    }
+    if (k.t === "f") {
+      if (ambil() == null || tk[p - 1].t !== "(") throw new Error("#ERROR");
+      const args = [];
+      if (peek() !== ")") { args.push(expr()); while (peek() === ",") { ambil(); args.push(expr()); } }
+      if (ambil() == null || tk[p - 1].t !== ")") throw new Error("#ERROR");
+      const angka = [];
+      args.forEach(a => { if (Array.isArray(a)) a.forEach(x => { if (typeof x === "number") angka.push(x); }); else if (typeof a === "number") angka.push(a); else if (a !== null) throw new Error("#VALUE!"); });
+      switch (k.v) {
+        case "SUM": return angka.reduce((s, x) => s + x, 0);
+        case "AVERAGE": if (!angka.length) throw new Error("#DIV/0!"); return angka.reduce((s, x) => s + x, 0) / angka.length;
+        case "COUNT": return angka.length;
+        case "MAX": return angka.length ? Math.max(...angka) : 0;
+        case "MIN": return angka.length ? Math.min(...angka) : 0;
+        default: throw new Error("#NAME?");
+      }
+    }
+    throw new Error("#ERROR");
+  }
+  const hasil = expr();
+  if (p < tk.length) throw new Error("#ERROR");
+  if (Array.isArray(hasil)) throw new Error("#VALUE!");
+  return hasil;
+}
+/* === PARSER-AKHIR === */
+
+W.minisheet = el => {
+  const d = getData(el.dataset.src);
+  const R = d.baris || 10, C = Math.min(d.kolom || 6, 26);
+  const key = "ms-" + el.dataset.src;
+  const raw = Object.assign({}, d.sel || {}, store.get(key, {}));
+  let cache = new Map(), aktif = new Set();
+  const nilaiAsli = (c, r) => {
+    if (c < 0 || c >= C || r < 0 || r >= R) throw new Error("#REF!");
+    const id = kolHuruf(c) + (r + 1);
+    if (cache.has(id)) { const v = cache.get(id); if (v instanceof Error) throw v; return v; }
+    if (aktif.has(id)) throw new Error("#CIRC!");
+    aktif.add(id);
+    let v; const s = String(raw[id] === undefined ? "" : raw[id]).trim();
+    try {
+      if (s === "") v = null;
+      else if (s[0] === "=") v = evalRumus(s.slice(1), nilaiAsli);
+      else if (/^-?\d+(\.\d+)?$/.test(s)) v = parseFloat(s);
+      else v = s;
+    } catch (e) { v = e; }
+    aktif.delete(id); cache.set(id, v);
+    if (v instanceof Error) throw v; return v;
+  };
+  const hitung = id => { cache = new Map(); aktif = new Set(); const a = parseRef(id); try { return nilaiAsli(a.c, a.r); } catch (e) { return e; } };
+  const fmt = v => v instanceof Error ? v.message : v === null ? "" : typeof v === "number" ? String(Math.round(v * 1e6) / 1e6) : v;
+  const addr = h("span", { class: "addr" }, "–"), fx = h("span", { class: "fx" }, "");
+  const tbl = h("table", { class: "ms" }), inputs = {};
+  const head = h("tr", {}, h("th", { class: "rh" }, ""));
+  for (let c = 0; c < C; c++) head.append(h("th", { scope: "col" }, kolHuruf(c)));
+  tbl.append(h("thead", {}, head));
+  const tb = h("tbody");
+  for (let r = 0; r < R; r++) {
+    const tr = h("tr", {}, h("th", { class: "rh", scope: "row" }, r + 1));
+    for (let c = 0; c < C; c++) {
+      const id = kolHuruf(c) + (r + 1);
+      const inp = h("input", { type: "text", "aria-label": "Sel " + id, autocomplete: "off", spellcheck: "false" });
+      inp.value = fmt(hitung(id)); inputs[id] = inp;
+      inp.addEventListener("focus", () => { addr.textContent = id; fx.textContent = raw[id] || ""; inp.value = raw[id] === undefined ? "" : raw[id]; });
+      inp.addEventListener("input", () => { fx.textContent = inp.value; });
+      inp.addEventListener("blur", () => { raw[id] = inp.value; simpan(); segarkan(); });
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === "ArrowDown") { e.preventDefault(); const n = inputs[kolHuruf(c) + (r + 2)]; if (n) n.focus(); else inp.blur(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); const n = inputs[kolHuruf(c) + r]; if (n) n.focus(); }
+      });
+      tr.append(h("td", {}, inp));
+    }
+    tb.append(tr);
+  }
+  tbl.append(tb);
+  function simpan() { const u = {}; for (const k in raw) if (raw[k] !== (d.sel || {})[k] && raw[k] !== "") u[k] = raw[k]; store.set(key, u); }
+  function segarkan() {
+    for (const id in inputs) {
+      if (document.activeElement === inputs[id]) continue;
+      const v = hitung(id);
+      inputs[id].value = fmt(v);
+      inputs[id].className = (v instanceof Error ? "err" : typeof v === "number" ? "num" : "");
+    }
+    cekTantangan(false);
+  }
+  const daftar = h("ul", { class: "tantangan" }), hasil = h("p", { class: "skor", "aria-live": "polite" });
+  const li = (d.tantangan || []).map(t => { const e = h("li", {}, "☐ " + t.teks); daftar.append(e); return e; });
+  function cekTantangan(tampilPesan) {
+    let ok = 0;
+    (d.tantangan || []).forEach((t, i) => {
+      const v = hitung(t.sel), rumus = String(raw[t.sel] || "").trim().startsWith("=");
+      const benar = typeof v === "number" && Math.abs(v - t.nilai) < 1e-9 && (!t.wajibRumus || rumus) && (!t.harusMemuat || String(raw[t.sel] || "").includes(t.harusMemuat));
+      li[i].classList.toggle("ok", benar); li[i].textContent = (benar ? "✔ " : "☐ ") + t.teks; if (benar) ok++;
+    });
+    if (tampilPesan && d.tantangan) hasil.textContent = "Tantangan selesai: " + ok + " / " + d.tantangan.length;
+  }
+  el.append(h("div", { class: "ms-bar" }, addr, fx), h("div", { class: "ms-wrap" }, tbl));
+  if (d.tantangan && d.tantangan.length) el.append(h("h4", {}, "Tantangan"), daftar, h("button", { class: "btn", type: "button", onclick: () => cekTantangan(true) }, "Periksa jawaban"), hasil);
+  el.append(h("p", {}, h("button", { class: "btn sec", type: "button", onclick: () => { for (const k in raw) delete raw[k]; Object.assign(raw, d.sel || {}); store.set(key, {}); segarkan(); } }, "Reset lembar")));
+  cekTantangan(false);
 };
 
 function initTabs() {
@@ -636,489 +861,10 @@ function initTabs() {
   });
 }
 
-/* === Story toggle === */
-function initStoryToggle() {
-  const btn = $("#btn-toggle-story"), lbl = $("#story-label");
-  const raw = $("#panel-raw"), nar = $("#panel-narasi");
-  if (!btn) return;
-  let isNarasi = false;
-  btn.addEventListener("click", () => {
-    isNarasi = !isNarasi;
-    raw.hidden = isNarasi;
-    nar.hidden = !isNarasi;
-    btn.textContent = isNarasi ? "Tampilkan Angka Mentah" : "Tampilkan Cerita";
-    lbl.textContent = "Sekarang: " + (isNarasi ? "Tampilan Cerita Naratif" : "Tampilan Angka Mentah");
-  });
-}
-
-/* === Kalkulator Indikator === */
-function getStatus(key, val) {
-  if (key === "bor") return val < 60 ? "Rendah (< 60%)" : val > 85 ? "Tinggi (> 85%)" : "Normal";
-  if (key === "los") return val < 6 ? "Pendek (< 6 hr)" : val > 9 ? "Panjang (> 9 hr)" : "Normal";
-  if (key === "toi") return val < 1 ? "Sempit (< 1 hr)" : val > 3 ? "Longgar (> 3 hr)" : "Normal";
-  if (key === "bto") return val < 40 ? "Rendah (< 40)" : val > 50 ? "Tinggi (> 50)" : "Normal";
-  return "";
-}
-function getClass(key, val) {
-  if (key === "bor") return (val >= 60 && val <= 85) ? "ok" : (val < 40 || val > 95) ? "bad" : "warn";
-  if (key === "los") return (val >= 6 && val <= 9) ? "ok" : (val < 3 || val > 15) ? "bad" : "warn";
-  if (key === "toi") return (val >= 1 && val <= 3) ? "ok" : (val < 0.5 || val > 6) ? "bad" : "warn";
-  if (key === "bto") return (val >= 40 && val <= 50) ? "ok" : (val < 20 || val > 70) ? "bad" : "warn";
-  return "";
-}
-function initKalkulator() {
-  const grid = $("#ind-grid-result");
-  if (!grid) return;
-  const defs = [
-    { key: "bor", nama: "BOR", satuan: "%", desimal: 1, rumus: "(HP ÷ (TT × Periode)) × 100", normal: "60–85%" },
-    { key: "los", nama: "LOS", satuan: " hari", desimal: 1, rumus: "HP ÷ PK", normal: "6–9 hari" },
-    { key: "toi", nama: "TOI", satuan: " hari", desimal: 1, rumus: "((TT × Periode) − HP) ÷ PK", normal: "1–3 hari" },
-    { key: "bto", nama: "BTO", satuan: " kali", desimal: 1, rumus: "PK ÷ TT", normal: "40–50/tahun" }
-  ];
-  const cards = {};
-  defs.forEach(d => {
-    const valEl = h("div", { class: "val" }, "—");
-    const statusEl = h("div", { class: "status" }, "—");
-    const card = h("div", { class: "ind-card" },
-      h("div", { class: "lbl" }, d.nama),
-      valEl,
-      h("div", { class: "rumus" }, d.rumus),
-      h("div", { style: "font-size:.8rem;color:var(--muted)" }, "Normal: " + d.normal),
-      statusEl
-    );
-    grid.append(card);
-    cards[d.key] = { card, valEl, statusEl, d };
-  });
-  function calc() {
-    const tt = parseFloat($("#inp-tt").value) || 1;
-    const hp = parseFloat($("#inp-hp").value) || 0;
-    const pk = parseFloat($("#inp-pk").value) || 1;
-    const per = parseFloat($("#inp-per").value) || 365;
-    const vals = {
-      bor: (hp / (tt * per)) * 100,
-      los: hp / pk,
-      toi: ((tt * per) - hp) / pk,
-      bto: pk / tt
-    };
-    Object.keys(cards).forEach(key => {
-      const { card, valEl, statusEl, d } = cards[key];
-      const v = vals[key];
-      const fmt = isNaN(v) || !isFinite(v) ? "—" : v.toFixed(d.desimal) + d.satuan;
-      valEl.textContent = fmt;
-      statusEl.textContent = isNaN(v) ? "—" : getStatus(key, v);
-      card.className = "ind-card " + (isNaN(v) ? "" : getClass(key, v));
-    });
-    store.set("kalkulator", { tt, hp, pk, per });
-  }
-  const saved = store.get("kalkulator", null);
-  if (saved) {
-    if (saved.tt) $("#inp-tt").value = saved.tt;
-    if (saved.hp) $("#inp-hp").value = saved.hp;
-    if (saved.pk) $("#inp-pk").value = saved.pk;
-    if (saved.per) $("#inp-per").value = saved.per;
-  }
-  ["#inp-tt","#inp-hp","#inp-pk","#inp-per"].forEach(sel => {
-    const el = $(sel); if (el) el.addEventListener("input", calc);
-  });
-  calc();
-}
-
-/* === Mini deck (navigasi non-linear) === */
-function initMiniDeck() {
-  const wrap = $("#minideck-p10");
-  if (!wrap) return;
-  const slides = [
-    { judul: "Ringkasan Kinerja Oktober", isi: "BOR Oktober: 71% (turun dari 82%). LOS: 8,1 hari (di atas normal). Tren memburuk selama 3 bulan terakhir. [→ Klik slide 2 untuk detail BOR, slide 3 untuk LOS, slide 4 untuk rekomendasi]" },
-    { judul: "Detail BOR: Trend Turun", isi: "Juli: 81% ✓ | Agustus: 78% ✓ | September: 71% ⚠. Penyebab: refurbishment bangsal Anggrek (20 TT tidak aktif). Proyeksi Oktober setelah renovasi selesai: kembali ke 78–80%." },
-    { judul: "Analisis LOS: Mengapa Naik?", isi: "LOS naik ke 8,1 hari (normal: 6–9). Faktor: 1) Kasus DM dengan komplikasi meningkat 18%. 2) Hambatan discharge pasien BPJS (verifikasi berkas 2 hari). Rekomendasi: percepat proses discharge planning." },
-    { judul: "Rekomendasi & Tindak Lanjut", isi: "1. Aktifkan kembali 20 TT bangsal Anggrek paling lambat 15 Nov. 2. Buat SOP discharge planning ≤ 24 jam untuk pasien BPJS. 3. Monitor BOR mingguan, target kembali ke 80% pada Desember." }
-  ];
-  let cur = 0;
-  const navBar = h("div", { class: "deck-nav" });
-  const jumpDiv = h("div", { class: "jump-btns", "aria-label": "Lompat ke slide" });
-  const slideArea = h("div", { class: "slide-area" });
-  const slideFrame = h("div", { class: "slide-frame" });
-  const btnPrev = h("button", { class: "btn sec", type: "button", onclick: () => go(cur - 1) }, "◀");
-  const btnNext = h("button", { class: "btn sec", type: "button", onclick: () => go(cur + 1) }, "▶");
-  const posLabel = h("span", { style: "color:var(--muted);font-size:.9rem" });
-  const jumpBtns = slides.map((_, i) => h("button", { type: "button", "aria-label": "Slide " + (i+1), onclick: () => go(i) }, String(i + 1)));
-  jumpBtns.forEach(b => jumpDiv.append(b));
-  navBar.append(btnPrev, jumpDiv, btnNext, posLabel);
-  wrap.append(navBar, slideArea);
-  slideArea.append(slideFrame);
-  function go(i) {
-    cur = Math.max(0, Math.min(slides.length - 1, i));
-    const s = slides[cur];
-    slideFrame.textContent = "";
-    const numEl = h("span", { class: "slide-num" }, (cur + 1) + " / " + slides.length);
-    const h4El = h("h4", {}, s.judul);
-    const pEl = h("p", {}, s.isi);
-    h4El.append(numEl);
-    slideFrame.append(h4El, pEl);
-    jumpBtns.forEach((b, i) => b.classList.toggle("aktif", i === cur));
-    posLabel.textContent = " Slide " + (cur+1) + " / " + slides.length;
-    btnPrev.disabled = cur === 0;
-    btnNext.disabled = cur === slides.length - 1;
-  }
-  go(0);
-}
-
-/* === Rehearsal timer === */
-function initRehearsal() {
-  const wrap = $("#rehearsal-widget");
-  if (!wrap) return;
-  const slideNames = ["Pembuka & Ringkasan", "Detail BOR", "Analisis LOS", "Rekomendasi", "Penutup & Q&A"];
-  const targets = [30, 45, 45, 45, 15]; // detik default
-  let aktif = -1, tid = null;
-  const actuals = slideNames.map(() => 0);
-  const rows = [];
-  const tbl = h("table", { class: "rehear-table" });
-  const thead = h("thead", {}, h("tr", {},
-    h("th", {}, "Slide"), h("th", {}, "Target"), h("th", {}, "Aktual"), h("th", {}, "Selisih"), h("th", {}, "Status")
-  ));
-  tbl.append(thead);
-  const tbody = h("tbody");
-  tbl.append(tbody);
-  slideNames.forEach((nm, i) => {
-    const targInp = h("input", { type: "number", min: "5", max: "300", value: targets[i], style: "width:70px;border:1px solid var(--line);border-radius:4px;padding:2px 6px;background:var(--surface)", "aria-label": "Target detik slide " + (i+1),
-      onchange: () => { targets[i] = parseInt(targInp.value) || 30; update(); } });
-    const actEl = h("td", { class: "aktif-row" }, "0:00");
-    const diffEl = h("td", {}, "—");
-    const statEl = h("td", {}, "—");
-    const tr = h("tr", {}, h("td", {}, nm), h("td", {}, targInp, h("span", {}, " dtk")), actEl, diffEl, statEl);
-    rows.push({ tr, actEl, diffEl, statEl });
-    tbody.append(tr);
-  });
-  function update() {
-    rows.forEach((r, i) => {
-      const a = actuals[i], t = targets[i];
-      r.actEl.textContent = mmss(a);
-      if (a === 0) { r.diffEl.textContent = "—"; r.statEl.textContent = "—"; r.actEl.className = aktif === i ? "aktif-row" : ""; return; }
-      const diff = a - t;
-      r.diffEl.textContent = (diff >= 0 ? "+" : "") + mmss(Math.abs(diff));
-      r.diffEl.className = diff > 5 ? "over" : diff < -5 ? "ok" : "";
-      r.statEl.textContent = diff > 10 ? "⚠ Melebihi" : diff > 0 ? "Sedikit lebih" : "Tepat ✓";
-      r.statEl.className = diff > 10 ? "over" : diff < -5 ? "ok" : "";
-    });
-  }
-  const ctrlDiv = h("div", { style: "display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap" });
-  const selSlide = h("select", { "aria-label": "Pilih slide", style: "padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)" });
-  slideNames.forEach((nm, i) => selSlide.append(h("option", { value: i }, "Slide " + (i+1) + ": " + nm)));
-  const btnMulai = h("button", { class: "btn", type: "button", onclick: () => {
-    if (tid) { clearInterval(tid); tid = null; btnMulai.textContent = "▶ Lanjut"; return; }
-    aktif = parseInt(selSlide.value);
-    tid = setInterval(() => { actuals[aktif]++; update(); }, 1000);
-    btnMulai.textContent = "⏸ Jeda";
-  } }, "▶ Mulai");
-  const btnNext = h("button", { class: "btn sec", type: "button", onclick: () => {
-    if (tid) { clearInterval(tid); tid = null; }
-    aktif = Math.min(aktif + 1, slideNames.length - 1);
-    selSlide.value = aktif;
-    btnMulai.textContent = "▶ Mulai";
-    update();
-  } }, "Slide Berikutnya ▶");
-  const btnReset = h("button", { class: "btn sec", type: "button", onclick: () => {
-    if (tid) { clearInterval(tid); tid = null; }
-    aktif = -1; actuals.fill(0);
-    btnMulai.textContent = "▶ Mulai"; update();
-  } }, "Reset");
-  const timerEl = h("div", { style: "font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);min-width:80px" }, "0:00");
-  let dispTid = null;
-  function startDisplay() {
-    if (dispTid) clearInterval(dispTid);
-    dispTid = setInterval(() => { if (aktif >= 0) timerEl.textContent = mmss(actuals[aktif]); }, 200);
-  }
-  startDisplay();
-  ctrlDiv.append(h("label", {}, "Slide: ", selSlide), btnMulai, btnNext, btnReset, timerEl);
-  wrap.append(h("p", { style: "font-size:.9rem;color:var(--muted)" }, "Set target waktu tiap slide (detik), pilih slide, klik Mulai. Tombol 'Slide Berikutnya' otomatis beralih ke slide selanjutnya."), ctrlDiv, tbl);
-  update();
-}
-
-/* === Dashboard Builder === */
-function initDashBuilder() {
-  const wrap = $("#dashbuilder-widget");
-  if (!wrap) return;
-  const inds = [
-    { id:"bor", nama:"BOR", val:"74%", desc:"Bed Occupancy Rate" },
-    { id:"los", nama:"LOS", val:"7,2 hr", desc:"Length of Stay" },
-    { id:"toi", nama:"TOI", val:"2,1 hr", desc:"Turn Over Interval" },
-    { id:"bto", nama:"BTO", val:"38 kali", desc:"Bed Turn Over" },
-    { id:"ndr", nama:"NDR", val:"18‰", desc:"Net Death Rate" },
-    { id:"gdr", nama:"GDR", val:"32‰", desc:"Gross Death Rate" },
-    { id:"alos", nama:"ALOS", val:"6,8 hr", desc:"Avg. Length of Stay" },
-    { id:"poli", nama:"Kunjungan Poli", val:"4.120", desc:"Kunjungan rawat jalan" }
-  ];
-  const visTypes = ["Angka Besar","Bar Chart","Gauge"];
-  let selected = new Set(["bor","los","toi","bto"]);
-  const visChoice = {}; inds.forEach(i => visChoice[i.id] = "Angka Besar");
-
-  const outer = h("div", { class: "dash-builder" });
-  const picker = h("div", { class: "dash-picker" });
-  picker.append(h("h5", {}, "Pilih 4 Indikator:"));
-  inds.forEach(ind => {
-    const cb = h("input", { type: "checkbox", id: "db-" + ind.id, "aria-label": ind.nama, onchange: () => {
-      if (cb.checked) { if (selected.size < 4) selected.add(ind.id); else { cb.checked = false; return; } }
-      else selected.delete(ind.id);
-      renderPreview();
-    } });
-    cb.checked = selected.has(ind.id);
-    const sel = h("select", { "aria-label": "Jenis visual " + ind.nama, style: "font-size:.8rem;margin-left:4px;border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--surface)",
-      onchange: () => { visChoice[ind.id] = sel.value; renderPreview(); } });
-    visTypes.forEach(t => sel.append(h("option", { value: t, selected: t === visChoice[ind.id] }, t)));
-    picker.append(h("label", {}, cb, h("span", {}, " " + ind.nama + " "), sel));
-  });
-
-  const preview = h("div", {});
-  preview.append(h("h5", { style: "margin:0 0 8px" }, "Pratinjau Dasbor (4 panel):"));
-  const grid = h("div", { class: "dash-preview" });
-  preview.append(grid);
-  outer.append(picker, preview);
-  wrap.append(outer);
-
-  function makeGaugeSVG(pct) {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox","0 0 100 54");
-    svg.setAttribute("aria-hidden","true");
-    const bg = document.createElementNS(ns, "path");
-    bg.setAttribute("d","M10,50 A40,40 0 0,1 90,50");
-    bg.setAttribute("fill","none"); bg.setAttribute("stroke","var(--line)"); bg.setAttribute("stroke-width","10");
-    const p = Math.min(1, Math.max(0, pct));
-    const angle = Math.PI * p;
-    const x = 50 + 40 * Math.cos(Math.PI - angle);
-    const y = 50 - 40 * Math.sin(Math.PI - angle);
-    const arc = document.createElementNS(ns, "path");
-    arc.setAttribute("d","M10,50 A40,40 0 0," + (p > 0.5 ? 1 : 0) + " " + x.toFixed(1) + "," + y.toFixed(1));
-    arc.setAttribute("fill","none"); arc.setAttribute("stroke","var(--primary)"); arc.setAttribute("stroke-width","10");
-    const lbl = document.createElementNS(ns, "text");
-    lbl.setAttribute("x","50"); lbl.setAttribute("y","48"); lbl.setAttribute("text-anchor","middle");
-    lbl.setAttribute("style","font-size:12px;font-weight:700;fill:var(--ink)");
-    lbl.textContent = Math.round(p * 100) + "%";
-    svg.append(bg, arc, lbl);
-    return svg;
-  }
-
-  function makeBarSVG(val, max) {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox","0 0 100 40");
-    svg.setAttribute("aria-hidden","true");
-    const bg = document.createElementNS(ns, "rect");
-    bg.setAttribute("x","0"); bg.setAttribute("y","10"); bg.setAttribute("width","100"); bg.setAttribute("height","20"); bg.setAttribute("rx","4"); bg.setAttribute("fill","var(--primary-soft)");
-    const w = Math.min(100, Math.max(0, (val / max) * 100));
-    const bar = document.createElementNS(ns, "rect");
-    bar.setAttribute("x","0"); bar.setAttribute("y","10"); bar.setAttribute("width", w.toFixed(1)); bar.setAttribute("height","20"); bar.setAttribute("rx","4"); bar.setAttribute("fill","var(--primary)");
-    svg.append(bg, bar);
-    return svg;
-  }
-
-  function renderPreview() {
-    grid.textContent = "";
-    const selList = inds.filter(i => selected.has(i.id));
-    if (selList.length === 0) { grid.append(h("p", { style: "color:var(--muted)" }, "Pilih minimal 1 indikator.")); return; }
-    selList.slice(0, 4).forEach(ind => {
-      const vis = visChoice[ind.id];
-      const panel = h("div", { class: "dash-panel" });
-      if (vis === "Angka Besar") {
-        panel.append(h("div", { class: "big-num" }, ind.val));
-      } else if (vis === "Gauge") {
-        const pct = parseFloat(ind.val) / 100 || 0.74;
-        panel.append(makeGaugeSVG(pct));
-      } else {
-        const num = parseFloat(ind.val) || 50;
-        panel.append(makeBarSVG(num, num * 1.5));
-        panel.append(h("div", { style: "font-size:.85rem;color:var(--muted)" }, ind.val));
-      }
-      panel.append(h("div", { class: "panel-label" }, ind.nama + ": " + ind.desc));
-      grid.append(panel);
-    });
-  }
-  renderPreview();
-}
-
-/* === PowerPoint Dasar: slide buruk vs baik === */
-let bandingTampil=false;
-document.addEventListener("DOMContentLoaded",()=>{
-  const btn=document.getElementById("btn-bandingkan");
-  if(btn)btn.addEventListener("click",()=>{
-    bandingTampil=!bandingTampil;
-    const ck=document.getElementById("checklist-beda");
-    if(ck)ck.style.display=bandingTampil?"block":"none";
-    btn.textContent=bandingTampil?"Sembunyikan Perbandingan":"Bandingkan (Toggle Buruk/Baik)";
-  });
-});
-
-/* INTI 2: KONTRAS WCAG */
-function hexToRgb(hex){hex=hex.replace(/^#/,"");if(hex.length===3)hex=hex.split("").map(c=>c+c).join("");const n=parseInt(hex,16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};}
-function linearize(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
-function luminance(hex){const {r,g,b}=hexToRgb(hex);return 0.2126*linearize(r)+0.7152*linearize(g)+0.0722*linearize(b);}
-function kontrasRasio(h1,h2){const L1=Math.max(luminance(h1),luminance(h2)),L2=Math.min(luminance(h1),luminance(h2));return(L1+0.05)/(L2+0.05);}
-
-function hitungKontras(){
-  const teks=document.getElementById("warna-teks").value;
-  const latar=document.getElementById("warna-latar").value;
-  const r=kontrasRasio(teks,latar);
-  document.getElementById("rasio-val").textContent=r.toFixed(1)+":1";
-  const pass=r>=4.5;
-  const badge=document.getElementById("badge-wcag");
-  badge.textContent=pass?"✓ AA Lulus (≥4,5:1)":"✗ Gagal AA (<4,5:1)";
-  badge.className="contrast-badge "+(pass?"pass":"fail");
-  const prev=document.getElementById("contrast-preview");
-  prev.style.background=latar;prev.style.color=teks;
-}
-function setPreset(teks,latar){
-  document.getElementById("warna-teks").value=teks;
-  document.getElementById("warna-latar").value=latar;
-  hitungKontras();
-}
-
-/* INTI 3: ATURAN TEKS */
-function updateSlideTeks(){
-  const kata=parseInt(document.getElementById("sl-kata").value)||80;
-  const font=parseInt(document.getElementById("sl-font").value)||18;
-  document.getElementById("out-kata").textContent=kata;
-  document.getElementById("out-font").textContent=font+" pt";
-  const demoJudul=document.getElementById("demo-judul");
-  const demoIsi=document.getElementById("demo-isi");
-  if(demoJudul)demoJudul.style.fontSize=Math.max(font+4,12)+"px";
-  if(demoIsi)demoIsi.style.fontSize=font+"px";
-  document.getElementById("warn-kata").className="aturan-warn"+(kata>150?" vis":"");
-  document.getElementById("warn-font").className="aturan-warn"+(font<18?" vis":"");
-}
-
-/* INTI 4: QUIZ ANIMASI */
-function initQuizAnim(){
-  const soal=[
-    {q:"Fly-in setiap huruf satu per satu untuk teks judul slide",benar:"Mengganggu",jelas:"Animasi per huruf sangat lambat dan mengganggu, audience menunggu terlalu lama sebelum bisa membaca isi."},
-    {q:"Fade-in halus saat berpindah ke section baru presentasi",benar:"Membantu",jelas:"Transisi ringan seperti Fade membantu audience menyadari perpindahan topik tanpa mengalihkan perhatian."},
-    {q:"Objek 'bounce' terus-menerus saat slide sedang diam",benar:"Mengganggu",jelas:"Gerakan konstan saat slide diam mengalihkan perhatian dari penjelasan pembicara."},
-    {q:"Bullet point muncul satu per satu saat pembicara mengklik",benar:"Membantu",jelas:"Animasi Appear/Fade per poin fungsional: audience fokus pada poin yang sedang dibahas, bukan membaca semuanya sekaligus."},
-    {q:"Transisi berbeda-beda (Random) di setiap pergantian slide",benar:"Mengganggu",jelas:"Konsistensi transisi penting. Variasi transisi random terlihat tidak profesional dan memecah konsentrasi."}
-  ];
-  const container=document.getElementById("quiz-anim-container");
-  let jawab=new Array(soal.length).fill(null);
-  soal.forEach((s,i)=>{
-    const div=h("div",{class:"anim-soal"});
-    div.append(h("p",{},(i+1)+". "+s.q));
-    const fb=h("div",{class:"anim-fb","aria-live":"polite"});
-    const btnM=h("button",{type:"button",class:"anim-btn",onclick:()=>pilih(i,"Membantu",btnM,btnG,fb,s)},"Membantu");
-    const btnG=h("button",{type:"button",class:"anim-btn",onclick:()=>pilih(i,"Mengganggu",btnM,btnG,fb,s)},"Mengganggu");
-    div.append(h("div",{class:"anim-btns"},btnM,btnG),fb);
-    container.append(div);
-  });
-  function pilih(i,jawaban,bM,bG,fb,s){
-    if(jawab[i]!==null)return;
-    jawab[i]=jawaban;
-    bM.className="anim-btn"+(jawab[i]==="Membantu"?"Membantu"===s.benar?" membantu":" mengganggu":"");
-    bG.className="anim-btn"+(jawab[i]==="Mengganggu"?"Mengganggu"===s.benar?" mengganggu":" membantu":"");
-    bM.disabled=true;bG.disabled=true;
-    fb.textContent=(jawaban===s.benar?"Benar! ":"Kurang tepat. ")+s.jelas;
-    if(jawab.filter(j=>j!==null).length===soal.length){
-      document.getElementById("btn-cek-anim").style.display="";
-    }
-  }
-  document.getElementById("btn-cek-anim").addEventListener("click",()=>{
-    const b=jawab.filter((j,i)=>j===soal[i].benar).length;
-    const sk=document.getElementById("quiz-anim-skor");
-    sk.style.display="";sk.textContent="Skor: "+b+" / "+soal.length+": "+(b===soal.length?"Sempurna!":b>=3?"Bagus!":"Pelajari lagi.");
-  });
-}
-
-/* PRAKTIK: EDITOR SLIDE */
-const LAYOUTS=[
-  {nama:"Judul + Subjudul",kode:"a",desc:"Slide pembuka",fields:[{id:"judul",label:"Judul (max 8 kata)",type:"input"},{id:"sub",label:"Subjudul (max 10 kata)",type:"input"}]},
-  {nama:"Judul + 4 Poin",kode:"b",desc:"Konten utama",fields:[{id:"judul",label:"Judul",type:"input"},{id:"p1",label:"Poin 1 (≤8 kata)",type:"input"},{id:"p2",label:"Poin 2 (≤8 kata)",type:"input"},{id:"p3",label:"Poin 3 (≤8 kata)",type:"input"},{id:"p4",label:"Poin 4 (≤8 kata)",type:"input"}]},
-  {nama:"Judul + 2 Kolom",kode:"c",desc:"Perbandingan",fields:[{id:"judul",label:"Judul",type:"input"},{id:"k1judul",label:"Kolom Kiri (judul)",type:"input"},{id:"k1isi",label:"Kolom Kiri (isi)",type:"input"},{id:"k2judul",label:"Kolom Kanan (judul)",type:"input"},{id:"k2isi",label:"Kolom Kanan (isi)",type:"input"}]},
-  {nama:"Judul + Angka Besar",kode:"d",desc:"Statistik kunci",fields:[{id:"judul",label:"Judul",type:"input"},{id:"angka",label:"Angka Besar",type:"input"},{id:"keterangan",label:"Keterangan singkat",type:"input"}]}
-];
-let layoutAktif=0;
-let slideWarna={bg:"#ffffff",teks:"#12303a"};
-let nilaiField={};
-
-function setSlideWarna(bg,teks){
-  slideWarna={bg,teks};
-  renderSlideEditor();
-  nilaiPenilaian();
-}
-
-function renderSlideEditor(){
-  const preview=document.getElementById("slide-editor-preview");
-  const L=LAYOUTS[layoutAktif];
-  const v=nilaiField;
-  preview.style.background=slideWarna.bg;
-  preview.style.color=slideWarna.teks;
-  preview.textContent="";
-  if(L.kode==="a"){
-    const judulEl=h("div",{style:"font-size:22px;font-weight:700;margin-bottom:8px"},v.judul||"Judul Slide");
-    const subEl=h("div",{style:"font-size:16px;opacity:.8"},v.sub||"Subjudul / nama penyusun");
-    preview.append(judulEl,subEl);
-  }else if(L.kode==="b"){
-    preview.append(h("div",{style:"font-size:20px;font-weight:700;margin-bottom:8px;border-bottom:2px solid;padding-bottom:4px"},v.judul||"Judul Slide"));
-    const ul=h("ul",{style:"margin:0;padding-left:20px;font-size:15px;line-height:1.8"});
-    ["p1","p2","p3","p4"].forEach(k=>{if(v[k])ul.append(h("li",{},v[k]));});
-    if(!ul.children.length)ul.append(h("li",{},"Poin pertama..."));
-    preview.append(ul);
-  }else if(L.kode==="c"){
-    preview.append(h("div",{style:"font-size:20px;font-weight:700;margin-bottom:8px"},v.judul||"Judul"));
-    const grid=h("div",{style:"display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1"});
-    const k1=h("div",{style:"border:1px solid;border-radius:6px;padding:8px;font-size:13px"});k1.append(h("div",{style:"font-weight:700;margin-bottom:4px"},v.k1judul||"Kiri"),h("div",{},v.k1isi||"Isi kolom kiri"));
-    const k2=h("div",{style:"border:1px solid;border-radius:6px;padding:8px;font-size:13px"});k2.append(h("div",{style:"font-weight:700;margin-bottom:4px"},v.k2judul||"Kanan"),h("div",{},v.k2isi||"Isi kolom kanan"));
-    grid.append(k1,k2);preview.append(grid);
-  }else if(L.kode==="d"){
-    preview.append(h("div",{style:"font-size:18px;font-weight:700;margin-bottom:4px"},v.judul||"Statistik Kunci"));
-    preview.append(h("div",{style:"font-size:48px;font-weight:900;color:var(--c1);line-height:1"},v.angka||"1.254"));
-    preview.append(h("div",{style:"font-size:14px;opacity:.8"},v.keterangan||"Total kunjungan bulan ini"));
-  }
-}
-
-function hitungPoin(str){return str?str.trim().split(/\s+/).filter(Boolean).length:0;}
-
-function nilaiPenilaian(){
-  const penilai=document.getElementById("penilai");const skor=document.getElementById("skor-editor");
-  penilai.textContent="";
-  const L=LAYOUTS[layoutAktif];let ok=0,total=3;
-  // Kriteria 1: jumlah poin
-  let poinOk=true;
-  if(L.kode==="b"){const poin=["p1","p2","p3","p4"].filter(k=>nilaiField[k]).length;poinOk=poin<=6;}
-  penilai.append(h("div",{class:"penilai-baris"},h("span",{},"Jumlah poin ≤6"),h("span",{class:"penilai-badge "+(poinOk?"ok":"no")},poinOk?"✓ Terpenuhi":"✗ Terlalu banyak")));
-  if(poinOk)ok++;
-  // Kriteria 2: panjang poin
-  let panjangOk=true;
-  if(L.kode==="b"){["p1","p2","p3","p4"].forEach(k=>{if(nilaiField[k]&&hitungPoin(nilaiField[k])>8)panjangOk=false;});}
-  penilai.append(h("div",{class:"penilai-baris"},h("span",{},"Panjang per poin ≤8 kata"),h("span",{class:"penilai-badge "+(panjangOk?"ok":"no")},panjangOk?"✓ Terpenuhi":"✗ Ada poin terlalu panjang")));
-  if(panjangOk)ok++;
-  // Kriteria 3: kontras
-  const r=kontrasRasio(slideWarna.teks,slideWarna.bg);const kontrasOk=r>=4.5;
-  penilai.append(h("div",{class:"penilai-baris"},h("span",{},"Kontras warna ≥4,5:1"),h("span",{class:"penilai-badge "+(kontrasOk?"ok":"no")},kontrasOk?"✓ "+r.toFixed(1)+":1":"✗ "+r.toFixed(1)+":1, terlalu rendah")));
-  if(kontrasOk)ok++;
-  skor.textContent="Total skor: "+ok+" / "+total+" kriteria terpenuhi";
-}
-
-function initEditorSlide(){
-  // Layout kartu
-  const kartuWrap=document.getElementById("layout-kartu");
-  LAYOUTS.forEach((L,i)=>{
-    const btn=h("button",{type:"button",class:"lk"+(i===0?" aktif":""),onclick:()=>{
-      layoutAktif=i;nilaiField={};
-      $$(".lk",kartuWrap).forEach((b,j)=>b.classList.toggle("aktif",j===i));
-      renderForm();renderSlideEditor();nilaiPenilaian();
-    }},h("div",{style:"font-weight:700"},L.nama),h("div",{style:"font-size:.8rem;opacity:.7"},L.desc));
-    kartuWrap.append(btn);
-  });
-  function renderForm(){
-    const form=document.getElementById("editor-form");form.textContent="";
-    LAYOUTS[layoutAktif].fields.forEach(f=>{
-      const inp=h("input",{type:"text","aria-label":f.label,placeholder:f.label,oninput:()=>{nilaiField[f.id]=inp.value;renderSlideEditor();nilaiPenilaian();}});
-      inp.value=nilaiField[f.id]||"";
-      form.append(h("label",{},h("span",{},f.label),inp));
-    });
-  }
-  renderForm();renderSlideEditor();nilaiPenilaian();
-}
-
-/* === Timer & agenda === */
 function initSegmen() {
   const segs = $$("section.seg"), agenda = $("#agenda");
+  const total = segs.reduce((s, x) => s + Number(x.dataset.min || 0), 0);
+  if (total !== KONFIG.totalMenit) console.warn("Total menit segmen = " + total + ", seharusnya " + KONFIG.totalMenit);
   let mulai = 0;
   const links = [];
   segs.forEach((s, i) => {
@@ -1133,6 +879,7 @@ function initSegmen() {
     segs.forEach(s => io.observe(s));
   }
 }
+
 function isiHero() {
   document.title = "Pertemuan " + KONFIG.nomor + ": " + KONFIG.judul + " | Komputer Rumah Sakit";
   $("#hdr-judul").textContent = KONFIG.judul;
@@ -1142,16 +889,15 @@ function isiHero() {
   $("#hero-cpmk").textContent = KONFIG.cpmk;
   KONFIG.tujuan.forEach(t => $("#hero-tujuan").append(h("li", {}, t)));
 }
+
 document.addEventListener("DOMContentLoaded", () => {
   isiHero();
   $$("[data-widget]").forEach(el => {
     const fn = W[el.dataset.widget];
     if (!fn) return;
-    try { fn(el); } catch (e) { el.append(h("p", { class: "err" }, "Widget gagal (" + el.dataset.widget + "): " + e.message)); }
+    try { fn(el); } catch (e) { el.append(h("p", { class: "err" }, "Widget gagal dimuat (" + el.dataset.widget + "): " + e.message)); }
   });
   initTabs(); initSegmen();
-  hitungKontras(); updateSlideTeks(); initQuizAnim(); initEditorSlide();
-  initStoryToggle(); initKalkulator(); initMiniDeck(); initRehearsal(); initDashBuilder();
   window.addEventListener("beforeprint", () => $$("details").forEach(x => x.setAttribute("open", "")));
 });
 </script>
