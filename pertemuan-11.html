@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pertemuan 11: Microsoft PowerPoint: Desain Slide, Data Storytelling | Komputer Rumah Sakit</title>
+<title>Pertemuan 11: Microsoft PowerPoint: Membuat Presentasi yang Efektif | Komputer Rumah Sakit</title>
 <style>
 :root{
   --bg:#f6faf9; --surface:#ffffff; --ink:#12303a; --muted:#5b7480; --line:#d5e3e6;
@@ -226,6 +226,14 @@ nav.agenda{display:none!important}
 .wrap{display:block!important;max-width:1200px}
 :fullscreen .wrap{max-width:1500px}
 :-webkit-full-screen .wrap{max-width:1500px}
+.shot{margin:12px 0;text-align:center}
+.shot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);background:#fff}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--bg);font-size:.9em}
+.kode-box{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.95rem;display:inline-block;margin:2px 0}
+.warn-box{background:var(--bad-soft);border-radius:8px;padding:10px 14px;margin:12px 0}
+.app-intro{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.app-intro>div{flex:1 1 320px}
+.app-logo{width:96px;height:96px;flex:none}
 </style>
 </head>
 <body>
@@ -251,50 +259,99 @@ nav.agenda{display:none!important}
       <p>Jawab 5 soal ini jujur, tidak ada penalti. Ini hanya melihat titik awal kalian.</p>
       <div data-widget="quiz" data-src="quiz-pre" data-role="pre" class="quiz"></div>
       <script type="application/json" id="quiz-pre">
-      {"judul":"Pre-test Pertemuan 11","soal":[
-        {"q":"Font minimum yang aman dibaca dari jarak 3 meter pada proyektor adalah:","opsi":["8 pt","12 pt","18 pt","24 pt"],"benar":3,"jelas":"Aturan umum presentasi: minimal 24 pt untuk isi, 36 pt atau lebih untuk judul. Di bawah 18 pt tidak terbaca dari kursi belakang."},
-        {"q":"Rasio kontras WCAG AA minimum untuk teks normal adalah:","opsi":["2:1","3:1","4,5:1","7:1"],"benar":2,"jelas":"WCAG AA mensyaratkan rasio kontras minimal 4,5:1 untuk teks normal (di bawah 18 pt) agar dapat dibaca penderita gangguan penglihatan."},
-        {"q":"Rumus BOR (Bed Occupancy Rate) yang benar adalah …","opsi":["(Pasien Keluar ÷ Tempat Tidur) × 100%","(Hari Perawatan ÷ (TT × Hari Periode)) × 100%","Hari Perawatan ÷ Pasien Keluar","(TT × Hari Periode) ÷ Pasien Keluar"],"benar":1,"jelas":"BOR mengukur persentase TT terpakai = HP ÷ (TT × Periode) × 100%."},
-        {"q":"'Data storytelling' dalam presentasi RS bertujuan …","opsi":["Menyembunyikan data negatif","Menambah slide sebanyak-banyaknya","Mengubah angka menjadi narasi yang mendorong keputusan","Menghapus grafik agar lebih ringkas"],"benar":2,"jelas":"Data storytelling menyajikan angka dengan konteks, narasi, dan visual yang memudahkan keputusan."},
-        {"q":"Fitur PowerPoint untuk navigasi non-linear (lompat ke slide mana saja) adalah …","opsi":["Slide Sorter","Presenter View","Action Button / Hyperlink","Rehearse Timings"],"benar":2,"jelas":"Action Button dan Hyperlink memungkinkan lompat ke slide mana pun tanpa urutan linear."}
-      ]}
+      {"judul": "Pre-test Pertemuan 11", "soal": [{"q": "Ukuran slide yang direkomendasikan untuk layar dan proyektor modern adalah…", "opsi": ["4:3", "16:9", "1:1", "A4"], "benar": 1, "jelas": "Widescreen 16:9 adalah ukuran standar layar dan proyektor modern. Diatur lewat Design > Slide Size."}, {"q": "Untuk menambah slide dengan susunan judul dan isi, langkah yang tepat adalah…", "opsi": ["Insert > Table", "Home > New Slide > Title and Content", "Design > Themes", "View > Notes"], "benar": 1, "jelas": "New Slide di tab Home menyediakan galeri layout. Title and Content berisi judul di atas dan isi di bawah."}, {"q": "Font minimum yang aman dibaca dari jarak 3 meter pada proyektor adalah:", "opsi": ["8 pt", "12 pt", "18 pt", "24 pt"], "benar": 3, "jelas": "Aturan umum presentasi: minimal 24 pt untuk isi, 36 pt atau lebih untuk judul."}, {"q": "Rasio kontras WCAG AA minimum untuk teks normal adalah:", "opsi": ["2:1", "3:1", "4,5:1", "7:1"], "benar": 2, "jelas": "WCAG AA mensyaratkan rasio kontras minimal 4,5:1 untuk teks normal agar mudah dibaca."}, {"q": "Fitur PowerPoint untuk lompat ke slide tertentu saat presentasi adalah…", "opsi": ["Slide Sorter", "Rehearse Timings", "Hyperlink atau Action Button", "Animation Pane"], "benar": 2, "jelas": "Hyperlink dan Action Button membuat teks atau tombol yang langsung membuka slide tujuan saat Slide Show."}]}
       </script>
     </section>
 
+    <section class="seg" id="seg-kenal" data-judul="Mengenal Microsoft PowerPoint" data-min="5">
+      <div class="app-intro">
+        <img class="app-logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Microsoft_Office_PowerPoint_(2019%E2%80%93present).svg" alt="Logo Microsoft PowerPoint" width="96" height="96" loading="lazy">
+        <div>
+          <p><strong>Microsoft PowerPoint</strong> adalah aplikasi presentasi dari Microsoft untuk menyusun <strong>slide</strong>: halaman berisi teks singkat, tabel, grafik, dan gambar yang ditayangkan di layar saat rapat atau pelatihan. PowerPoint dipakai untuk presentasi tugas, laporan dalam rapat, sosialisasi, dan materi pelatihan.</p>
+          <p class="kriteria">Sumber logo: <a href="https://commons.wikimedia.org/wiki/File:Microsoft_Office_PowerPoint_(2019%E2%80%93present).svg" target="_blank" rel="noopener">Wikimedia Commons, Microsoft Office PowerPoint (2019–present).svg</a>. Logo adalah merek dagang Microsoft Corporation.</p>
+        </div>
+      </div>
+
+      <h4>Istilah penting</h4>
+      <table class="data">
+        <thead><tr><th>Istilah</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Presentation</strong></td><td>Satu berkas PowerPoint (.pptx) yang berisi kumpulan slide.</td></tr>
+          <tr><td><strong>Slide</strong></td><td>Satu halaman tayangan.</td></tr>
+          <tr><td><strong>Layout</strong></td><td>Susunan kotak isi pada slide, misalnya Title Slide atau Title and Content.</td></tr>
+          <tr><td><strong>Theme</strong></td><td>Paket warna, huruf, dan latar yang dipakai seragam di semua slide.</td></tr>
+          <tr><td><strong>Placeholder</strong></td><td>Kotak isian bergaris putus-putus tempat mengetik judul, teks, atau menyisipkan tabel dan grafik.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Tampilan PowerPoint</h4>
+      <figure class="shot"><img src="gambar/p11-antarmuka.png" alt="Tampilan PowerPoint: tab menu, panel thumbnail slide di kiri, area slide di tengah, kotak catatan di bawah, dan tombol tampilan di status bar" loading="lazy"></figure>
+      <ol>
+        <li><strong>Tab menu (Ribbon)</strong>: Home, Insert, Design, Transitions, Animations, Slide Show, dan lainnya.</li>
+        <li><strong>Panel thumbnail</strong>: daftar slide. Klik untuk berpindah slide, seret untuk mengubah urutan.</li>
+        <li><strong>Area slide</strong>: tempat menyunting isi slide yang sedang dipilih.</li>
+        <li><strong>Notes</strong>: catatan pembicara. Tidak tampil ke penonton, tetapi terlihat oleh presenter di Presenter View.</li>
+        <li><strong>Tombol tampilan</strong>: Normal, Slide Sorter (menata urutan), Reading View, dan Slide Show.</li>
+      </ol>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/create-a-presentation-in-powerpoint-422250f8-5721-4cea-92cc-202fa7b89617" target="_blank" rel="noopener">Create a presentation in PowerPoint</a></p>
+    </section>
+
+    <section class="seg" id="seg-buat" data-judul="Membuat Slide: Layout, Tema, dan Ukuran" data-min="5">
+      <h4>Menambah slide dan memilih layout</h4>
+      <figure class="shot"><img src="gambar/p11-slide-baru.png" alt="Menu New Slide terbuka berisi pilihan layout Title Slide, Title and Content, Section Header, Two Content, Comparison, Title Only, dan Blank" loading="lazy"></figure>
+      <ol>
+        <li>Di tab <strong>Home</strong>, klik panah di bawah <strong>New Slide</strong>.</li>
+        <li>Galeri <strong>layout</strong> terbuka. Pilih sesuai isi: <em>Title Slide</em> untuk sampul, <em>Two Content</em> untuk perbandingan, <em>Title Only</em> untuk grafik besar.</li>
+        <li><strong>Title and Content</strong> adalah layout paling umum: judul di atas, isi (poin, tabel, atau grafik) di bawah.</li>
+      </ol>
+
+      <h4>Mengatur ukuran slide dan tema</h4>
+      <figure class="shot"><img src="gambar/p11-ukuran-slide.png" alt="Tab Design dengan galeri Themes dan menu Slide Size terbuka berisi Standard 4:3, Widescreen 16:9, dan Custom Slide Size" loading="lazy"></figure>
+      <ol>
+        <li>Di tab <strong>Design</strong>, galeri <strong>Themes</strong> menyediakan paket desain siap pakai. Untuk laporan resmi, pilih tema polos dan konsisten.</li>
+        <li>Klik <strong>Slide Size</strong> di ujung kanan.</li>
+        <li>Pilih <strong>Widescreen (16:9)</strong>, ukuran standar proyektor dan layar modern. <em>Standard (4:3)</em> hanya untuk proyektor lama.</li>
+      </ol>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/add-rearrange-duplicate-and-delete-slides-in-powerpoint-e35a232d-3fd0-4ee1-abee-d7d4d6da92fc" target="_blank" rel="noopener">Add, rearrange, duplicate, and delete slides in PowerPoint</a><br>
+      2. <a href="https://support.microsoft.com/en-us/office/change-the-size-of-your-slides-040a811c-be43-40b9-8d04-0de5ed79987e" target="_blank" rel="noopener">Change the size of your PowerPoint slides</a></p>
+    </section>
+
     <section class="seg" id="seg-dasar1" data-judul="Prinsip Desain Slide: Buruk vs Baik" data-min="7">
-      <p>Bandingkan dua versi slide presentasi laporan kunjungan RS. Klik "Bandingkan" untuk toggle.</p>
+      <p>Bandingkan dua versi slide presentasi hasil survei. Klik "Bandingkan" untuk toggle.</p>
       <div class="grid2">
         <div id="panel-buruk">
           <div class="slide-panel-label">Versi: Buruk</div>
           <div class="slide-16-9 slide-buruk">
-            <div class="judul">LAPORAN KUNJUNGAN PASIEN BULANAN RS SEHAT CITRA - NOVEMBER 2026</div>
+            <div class="judul">HASIL SURVEI KEBIASAAN BELAJAR MAHASISWA SEMESTER GANJIL 2026</div>
             <div class="isi">
-              • Total kunjungan: 1.254 pasien<br>
-              • Poli Umum: 312 pasien (tertinggi)<br>
-              • Poli Gigi: 189 pasien<br>
-              • Poli Anak: 145 pasien<br>
-              • Poli THT: 98 pasien<br>
-              • Poli Jantung: 87 pasien<br>
-              • Poli Kandungan: 112 pasien<br>
-              • Poli Mata: 76 pasien<br>
-              • Poli Bedah: 65 pasien<br>
-              • IGD: 170 pasien<br>
-              • BPJS: 65% dari total<br>
-              • Umum: 35% dari total<br>
-              • BOR bulan ini: 78%<br>
-              • Target BOR: 80%<br>
-              • Catatan: perlu penambahan tenaga medis poli umum karena antrian rata-rata 45 menit
+              • Responden: 120 mahasiswa<br>
+              • Belajar malam: 64 mahasiswa (tertinggi)<br>
+              • Belajar pagi: 21 mahasiswa<br>
+              • Belajar siang: 18 mahasiswa<br>
+              • Belajar sore: 17 mahasiswa<br>
+              • Perpustakaan: 45 mahasiswa<br>
+              • Kamar kos: 38 mahasiswa<br>
+              • Kafe: 20 mahasiswa<br>
+              • Taman kampus: 9 mahasiswa<br>
+              • Ruang kelas: 8 mahasiswa<br>
+              • Media video: 52%<br>
+              • Media buku: 30%<br>
+              • Rata-rata belajar: 3 jam per hari<br>
+              • Target: 4 jam per hari<br>
+              • Catatan: perlu ruang belajar kelompok karena perpustakaan sering penuh menjelang ujian
             </div>
           </div>
         </div>
         <div id="panel-baik">
           <div class="slide-panel-label">Versi: Baik</div>
           <div class="slide-16-9 slide-baik">
-            <div class="judul">Kunjungan Pasien: November 2026</div>
+            <div class="judul">Kebiasaan Belajar Mahasiswa 2026</div>
             <ul class="poin">
-              <li>Total: <strong>1.254 pasien</strong></li>
-              <li>Poli Umum tertinggi: <strong>312 kunjungan</strong></li>
-              <li>BOR: <strong>78%</strong> (target 80%)</li>
+              <li>Responden: <strong>120 mahasiswa</strong></li>
+              <li>Paling sering belajar: <strong>malam hari</strong></li>
+              <li>Rata-rata: <strong>3 jam per hari</strong> (target 4 jam)</li>
             </ul>
           </div>
         </div>
@@ -313,28 +370,7 @@ nav.agenda{display:none!important}
       </div>
     </section>
 
-    <section class="seg" id="seg-dasar2" data-judul="Kontras Warna Slide" data-min="6">
-      <p>Pilih warna teks dan warna latar. Rasio kontras dihitung otomatis menggunakan formula luminansi WCAG.</p>
-      <div class="contrast-wrap">
-        <div class="preset-btns">
-          <button class="btn sec" type="button" onclick="setPreset('#000000','#ffffff')">Hitam-Putih</button>
-          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#0b7285')">Putih-Biru RS</button>
-          <button class="btn sec" type="button" onclick="setPreset('#ffff00','#ffffff')">Kuning-Putih (gagal)</button>
-          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#444444')">Putih-Abu</button>
-        </div>
-        <div class="color-row">
-          <label>Warna Teks<input type="color" id="warna-teks" value="#000000" oninput="hitungKontras()"></label>
-          <label>Warna Latar<input type="color" id="warna-latar" value="#ffffff" oninput="hitungKontras()"></label>
-        </div>
-        <div class="contrast-result">Rasio kontras: <span id="rasio-val">21:1</span></div>
-        <span class="contrast-badge pass" id="badge-wcag">✓ AA Lulus (≥4,5:1)</span>
-        <div class="contrast-preview" id="contrast-preview" style="background:#ffffff;color:#000000">
-          Contoh Teks RS Sehat Citra, apakah ini terbaca dengan jelas?
-        </div>
-      </div>
-    </section>
-
-    <section class="seg" id="seg-dasar3" data-judul="Aturan Teks Slide" data-min="6">
+    <section class="seg" id="seg-dasar3" data-judul="Aturan Teks Slide" data-min="5">
       <p>Atur jumlah kata dan ukuran font. Peringatan merah muncul jika melampaui batas standar.</p>
       <div class="grid2">
         <div>
@@ -355,16 +391,16 @@ nav.agenda{display:none!important}
         </div>
         <div>
           <div class="slide-teks-demo" id="slide-teks-demo">
-            <div class="judul-demo" id="demo-judul" style="font-size:22px">Kunjungan Pasien November 2026</div>
+            <div class="judul-demo" id="demo-judul" style="font-size:22px">Kebiasaan Belajar Mahasiswa</div>
             <div id="demo-isi" style="font-size:18px;margin-top:8px;line-height:1.5">
-              Total 1.254 pasien • Poli Umum tertinggi • BOR 78%
+              120 responden • Paling sering malam hari • Rata-rata 3 jam
             </div>
           </div>
         </div>
       </div>
       <h4>Tiga Aturan Emas Teks Slide</h4>
       <details><summary>1. Satu Slide, Satu Pesan</summary>
-        <div><p>Setiap slide harus menyampaikan <strong>satu ide utama</strong>. Penonton tidak bisa membaca teks panjang dan mendengarkan pembicara sekaligus. Jika ada 3 topik berbeda, buat 3 slide terpisah.</p><p><em>Contoh baik:</em> "Kunjungan Poli Umum Naik 12% November". bukan "Ringkasan Kunjungan Semua Poli November-Desember 2026".</p></div>
+        <div><p>Setiap slide harus menyampaikan <strong>satu ide utama</strong>. Penonton tidak bisa membaca teks panjang dan mendengarkan pembicara sekaligus. Jika ada 3 topik berbeda, buat 3 slide terpisah.</p><p><em>Contoh baik:</em> "Waktu Belajar Naik 20% pada November". bukan "Ringkasan Semua Hasil Survei Semester Ganjil".</p></div>
       </details>
       <details><summary>2. Maksimal 6 Poin per Slide</summary>
         <div><p>Jika slide membutuhkan lebih dari 6 bullet point, pisahkan menjadi beberapa slide atau gunakan tabel ringkas. Terlalu banyak poin = tidak ada yang penting.</p><p>Aturan tambahan: setiap poin maksimal <strong>6–8 kata</strong>. Gunakan kata kunci, bukan kalimat lengkap.</p></div>
@@ -374,62 +410,69 @@ nav.agenda{display:none!important}
       </details>
     </section>
 
-    <section class="seg" id="seg-dasar4" data-judul="Animasi yang Membantu" data-min="5">
+    <section class="seg" id="seg-dasar2" data-judul="Kontras Warna Slide" data-min="5">
+      <p>Pilih warna teks dan warna latar. Rasio kontras dihitung otomatis menggunakan formula luminansi WCAG.</p>
+      <div class="contrast-wrap">
+        <div class="preset-btns">
+          <button class="btn sec" type="button" onclick="setPreset('#000000','#ffffff')">Hitam-Putih</button>
+          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#0b7285')">Putih-Biru</button>
+          <button class="btn sec" type="button" onclick="setPreset('#ffff00','#ffffff')">Kuning-Putih (gagal)</button>
+          <button class="btn sec" type="button" onclick="setPreset('#ffffff','#444444')">Putih-Abu</button>
+        </div>
+        <div class="color-row">
+          <label>Warna Teks<input type="color" id="warna-teks" value="#000000" oninput="hitungKontras()"></label>
+          <label>Warna Latar<input type="color" id="warna-latar" value="#ffffff" oninput="hitungKontras()"></label>
+        </div>
+        <div class="contrast-result">Rasio kontras: <span id="rasio-val">21:1</span></div>
+        <span class="contrast-badge pass" id="badge-wcag">✓ AA Lulus (≥4,5:1)</span>
+        <div class="contrast-preview" id="contrast-preview" style="background:#ffffff;color:#000000">
+          Contoh teks presentasi, apakah ini terbaca dengan jelas?
+        </div>
+      </div>
+    </section>
+
+    <section class="seg" id="seg-sisip" data-judul="Menyisipkan Tabel dan Grafik" data-min="6">
+      <p>Data angka lebih mudah dipahami sebagai <strong>tabel</strong> (untuk angka yang perlu dibaca persis) atau <strong>grafik</strong> (untuk melihat pola). Keduanya disisipkan lewat tab <strong>Insert</strong>.</p>
+      <figure class="shot"><img src="gambar/p11-sisip-1.png" alt="Tab Insert dengan tombol Table, Pictures, Shapes, Chart, serta Link dan Action" loading="lazy"></figure>
+      <ol>
+        <li><strong>Table</strong>: menyisipkan tabel. Seret kotak kecil untuk memilih jumlah baris dan kolom.</li>
+        <li><strong>Pictures</strong>: menyisipkan gambar dari komputer, misalnya logo instansi.</li>
+        <li><strong>Shapes</strong>: bentuk, panah, dan tombol aksi (dibahas di bagian Hyperlink).</li>
+        <li><strong>Chart</strong>: menyisipkan grafik. Pemilihan jenis grafik sama dengan di Excel (Pertemuan 09).</li>
+        <li><strong>Link</strong> dan <strong>Action</strong>: tautan ke slide lain (dibahas di bagian Hyperlink).</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p11-sisip-2.png" alt="Kotak dialog Insert Chart dengan daftar jenis grafik di kiri, variasi Column di atas, dan pratinjau Clustered Column" loading="lazy"></figure>
+      <ol>
+        <li>Pilih <strong>jenis grafik</strong> di kiri: Column atau Bar untuk perbandingan, Line untuk tren, Pie untuk proporsi.</li>
+        <li>Pilih <strong>variasinya</strong>, misalnya <em>Clustered Column</em>.</li>
+        <li><strong>Pratinjau</strong> menunjukkan bentuk grafik.</li>
+        <li>Klik <strong>OK</strong>. Lembar data kecil mirip Excel terbuka; ganti contoh angkanya dengan data sendiri, misalnya waktu belajar September 2, Oktober 2,5, November 3, lalu tutup lembar data itu.</li>
+      </ol>
+      <div class="note">Grafik juga bisa disalin dari Excel lalu ditempel ke slide. Cara menautkannya agar ikut berubah saat data Excel berubah dibahas di Pertemuan 13 (Integrasi Excel ke PowerPoint).</div>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/use-charts-and-graphs-in-your-presentation-c74616f1-a5b2-4a37-8695-fbcc043bf526" target="_blank" rel="noopener">Use charts and graphs in your presentation</a></p>
+    </section>
+
+    <section class="seg" id="seg-dasar4" data-judul="Animasi yang Membantu" data-min="7">
       <p>Untuk setiap jenis animasi berikut, klik "Membantu" atau "Mengganggu". Lihat skor di akhir.</p>
       <div id="quiz-anim-container"></div>
       <div id="quiz-anim-skor" aria-live="polite" style="font-weight:700;margin:10px 0;display:none"></div>
       <button class="btn" id="btn-cek-anim" type="button" style="display:none">Lihat Skor &amp; Penjelasan</button>
-    </section>
-
-    <section class="seg" id="seg-inti1" data-judul="Data Storytelling" data-min="7">
-      <h4>Angka vs Cerita: klik tombol untuk beralih tampilan</h4>
-      <div class="story-toggle-bar">
-        <button class="btn sec" id="btn-toggle-story" type="button">Tampilkan Cerita</button>
-        <span id="story-label" style="color:var(--muted);font-size:.9rem">Sekarang: Tampilan Angka Mentah</span>
-      </div>
-      <div class="story-panels">
-        <div class="story-panel raw" id="panel-raw">
-          <h5>Angka Mentah: Data BOR/LOS Triwulan III (Fiktif)</h5>
-          <table class="data">
-            <thead><tr><th>Indikator</th><th>Jul</th><th>Agt</th><th>Sep</th></tr></thead>
-            <tbody>
-              <tr><td>BOR (%)</td><td>81</td><td>78</td><td>71</td></tr>
-              <tr><td>LOS (hari)</td><td>6.2</td><td>6.8</td><td>8.1</td></tr>
-              <tr><td>TOI (hari)</td><td>2.1</td><td>2.4</td><td>1.1</td></tr>
-              <tr><td>BTO (kali)</td><td>42</td><td>40</td><td>37</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="story-panel narasi" id="panel-narasi" hidden>
-          <h5>Narasi Cerita: Data yang Sama, Konteks Berbeda</h5>
-          <p>Selama Triwulan III, RS Harapan Medika mengalami <span class="hilite bad">tekanan kapasitas yang memburuk</span>: BOR turun dari <strong>81%</strong> di Juli menjadi <span class="hilite bad">71%</span> di September, di bawah ambang batas optimal 60-85%.</p>
-          <p>Lebih mengkhawatirkan, LOS melonjak dari <span class="hilite ok">6,2 hari</span> (normal) ke <span class="hilite bad">8,1 hari</span>, pasien dirawat lebih lama, mengindikasikan kemungkinan komplikasi atau hambatan discharge.</p>
-          <p>TOI yang menyempit ke <span class="hilite bad">1,1 hari</span> berarti TT hampir tidak sempat "bernapas" antara pasien. Tren ini perlu tindakan segera di bulan Oktober.</p>
-        </div>
-      </div>
-      <h4>5 Prinsip Data Storytelling</h4>
-      <ol class="principles">
-        <li><strong>Konteks:</strong> Selalu tampilkan data dalam konteks (bandingkan dengan target, periode lalu, atau standar).</li>
-        <li><strong>Fokus:</strong> Satu pesan utama per slide, jangan semuanya sekaligus.</li>
-        <li><strong>Visual:</strong> Pilih grafik yang sesuai dengan pesan, bukan sekadar "keren".</li>
-        <li><strong>Narasi:</strong> Rangkai data menjadi alur cerita: situasi → masalah → rekomendasi.</li>
-        <li><strong>Relevansi:</strong> Sesuaikan kedalaman data dengan kebutuhan audiens (direktur vs staf klinis).</li>
+    
+      <h4>Cara memberi animasi per poin</h4>
+      <figure class="shot"><img src="gambar/p11-animasi.png" alt="Tab Animations dengan galeri efek, tombol Animation Pane, nomor urutan animasi pada slide, daftar di Animation Pane, dan pengaturan Start serta Duration" loading="lazy"></figure>
+      <ol>
+        <li>Klik kotak teks poin, lalu di tab <strong>Animations</strong> pilih efek sederhana seperti <strong>Appear</strong> atau <strong>Fade</strong>.</li>
+        <li>Klik <strong>Animation Pane</strong> untuk melihat semua animasi pada slide.</li>
+        <li>Angka kecil <strong>1, 2, 3</strong> di samping poin menunjukkan urutan muncul: setiap klik memunculkan satu poin.</li>
+        <li><strong>Animation Pane</strong> menampilkan daftar animasi. Seret untuk mengubah urutan.</li>
+        <li><strong>Start</strong> (On Click atau After Previous) dan <strong>Duration</strong> mengatur kapan dan berapa lama animasi berjalan.</li>
       </ol>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/animate-text-or-objects-305a1c94-83b1-4778-8df5-fcf7a9b7b7c6" target="_blank" rel="noopener">Animate text or objects</a></p>
     </section>
 
-    <section class="seg" id="seg-inti2" data-judul="Kalkulator Indikator Mutu RS" data-min="7">
-      <p>Ubah angka input di bawah, hasil, rumus, dan status normal tampil otomatis.</p>
-      <div class="calc-inputs">
-        <div class="calc-field"><label for="inp-tt">Tempat Tidur (TT)</label><input type="number" id="inp-tt" min="1" max="1000" value="100"></div>
-        <div class="calc-field"><label for="inp-hp">Hari Perawatan (HP)</label><input type="number" id="inp-hp" min="0" max="400000" value="22500"></div>
-        <div class="calc-field"><label for="inp-pk">Pasien Keluar (PK)</label><input type="number" id="inp-pk" min="1" max="100000" value="3000"></div>
-        <div class="calc-field"><label for="inp-per">Periode (hari)</label><input type="number" id="inp-per" min="1" max="366" value="365"></div>
-      </div>
-      <div class="ind-grid" id="ind-grid-result"></div>
-      <p class="note"><strong>Catatan:</strong> Data default fiktif RS Harapan Medika. Nilai normal: BOR 60–85%, LOS 6–9 hari, TOI 1–3 hari, BTO 40–50 kali/tahun.</p>
-    </section>
-
-    <section class="seg" id="seg-inti3" data-judul="Hyperlink & Navigasi Non-Linear" data-min="6">
+    <section class="seg" id="seg-inti3" data-judul="Hyperlink dan Action Button" data-min="7">
       <p>Presentasi PPT tidak harus linear. Klik tombol nomor slide untuk lompat langsung, ini meniru fitur <strong>Hyperlink</strong> dan <strong>Action Button</strong> di PPT nyata.</p>
       <div class="minideck" id="minideck-p10"></div>
       <h4>Kapan pakai navigasi non-linear?</h4>
@@ -439,15 +482,45 @@ nav.agenda{display:none!important}
         <div class="card"><strong>Slide Zoom</strong> → Thumbnail interaktif yang bisa "dizoom" ke slide target. Cocok untuk dasbor dengan section berbeda.</div>
         <div class="card"><strong>Zoom to Section</strong> → Mirip Slide Zoom tapi untuk seluruh section. Cocok untuk presentasi panjang dengan bab-bab.</div>
       </div>
+    
+      <h4>Cara membuat hyperlink ke slide lain</h4>
+      <figure class="shot"><img src="gambar/p11-hyperlink.png" alt="Kotak dialog Insert Hyperlink dengan pilihan Place in This Document dan daftar judul slide" loading="lazy"></figure>
+      <ol>
+        <li>Blok teks pada slide menu (misalnya "Waktu belajar"), tekan <kbd>Ctrl</kbd>+<kbd>K</kbd> atau <strong>Insert &gt; Link</strong>, lalu pilih <strong>Place in This Document</strong>.</li>
+        <li>Pilih <strong>slide tujuan</strong> dari daftar judul slide.</li>
+        <li><strong>Text to display</strong> menampilkan teks yang dijadikan tautan.</li>
+        <li>Klik <strong>OK</strong>. Tautan baru berfungsi saat Slide Show, bukan saat menyunting.</li>
+      </ol>
+      <h4>Tombol aksi untuk kembali ke menu</h4>
+      <figure class="shot"><img src="gambar/p11-action-button.png" alt="Galeri Shapes di tab Insert digulir ke bawah sampai kelompok Buttons berisi tombol aksi" loading="lazy"></figure>
+      <ol>
+        <li>Di tab <strong>Insert</strong>, klik <strong>Shapes</strong>.</li>
+        <li>Gulir ke paling bawah ke kelompok <strong>Buttons</strong>. Pilih tombol (misalnya Home atau Back), gambar pada slide, lalu atur tujuannya di kotak <em>Action Settings</em> yang muncul, misalnya <em>Hyperlink to: Slide</em> &gt; slide Daftar Isi.</li>
+      </ol>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/add-a-hyperlink-to-a-slide-239c6c94-d52f-480c-99ae-8b0acf7df6d9" target="_blank" rel="noopener">Add a hyperlink to a slide</a><br>
+      2. <a href="https://support.microsoft.com/en-us/office/add-an-action-button-7db2c0f8-5424-4780-93cb-8ac2b6b5f6ce" target="_blank" rel="noopener">Add commands to your presentation with action buttons</a></p>
     </section>
 
-    <section class="seg" id="seg-inti4" data-judul="Rehearse Timings & Timer Latihan" data-min="6">
+    <section class="seg" id="seg-inti4" data-judul="Rehearse Timings dan Slide Show" data-min="5">
       <p>Latih presentasi dengan timer per slide. Set target waktu, klik Mulai, dan lihat selisih aktual vs target.</p>
       <div id="rehearsal-widget"></div>
+    
+      <h4>Cara memakai Rehearse Timings di PowerPoint</h4>
+      <figure class="shot"><img src="gambar/p11-rehearse-1.png" alt="Tab Slide Show dengan tombol From Beginning, Rehearse Timings, dan kotak centang Use Timings" loading="lazy"></figure>
+      <ol>
+        <li><strong>From Beginning</strong> (<kbd>F5</kbd>) memulai tayangan dari slide pertama.</li>
+        <li><strong>Rehearse Timings</strong> memulai tayangan latihan sambil mencatat lama setiap slide.</li>
+        <li><strong>Use Timings</strong>: kalau dicentang, slide berpindah otomatis sesuai waktu yang tersimpan. Hapus centangnya untuk presentasi rapat biasa yang dipindah manual.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p11-rehearse-2.png" alt="Toolbar Recording berisi tombol lanjut, jeda, waktu slide ini, ulangi, dan total waktu" loading="lazy" style="max-width:520px"></figure>
+      <p>Saat latihan, toolbar <strong>Recording</strong> muncul di pojok kiri atas: tombol lanjut ke slide berikutnya, jeda, waktu slide yang sedang tampil, ulangi slide ini, dan total waktu.</p>
+      <figure class="shot"><img src="gambar/p11-rehearse-3.png" alt="Kotak dialog yang menanyakan apakah waktu slide yang baru akan disimpan" loading="lazy" style="max-width:400px"></figure>
+      <p>Di akhir latihan PowerPoint menampilkan total waktu dan bertanya apakah waktu itu disimpan. Pilih <strong>Yes</strong> untuk tayangan otomatis (misalnya di layar pameran atau kios informasi), atau <strong>No</strong> kalau hanya berlatih mengukur durasi.</p>
     </section>
 
-    <section class="seg" id="seg-praktik" data-judul="Praktik: Editor Slide dan Builder Dasbor" data-min="20">
-      <h4>Bagian A: editor slide mini</h4>
+    <section class="seg" id="seg-praktik" data-judul="Praktik: Membuat Presentasi" data-min="18">
+      <h4>Editor slide mini</h4>
       <p>Pilih layout, isi konten, pilih warna, dan lihat penilaian otomatis. Tujuan: capai 3/3 kriteria terpenuhi.</p>
       <h4>1. Pilih Layout Slide</h4>
       <div class="layout-kartu" id="layout-kartu"></div>
@@ -458,7 +531,7 @@ nav.agenda{display:none!important}
           <h4>3. Pilih Warna Latar</h4>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
             <button class="btn sec" type="button" onclick="setSlideWarna('#ffffff','#12303a')">Putih Profesional</button>
-            <button class="btn sec" type="button" onclick="setSlideWarna('#0b7285','#ffffff')">Biru Teal RS</button>
+            <button class="btn sec" type="button" onclick="setSlideWarna('#0b7285','#ffffff')">Biru Teal</button>
             <button class="btn sec" type="button" onclick="setSlideWarna('#f5f5f0','#12303a')">Abu Netral</button>
           </div>
           <h4>Penilaian Otomatis</h4>
@@ -471,37 +544,37 @@ nav.agenda{display:none!important}
         </div>
       </div>
 
-      <h4>Bagian B: builder dasbor indikator</h4>
-      <p>Pilih 4 indikator dari 8 yang tersedia, pilih jenis visual, lalu lihat pratinjau dasbor.</p>
-      <div id="dashbuilder-widget"></div>
-
       <div class="tugas-lab">
-        <h4>Tugas Lab: Presentasi Kinerja RS di PowerPoint Nyata</h4>
-        <p><strong>Kasus:</strong> bidang mutu RS Harapan Medika (fiktif) meminta presentasi kinerja untuk rapat direksi, maksimal 5 menit. Data indikator ada di berkas di bawah.</p>
-        <p><a class="btn sec" href="unduhan/data-indikator-rs.xlsx" download style="display:inline-block;text-decoration:none">Unduh data-indikator-rs.xlsx</a></p>
+        <h4>Tugas Lab: Presentasi Hasil Survei di PowerPoint Nyata</h4>
+        <p>Buat presentasi dari data survei fiktif berikut. Semua keterampilan pertemuan ini dipakai: layout, tema, tabel, grafik, animasi, hyperlink, action button, dan Rehearse Timings.</p>
+        <table class="data">
+          <thead><tr><th>Bulan</th><th>Rata-rata waktu belajar (jam per hari)</th><th>Tempat belajar</th><th>Jumlah mahasiswa</th></tr></thead>
+          <tbody>
+            <tr><td>September</td><td>2</td><td>Perpustakaan</td><td>45</td></tr>
+            <tr><td>Oktober</td><td>2,5</td><td>Kamar kos</td><td>38</td></tr>
+            <tr><td>November</td><td>3</td><td>Kafe</td><td>20</td></tr>
+            <tr><td></td><td></td><td>Lainnya</td><td>17</td></tr>
+          </tbody>
+        </table>
         <ol>
-          <li>Buat presentasi baru berukuran 16:9 dengan satu jenis font dan satu skema warna. Pastikan kontras teks dan latar minimal 4,5:1.</li>
-          <li>Slide 1: judul laporan dan nama penyusun (layout Judul + Subjudul).</li>
-          <li>Slide 2: <strong>menu navigasi</strong> berisi 4 tombol atau teks bertautan (hyperlink) ke slide indikator.</li>
-          <li>Slide 3 sampai 6: satu indikator per slide (pilih 4 dari data), dengan grafik yang tepat, satu kalimat judul yang bercerita, dan maksimal 3 poin. Setiap slide punya <em>action button</em> "Kembali ke Menu".</li>
-          <li>Slide 7: simpulan dan rekomendasi, maksimal 3 poin.</li>
-          <li>Ketentuan desain: judul minimal 36 pt, isi minimal 24 pt, maksimal 6 poin per slide, animasi hanya muncul per poin (Appear atau Fade).</li>
-          <li>Latih dengan <em>Rehearse Timings</em> sampai total di bawah 5 menit, lalu simpan sebagai <em>Nama_NIM_P11.pptx</em> dan ekspor ke PDF.</li>
+          <li>Buat presentasi baru berukuran <strong>Widescreen (16:9)</strong> dan pilih satu tema yang polos dan konsisten.</li>
+          <li>Slide 1: judul presentasi dan nama penyusun (layout <em>Title Slide</em>).</li>
+          <li>Slide 2: <strong>Daftar Isi</strong> berisi tiga teks bertautan (hyperlink) ke slide 3, 4, dan 5.</li>
+          <li>Slide 3: grafik garis waktu belajar per bulan (Insert &gt; Chart), dengan judul slide berupa kalimat kesimpulan.</li>
+          <li>Slide 4: tabel tempat belajar (Insert &gt; Table) dan satu grafik lingkaran proporsinya.</li>
+          <li>Slide 5: simpulan dan saran, maksimal 3 poin, dengan animasi <strong>Appear</strong> atau <strong>Fade</strong> per poin.</li>
+          <li>Slide 3 sampai 5 masing-masing diberi <strong>action button</strong> "Kembali ke Daftar Isi".</li>
+          <li>Ketentuan desain: judul minimal 36 pt, isi minimal 24 pt, maksimal 6 poin per slide, kontras teks dan latar minimal 4,5:1.</li>
+          <li>Latih dengan <strong>Rehearse Timings</strong> sampai total di bawah 3 menit, lalu simpan sebagai <em>Nama_NIM_P11.pptx</em> dan ekspor ke PDF.</li>
         </ol>
-        <p class="kriteria"><strong>Kriteria (RPS CPMK-4):</strong> 1) Kelengkapan 4 indikator dengan grafik yang tepat (40%). 2) Navigasi hyperlink berfungsi (30%). 3) Kualitas narasi data storytelling (30%). Ketentuan desain (konsistensi warna dan font, keterbacaan, kepadatan isi) wajib dipenuhi.</p>
+        <p class="kriteria"><strong>Kriteria penilaian:</strong> 1) Ukuran 16:9, layout tepat, dan tema konsisten. 2) Keterbacaan: ukuran huruf, jumlah poin, dan kontras warna sesuai ketentuan. 3) Tabel dan grafik tepat jenisnya dan berjudul jelas. 4) Animasi fungsional per poin. 5) Hyperlink dan action button berfungsi saat Slide Show. 6) Total waktu tayangan di bawah 3 menit dan berkas .pptx serta PDF dikumpulkan.</p>
       </div>
     </section>
 
     <section class="seg" id="seg-post" data-judul="Post-test" data-min="7">
       <div data-widget="quiz" data-src="quiz-post" data-role="post" class="quiz"></div>
       <script type="application/json" id="quiz-post">
-      {"judul":"Post-test Pertemuan 11","soal":[
-        {"q":"Untuk presentasi di ruang besar, ukuran font judul sebaiknya minimal:","opsi":["18 pt","24 pt","36 pt","48 pt"],"benar":2,"jelas":"Judul slide minimal 36 pt agar terbaca dari jarak 3–5 meter. Isi minimal 24 pt."},
-        {"q":"Animasi 'muncul per poin saat diklik' termasuk animasi yang:","opsi":["Mengganggu konsentrasi audience","Dekoratif semata","Fungsional, membantu fokus pada poin yang dibahas","Tidak perlu karena memperlambat"],"benar":2,"jelas":"Animasi Appear/Fade per poin membantu pembicara mengontrol alur dan audience fokus pada poin yang sedang dibahas."},
-        {"q":"Manakah contoh penerapan prinsip 'fokus' dalam data storytelling?","opsi":["Memasukkan semua tabel data di satu slide","Membuat satu kalimat headline yang meringkas pesan utama slide","Menggunakan 10 warna berbeda untuk tiap grafik","Menghapus semua grafik dan hanya menampilkan tabel"],"benar":1,"jelas":"Prinsip fokus = satu pesan utama per slide, diperkuat headline yang kuat."},
-        {"q":"Rumus BTO yang benar adalah …","opsi":["Pasien Keluar × Tempat Tidur","Hari Perawatan ÷ Pasien Keluar","Pasien Keluar ÷ Tempat Tidur","(TT × Periode − HP) ÷ PK"],"benar":2,"jelas":"BTO = Pasien Keluar ÷ Tempat Tidur, menunjukkan berapa kali rata-rata TT dipakai dalam setahun."},
-        {"q":"Fitur 'Rehearse Timings' di PowerPoint berguna untuk …","opsi":["Menambah animasi otomatis","Merekam berapa lama tiap slide ditampilkan saat latihan","Membuat hyperlink antar slide","Mengubah ukuran font secara otomatis"],"benar":1,"jelas":"Rehearse Timings merekam durasi tiap slide agar slide berpindah otomatis sesuai ritme latihan."}
-      ]}
+      {"judul": "Post-test Pertemuan 11", "soal": [{"q": "Untuk presentasi di ruang besar, ukuran font judul sebaiknya minimal:", "opsi": ["18 pt", "24 pt", "36 pt", "48 pt"], "benar": 2, "jelas": "Judul slide minimal 36 pt agar terbaca dari jarak 3–5 meter. Isi minimal 24 pt."}, {"q": "Animasi 'muncul per poin saat diklik' termasuk animasi yang:", "opsi": ["Mengganggu konsentrasi penonton", "Dekoratif semata", "Fungsional, membantu fokus pada poin yang dibahas", "Tidak perlu karena memperlambat"], "benar": 2, "jelas": "Animasi Appear atau Fade per poin membantu pembicara mengontrol alur dan penonton fokus pada poin yang sedang dibahas."}, {"q": "Di mana urutan semua animasi pada satu slide bisa dilihat dan diubah?", "opsi": ["Notes", "Animation Pane", "Slide Sorter", "Design > Variants"], "benar": 1, "jelas": "Animation Pane menampilkan daftar animasi pada slide. Urutannya bisa diubah dengan diseret."}, {"q": "Pada kotak Insert Hyperlink, pilihan untuk menautkan ke slide lain di berkas yang sama adalah…", "opsi": ["Existing File or Web Page", "Place in This Document", "Create New Document", "E-mail Address"], "benar": 1, "jelas": "Place in This Document menampilkan daftar judul slide sebagai tujuan tautan."}, {"q": "Fitur 'Rehearse Timings' di PowerPoint berguna untuk …", "opsi": ["Menambah animasi otomatis", "Merekam berapa lama tiap slide ditampilkan saat latihan", "Membuat hyperlink antar slide", "Mengubah ukuran font secara otomatis"], "benar": 1, "jelas": "Rehearse Timings mencatat durasi tiap slide sehingga presenter tahu total waktu dan bisa menyesuaikan."}]}
       </script>
       <h4>Perbandingan Pre-test vs Post-test</h4>
       <div data-widget="banding"></div>
@@ -510,14 +583,14 @@ nav.agenda{display:none!important}
     <section class="seg" id="seg-penutup" data-judul="Penutup" data-min="3">
       <h4>5 Poin Ringkasan</h4>
       <ol>
-        <li><strong>Desain slide:</strong> 1 slide 1 pesan, maksimal 6 poin, judul minimal 36 pt dan isi minimal 24 pt.</li>
-        <li><strong>Kontras warna</strong> teks dan latar minimal 4,5:1 (WCAG AA). Animasi hanya yang fungsional, misalnya muncul per poin.</li>
-        <li><strong>Data storytelling</strong> mengubah angka menjadi narasi berstruktur: situasi, masalah, rekomendasi.</li>
-        <li><strong>BOR, LOS, TOI, BTO</strong> adalah indikator efisiensi utama RS dengan rentang normal masing-masing. BOR ideal 60–85%.</li>
-        <li><strong>Hyperlink, Action Button, dan Rehearse Timings</strong> membuat presentasi bisa dinavigasi bebas dan tepat waktu.</li>
+        <li><strong>Mulai dengan benar:</strong> ukuran 16:9, satu tema yang konsisten, dan layout yang sesuai isi slide.</li>
+        <li><strong>Desain terbaca:</strong> 1 slide 1 pesan, maksimal 6 poin, judul minimal 36 pt, isi minimal 24 pt.</li>
+        <li><strong>Kontras warna</strong> teks dan latar minimal 4,5:1; pilih tabel untuk angka persis dan grafik untuk pola.</li>
+        <li><strong>Animasi fungsional</strong> seperti Appear atau Fade per poin; atur urutannya di Animation Pane.</li>
+        <li><strong>Hyperlink, Action Button, dan Rehearse Timings</strong> membuat presentasi mudah dinavigasi dan tepat waktu.</li>
       </ol>
       <h4>Refleksi</h4>
-      <div data-widget="reflect" data-key="refleksi-p11" data-prompt="Satu hal yang paling berguna hari ini, dan satu hal tentang data storytelling yang masih ingin kamu perjelas:"></div>
+      <div data-widget="reflect" data-key="refleksi-p11" data-prompt="Satu fitur PowerPoint yang paling berguna hari ini, dan satu hal yang masih ingin kamu latih:"></div>
       <p class="note"><strong>Tindak lanjut:</strong> Sebelum pertemuan 12, pastikan terinstal Microsoft Word dan Excel. Kita akan menghubungkan kedua aplikasi secara dinamis menggunakan OLE (Object Linking &amp; Embedding).</p>
     </section>
   </main>
@@ -527,13 +600,13 @@ nav.agenda{display:none!important}
 const KONFIG = {
   kode: "krs-p11",
   nomor: "11",
-  judul: "Microsoft PowerPoint: Desain Slide, Data Storytelling, dan Dasbor",
-  cpmk: "CPMK-4: Mampu mendesain slide presentasi laporan kinerja RS yang profesional serta menyajikan data indikator RS secara dinamis dan interaktif.",
+  judul: "Microsoft PowerPoint: Membuat Presentasi yang Efektif",
+  cpmk: "CPMK-4: Mampu membuat dan menyajikan presentasi yang efektif dan interaktif dengan Microsoft PowerPoint.",
   tujuan: [
-    "Menerapkan prinsip desain slide formal: teks, kontras warna, dan animasi fungsional",
-    "Memahami konsep data storytelling dalam konteks RS",
-    "Menghitung indikator mutu RS: BOR, LOS, TOI, BTO",
-    "Merancang presentasi dan dasbor interaktif di PowerPoint dengan hyperlink"
+    "Mengenal tampilan PowerPoint, membuat slide, memilih layout, tema, dan ukuran slide",
+    "Menerapkan prinsip desain slide: teks terbaca dan kontras warna yang cukup",
+    "Menyisipkan tabel dan grafik serta memberi animasi yang fungsional",
+    "Membuat navigasi dengan hyperlink dan action button serta melatih durasi dengan Rehearse Timings"
   ],
   totalMenit: 90
 };
@@ -637,19 +710,6 @@ function initTabs() {
 }
 
 /* === Story toggle === */
-function initStoryToggle() {
-  const btn = $("#btn-toggle-story"), lbl = $("#story-label");
-  const raw = $("#panel-raw"), nar = $("#panel-narasi");
-  if (!btn) return;
-  let isNarasi = false;
-  btn.addEventListener("click", () => {
-    isNarasi = !isNarasi;
-    raw.hidden = isNarasi;
-    nar.hidden = !isNarasi;
-    btn.textContent = isNarasi ? "Tampilkan Angka Mentah" : "Tampilkan Cerita";
-    lbl.textContent = "Sekarang: " + (isNarasi ? "Tampilan Cerita Naratif" : "Tampilan Angka Mentah");
-  });
-}
 
 /* === Kalkulator Indikator === */
 function getStatus(key, val) {
@@ -666,72 +726,16 @@ function getClass(key, val) {
   if (key === "bto") return (val >= 40 && val <= 50) ? "ok" : (val < 20 || val > 70) ? "bad" : "warn";
   return "";
 }
-function initKalkulator() {
-  const grid = $("#ind-grid-result");
-  if (!grid) return;
-  const defs = [
-    { key: "bor", nama: "BOR", satuan: "%", desimal: 1, rumus: "(HP ÷ (TT × Periode)) × 100", normal: "60–85%" },
-    { key: "los", nama: "LOS", satuan: " hari", desimal: 1, rumus: "HP ÷ PK", normal: "6–9 hari" },
-    { key: "toi", nama: "TOI", satuan: " hari", desimal: 1, rumus: "((TT × Periode) − HP) ÷ PK", normal: "1–3 hari" },
-    { key: "bto", nama: "BTO", satuan: " kali", desimal: 1, rumus: "PK ÷ TT", normal: "40–50/tahun" }
-  ];
-  const cards = {};
-  defs.forEach(d => {
-    const valEl = h("div", { class: "val" }, "—");
-    const statusEl = h("div", { class: "status" }, "—");
-    const card = h("div", { class: "ind-card" },
-      h("div", { class: "lbl" }, d.nama),
-      valEl,
-      h("div", { class: "rumus" }, d.rumus),
-      h("div", { style: "font-size:.8rem;color:var(--muted)" }, "Normal: " + d.normal),
-      statusEl
-    );
-    grid.append(card);
-    cards[d.key] = { card, valEl, statusEl, d };
-  });
-  function calc() {
-    const tt = parseFloat($("#inp-tt").value) || 1;
-    const hp = parseFloat($("#inp-hp").value) || 0;
-    const pk = parseFloat($("#inp-pk").value) || 1;
-    const per = parseFloat($("#inp-per").value) || 365;
-    const vals = {
-      bor: (hp / (tt * per)) * 100,
-      los: hp / pk,
-      toi: ((tt * per) - hp) / pk,
-      bto: pk / tt
-    };
-    Object.keys(cards).forEach(key => {
-      const { card, valEl, statusEl, d } = cards[key];
-      const v = vals[key];
-      const fmt = isNaN(v) || !isFinite(v) ? "—" : v.toFixed(d.desimal) + d.satuan;
-      valEl.textContent = fmt;
-      statusEl.textContent = isNaN(v) ? "—" : getStatus(key, v);
-      card.className = "ind-card " + (isNaN(v) ? "" : getClass(key, v));
-    });
-    store.set("kalkulator", { tt, hp, pk, per });
-  }
-  const saved = store.get("kalkulator", null);
-  if (saved) {
-    if (saved.tt) $("#inp-tt").value = saved.tt;
-    if (saved.hp) $("#inp-hp").value = saved.hp;
-    if (saved.pk) $("#inp-pk").value = saved.pk;
-    if (saved.per) $("#inp-per").value = saved.per;
-  }
-  ["#inp-tt","#inp-hp","#inp-pk","#inp-per"].forEach(sel => {
-    const el = $(sel); if (el) el.addEventListener("input", calc);
-  });
-  calc();
-}
 
 /* === Mini deck (navigasi non-linear) === */
 function initMiniDeck() {
   const wrap = $("#minideck-p10");
   if (!wrap) return;
   const slides = [
-    { judul: "Ringkasan Kinerja Oktober", isi: "BOR Oktober: 71% (turun dari 82%). LOS: 8,1 hari (di atas normal). Tren memburuk selama 3 bulan terakhir. [→ Klik slide 2 untuk detail BOR, slide 3 untuk LOS, slide 4 untuk rekomendasi]" },
-    { judul: "Detail BOR: Trend Turun", isi: "Juli: 81% ✓ | Agustus: 78% ✓ | September: 71% ⚠. Penyebab: refurbishment bangsal Anggrek (20 TT tidak aktif). Proyeksi Oktober setelah renovasi selesai: kembali ke 78–80%." },
-    { judul: "Analisis LOS: Mengapa Naik?", isi: "LOS naik ke 8,1 hari (normal: 6–9). Faktor: 1) Kasus DM dengan komplikasi meningkat 18%. 2) Hambatan discharge pasien BPJS (verifikasi berkas 2 hari). Rekomendasi: percepat proses discharge planning." },
-    { judul: "Rekomendasi & Tindak Lanjut", isi: "1. Aktifkan kembali 20 TT bangsal Anggrek paling lambat 15 Nov. 2. Buat SOP discharge planning ≤ 24 jam untuk pasien BPJS. 3. Monitor BOR mingguan, target kembali ke 80% pada Desember." }
+    { judul: "Daftar Isi", isi: "Klik nomor slide untuk lompat langsung: 2 Waktu Belajar, 3 Tempat Belajar, 4 Simpulan dan Saran." },
+    { judul: "Waktu Belajar", isi: "September 2 jam, Oktober 2,5 jam, November 3 jam per hari. Mahasiswa paling banyak belajar pada malam hari." },
+    { judul: "Tempat Belajar", isi: "Perpustakaan 45 mahasiswa, kamar kos 38, kafe 20, dan tempat lainnya 17 mahasiswa." },
+    { judul: "Simpulan dan Saran", isi: "Waktu belajar terus meningkat. Saran: sediakan ruang belajar kelompok dan jadwal belajar bersama menjelang ujian." }
   ];
   let cur = 0;
   const navBar = h("div", { class: "deck-nav" });
@@ -767,7 +771,7 @@ function initMiniDeck() {
 function initRehearsal() {
   const wrap = $("#rehearsal-widget");
   if (!wrap) return;
-  const slideNames = ["Pembuka & Ringkasan", "Detail BOR", "Analisis LOS", "Rekomendasi", "Penutup & Q&A"];
+  const slideNames = ["Judul", "Daftar Isi", "Waktu Belajar", "Tempat Belajar", "Simpulan dan Saran"];
   const targets = [30, 45, 45, 45, 15]; // detik default
   let aktif = -1, tid = null;
   const actuals = slideNames.map(() => 0);
@@ -835,106 +839,6 @@ function initRehearsal() {
 }
 
 /* === Dashboard Builder === */
-function initDashBuilder() {
-  const wrap = $("#dashbuilder-widget");
-  if (!wrap) return;
-  const inds = [
-    { id:"bor", nama:"BOR", val:"74%", desc:"Bed Occupancy Rate" },
-    { id:"los", nama:"LOS", val:"7,2 hr", desc:"Length of Stay" },
-    { id:"toi", nama:"TOI", val:"2,1 hr", desc:"Turn Over Interval" },
-    { id:"bto", nama:"BTO", val:"38 kali", desc:"Bed Turn Over" },
-    { id:"ndr", nama:"NDR", val:"18‰", desc:"Net Death Rate" },
-    { id:"gdr", nama:"GDR", val:"32‰", desc:"Gross Death Rate" },
-    { id:"alos", nama:"ALOS", val:"6,8 hr", desc:"Avg. Length of Stay" },
-    { id:"poli", nama:"Kunjungan Poli", val:"4.120", desc:"Kunjungan rawat jalan" }
-  ];
-  const visTypes = ["Angka Besar","Bar Chart","Gauge"];
-  let selected = new Set(["bor","los","toi","bto"]);
-  const visChoice = {}; inds.forEach(i => visChoice[i.id] = "Angka Besar");
-
-  const outer = h("div", { class: "dash-builder" });
-  const picker = h("div", { class: "dash-picker" });
-  picker.append(h("h5", {}, "Pilih 4 Indikator:"));
-  inds.forEach(ind => {
-    const cb = h("input", { type: "checkbox", id: "db-" + ind.id, "aria-label": ind.nama, onchange: () => {
-      if (cb.checked) { if (selected.size < 4) selected.add(ind.id); else { cb.checked = false; return; } }
-      else selected.delete(ind.id);
-      renderPreview();
-    } });
-    cb.checked = selected.has(ind.id);
-    const sel = h("select", { "aria-label": "Jenis visual " + ind.nama, style: "font-size:.8rem;margin-left:4px;border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--surface)",
-      onchange: () => { visChoice[ind.id] = sel.value; renderPreview(); } });
-    visTypes.forEach(t => sel.append(h("option", { value: t, selected: t === visChoice[ind.id] }, t)));
-    picker.append(h("label", {}, cb, h("span", {}, " " + ind.nama + " "), sel));
-  });
-
-  const preview = h("div", {});
-  preview.append(h("h5", { style: "margin:0 0 8px" }, "Pratinjau Dasbor (4 panel):"));
-  const grid = h("div", { class: "dash-preview" });
-  preview.append(grid);
-  outer.append(picker, preview);
-  wrap.append(outer);
-
-  function makeGaugeSVG(pct) {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox","0 0 100 54");
-    svg.setAttribute("aria-hidden","true");
-    const bg = document.createElementNS(ns, "path");
-    bg.setAttribute("d","M10,50 A40,40 0 0,1 90,50");
-    bg.setAttribute("fill","none"); bg.setAttribute("stroke","var(--line)"); bg.setAttribute("stroke-width","10");
-    const p = Math.min(1, Math.max(0, pct));
-    const angle = Math.PI * p;
-    const x = 50 + 40 * Math.cos(Math.PI - angle);
-    const y = 50 - 40 * Math.sin(Math.PI - angle);
-    const arc = document.createElementNS(ns, "path");
-    arc.setAttribute("d","M10,50 A40,40 0 0," + (p > 0.5 ? 1 : 0) + " " + x.toFixed(1) + "," + y.toFixed(1));
-    arc.setAttribute("fill","none"); arc.setAttribute("stroke","var(--primary)"); arc.setAttribute("stroke-width","10");
-    const lbl = document.createElementNS(ns, "text");
-    lbl.setAttribute("x","50"); lbl.setAttribute("y","48"); lbl.setAttribute("text-anchor","middle");
-    lbl.setAttribute("style","font-size:12px;font-weight:700;fill:var(--ink)");
-    lbl.textContent = Math.round(p * 100) + "%";
-    svg.append(bg, arc, lbl);
-    return svg;
-  }
-
-  function makeBarSVG(val, max) {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox","0 0 100 40");
-    svg.setAttribute("aria-hidden","true");
-    const bg = document.createElementNS(ns, "rect");
-    bg.setAttribute("x","0"); bg.setAttribute("y","10"); bg.setAttribute("width","100"); bg.setAttribute("height","20"); bg.setAttribute("rx","4"); bg.setAttribute("fill","var(--primary-soft)");
-    const w = Math.min(100, Math.max(0, (val / max) * 100));
-    const bar = document.createElementNS(ns, "rect");
-    bar.setAttribute("x","0"); bar.setAttribute("y","10"); bar.setAttribute("width", w.toFixed(1)); bar.setAttribute("height","20"); bar.setAttribute("rx","4"); bar.setAttribute("fill","var(--primary)");
-    svg.append(bg, bar);
-    return svg;
-  }
-
-  function renderPreview() {
-    grid.textContent = "";
-    const selList = inds.filter(i => selected.has(i.id));
-    if (selList.length === 0) { grid.append(h("p", { style: "color:var(--muted)" }, "Pilih minimal 1 indikator.")); return; }
-    selList.slice(0, 4).forEach(ind => {
-      const vis = visChoice[ind.id];
-      const panel = h("div", { class: "dash-panel" });
-      if (vis === "Angka Besar") {
-        panel.append(h("div", { class: "big-num" }, ind.val));
-      } else if (vis === "Gauge") {
-        const pct = parseFloat(ind.val) / 100 || 0.74;
-        panel.append(makeGaugeSVG(pct));
-      } else {
-        const num = parseFloat(ind.val) || 50;
-        panel.append(makeBarSVG(num, num * 1.5));
-        panel.append(h("div", { style: "font-size:.85rem;color:var(--muted)" }, ind.val));
-      }
-      panel.append(h("div", { class: "panel-label" }, ind.nama + ": " + ind.desc));
-      grid.append(panel);
-    });
-  }
-  renderPreview();
-}
 
 /* === PowerPoint Dasar: slide buruk vs baik === */
 let bandingTampil=false;
@@ -1066,8 +970,8 @@ function renderSlideEditor(){
     grid.append(k1,k2);preview.append(grid);
   }else if(L.kode==="d"){
     preview.append(h("div",{style:"font-size:18px;font-weight:700;margin-bottom:4px"},v.judul||"Statistik Kunci"));
-    preview.append(h("div",{style:"font-size:48px;font-weight:900;color:var(--c1);line-height:1"},v.angka||"1.254"));
-    preview.append(h("div",{style:"font-size:14px;opacity:.8"},v.keterangan||"Total kunjungan bulan ini"));
+    preview.append(h("div",{style:"font-size:48px;font-weight:900;color:var(--c1);line-height:1"},v.angka||"120"));
+    preview.append(h("div",{style:"font-size:14px;opacity:.8"},v.keterangan||"Jumlah responden survei"));
   }
 }
 
@@ -1151,7 +1055,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initTabs(); initSegmen();
   hitungKontras(); updateSlideTeks(); initQuizAnim(); initEditorSlide();
-  initStoryToggle(); initKalkulator(); initMiniDeck(); initRehearsal(); initDashBuilder();
+  initMiniDeck(); initRehearsal();
   window.addEventListener("beforeprint", () => $$("details").forEach(x => x.setAttribute("open", "")));
 });
 </script>

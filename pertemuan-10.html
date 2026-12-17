@@ -159,6 +159,18 @@ nav.agenda{display:none!important}
 .wrap{display:block!important;max-width:1200px}
 :fullscreen .wrap{max-width:1500px}
 :-webkit-full-screen .wrap{max-width:1500px}
+/* Pratinjau gambar */
+.shot img{cursor:zoom-in;transition:box-shadow .15s}
+.shot img:hover,.shot img:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.shot figcaption.zoom-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(10,20,25,.88);display:flex;align-items:center;justify-content:center;padding:48px 16px 16px;overflow:auto}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:96vw;max-height:88vh;height:auto;background:#fff;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);cursor:zoom-in}
+.lightbox.asli{align-items:flex-start;justify-content:flex-start}
+.lightbox.asli img{max-width:none;max-height:none;cursor:zoom-out}
+.lightbox .lb-tutup{position:fixed;top:10px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#12303a;font-size:1.5rem;font-weight:700;line-height:1}
+.lightbox .lb-info{position:fixed;top:14px;left:16px;right:70px;color:#fff;font-size:.9rem}
+@media print{.lightbox{display:none!important}.shot figcaption.zoom-hint{display:none}}
 </style>
 </head>
 <body>
@@ -194,8 +206,7 @@ nav.agenda{display:none!important}
 
     <!-- ===== IF ===== -->
     <section class="seg" id="seg-if" data-judul="Fungsi Logika IF" data-min="10">
-      <div class="note"><strong>Ikuti langsung di Excel.</strong> Unduh berkas latihan di bawah. Isinya sama persis dengan data pada gambar di bagian IF sampai PivotTable, tetapi sel yang dikerjakan masih kosong. Kerjakan bagian demi bagian secara berurutan, lalu cocokkan hasilmu dengan gambar.<br>
-        <a class="btn sec" href="unduhan/data-latihan-p10.xlsx" download style="display:inline-block;text-decoration:none;margin-top:8px">Unduh data-latihan-p10.xlsx</a></div>
+      <p><a class="btn sec" href="unduhan/data-latihan-p10.xlsx" download style="display:inline-block;text-decoration:none">Unduh data-latihan-p10.xlsx</a></p>
       <h4>Apa itu fungsi IF?</h4>
       <p><strong>IF</strong> adalah fungsi untuk mengambil keputusan otomatis. Excel menguji sebuah <strong>syarat</strong>; jika syarat terpenuhi, Excel menampilkan hasil pertama, jika tidak, hasil kedua. Di bagian farmasi, misalnya, IF dapat memberi status <em>Pesan ulang</em> pada obat yang stoknya di bawah batas minimum, tanpa harus memeriksa satu per satu.</p>
       <p style="text-align:center"><span class="kode-box" style="font-size:1.15rem">=IF(syarat, hasil_jika_benar, hasil_jika_salah)</span></p>
@@ -501,7 +512,7 @@ nav.agenda{display:none!important}
       </ol>
       <h4>Refleksi</h4>
       <div data-widget="reflect" data-key="refleksi-p10" data-prompt="Satu hal paling berguna hari ini dan satu hal yang masih membingungkan:"></div>
-      <p class="note"><strong>Tindak lanjut:</strong> Pertemuan 11: Microsoft PowerPoint. Rekap dan grafik dari Excel akan disajikan menjadi slide laporan kinerja RS.</p>
+      <p class="note"><strong>Tindak lanjut:</strong> Pertemuan 11: Microsoft PowerPoint, dari membuat slide sampai menyajikan presentasi.</p>
     </section>
 
   </main>
@@ -916,6 +927,34 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("fullscreenchange",ui);
   document.addEventListener("webkitfullscreenchange",ui);
   ui();
+})();
+</script>
+<script>
+/* Pratinjau gambar: klik gambar untuk memperbesar */
+(function(){
+  var imgs=document.querySelectorAll(".shot img");
+  if(!imgs.length)return;
+  var box=document.createElement("div");box.className="lightbox";box.hidden=true;
+  box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Pratinjau gambar");
+  var info=document.createElement("div");info.className="lb-info";
+  info.textContent="Klik gambar untuk ukuran asli. Tekan Esc atau klik di luar gambar untuk menutup.";
+  var tutup=document.createElement("button");tutup.type="button";tutup.className="lb-tutup";tutup.setAttribute("aria-label","Tutup pratinjau");tutup.textContent="\u00d7";
+  var big=document.createElement("img");
+  box.append(info,tutup,big);document.body.append(box);
+  var asal=null;
+  function buka(img){asal=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.remove("asli");box.hidden=false;document.body.style.overflow="hidden";tutup.focus();}
+  function tutupBox(){box.hidden=true;document.body.style.overflow="";if(asal)asal.focus();}
+  imgs.forEach(function(img){
+    img.tabIndex=0;img.setAttribute("role","button");img.title="Klik untuk memperbesar";
+    img.addEventListener("click",function(){buka(img);});
+    img.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();buka(img);}});
+    var cap=document.createElement("figcaption");cap.className="zoom-hint";cap.textContent="Klik gambar untuk memperbesar";
+    if(img.parentNode&&img.parentNode.tagName==="FIGURE")img.parentNode.append(cap);
+  });
+  big.addEventListener("click",function(e){e.stopPropagation();box.classList.toggle("asli");});
+  tutup.addEventListener("click",tutupBox);
+  box.addEventListener("click",function(e){if(e.target===box)tutupBox();});
+  document.addEventListener("keydown",function(e){if(!box.hidden&&e.key==="Escape")tutupBox();});
 })();
 </script>
 </body>

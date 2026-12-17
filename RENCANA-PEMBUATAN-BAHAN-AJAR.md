@@ -23,7 +23,7 @@ Nama file mengikuti nomor minggu pada RPS. Minggu 8 (UTS) dan 16 (UAS) tidak dib
 | pertemuan-07.html | 7 | Excel dasar |
 | pertemuan-09.html | 9 | Excel lanjutan (grafik & statistik) |
 | pertemuan-10.html | 10 | Excel: fungsi logika (IF, COUNTIF, SUMIF), lookup (VLOOKUP/XLOOKUP), Sort & Filter, Conditional Formatting, PivotTable |
-| pertemuan-11.html | 11 | PowerPoint (desain slide, data storytelling, dasbor; gabungan dasar dan lanjutan) |
+| pertemuan-11.html | 11 | PowerPoint: membuat slide, desain, tabel dan grafik, animasi, hyperlink, Rehearse Timings (fokus keterampilan PowerPoint, tanpa materi indikator RS) |
 | pertemuan-12.html | 12 | Integrasi Office bagian 1 (OLE, Word-Excel) |
 | pertemuan-13.html | 13 | Integrasi Office bagian 2 (Excel-PowerPoint) |
 | pertemuan-14.html | 14 | Email resmi RS dan cloud storage & kolaborasi (gabungan) |
