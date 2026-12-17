@@ -208,7 +208,8 @@ nav.agenda{display:none!important}
     <section class="seg" id="seg-if" data-judul="Fungsi Logika IF" data-min="10">
       <p><a class="btn sec" href="unduhan/data-latihan-p10.xlsx" download style="display:inline-block;text-decoration:none">Unduh data-latihan-p10.xlsx</a></p>
       <h4>Apa itu fungsi IF?</h4>
-      <p><strong>IF</strong> adalah fungsi untuk mengambil keputusan otomatis. Excel menguji sebuah <strong>syarat</strong>; jika syarat terpenuhi, Excel menampilkan hasil pertama, jika tidak, hasil kedua. Di bagian farmasi, misalnya, IF dapat memberi status <em>Pesan ulang</em> pada obat yang stoknya di bawah batas minimum, tanpa harus memeriksa satu per satu.</p>
+      <p><strong>IF</strong> adalah fungsi untuk mengambil keputusan otomatis. Excel menguji sebuah <strong>syarat</strong>; jika syarat terpenuhi, Excel menampilkan hasil pertama, jika tidak, hasil kedua. Dengan IF, status atau keterangan setiap baris data terisi sendiri tanpa perlu diperiksa satu per satu.</p>
+      <p><strong>Contoh:</strong> pada data stok obat, IF memberi status <em>Pesan ulang</em> jika stok lebih kecil dari stok minimum, dan <em>Aman</em> jika tidak.</p>
       <p style="text-align:center"><span class="kode-box" style="font-size:1.15rem">=IF(syarat, hasil_jika_benar, hasil_jika_salah)</span></p>
       <table class="data">
         <thead><tr><th>Bagian</th><th>Pada contoh</th><th>Artinya</th></tr></thead>
@@ -243,19 +244,42 @@ nav.agenda{display:none!important}
         <li>Salin rumus ke bawah dengan fill handle. Untuk baris 3, Formula Bar menampilkan <span class="kode-box">=IF(D3&lt;E3,"Pesan ulang","Aman")</span>.</li>
         <li>Seluruh kolom Status terisi otomatis. Kalau angka stok diubah, statusnya ikut berubah.</li>
       </ol>
-      <h4>Cek pemahaman</h4>
-      <div data-widget="quiz" data-src="quiz-if" class="quiz"></div>
-      <script type="application/json" id="quiz-if">
-      {"soal": [{"q": "Stok Vitamin C 510 dan stok minimum 250. Hasil =IF(D6<E6,\"Pesan ulang\",\"Aman\") adalah…", "opsi": ["Pesan ulang", "Aman", "510", "#VALUE!"], "benar": 1, "jelas": "510 tidak lebih kecil dari 250, jadi syarat salah dan hasilnya argumen ketiga: \"Aman\"."}, {"q": "Rumus untuk menulis \"Ditanggung BPJS\" jika F2 berisi BPJS, selain itu \"Bayar sendiri\" adalah…", "opsi": ["=IF(F2=BPJS,Ditanggung BPJS,Bayar sendiri)", "=IF(F2=\"BPJS\",\"Ditanggung BPJS\",\"Bayar sendiri\")", "=IF(\"BPJS\",F2,\"Bayar sendiri\")", "=IF(F2<>\"BPJS\",\"Ditanggung BPJS\",\"Bayar sendiri\")"], "benar": 1, "jelas": "Teks BPJS harus diapit tanda kutip, dan hasil benar ditulis lebih dulu daripada hasil salah."}]}
-      </script>
       <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
       1. <a href="https://support.microsoft.com/en-us/office/if-function-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2" target="_blank" rel="noopener">IF function</a></p>
     </section>
 
+    <!-- ===== Conditional Formatting ===== -->
+    <section class="seg" id="seg-cf" data-judul="Conditional Formatting" data-min="5">
+      <h4>Apa itu Conditional Formatting?</h4>
+      <p class="kriteria"><strong>Berkas latihan:</strong> lembar <em>Stok Obat</em>, kolom Status (F2:F16) hasil rumus IF.</p>
+      <p><strong>Conditional Formatting</strong> memberi warna otomatis pada sel yang memenuhi syarat, sehingga data penting langsung terlihat tanpa harus dicari. Jika isi sel berubah, warnanya ikut menyesuaikan.</p>
+      <p><strong>Contoh:</strong> sel Status berisi <em>Pesan ulang</em> pada data stok obat diberi warna merah.</p>
+      <figure class="shot"><img src="gambar/p10-cf-1.png" alt="Menu Conditional Formatting terbuka dengan submenu Highlight Cells Rules berisi Greater Than, Less Than, Between, Equal To, dan lainnya" loading="lazy"></figure>
+      <ol>
+        <li>Blok sel yang akan diberi warna, misalnya kolom Status <strong>F2:F16</strong>.</li>
+        <li>Di tab <strong>Home</strong>, klik <strong>Conditional Formatting</strong>.</li>
+        <li>Pilih <strong>Highlight Cells Rules</strong>.</li>
+        <li>Pilih aturan <strong>Equal To...</strong> (sama dengan). Ada juga Greater Than, Less Than, Between, dan Text that Contains.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-cf-2.png" alt="Kotak dialog Equal To berisi teks Pesan ulang dengan format Light Red Fill with Dark Red Text" loading="lazy"></figure>
+      <ol>
+        <li>Ketik nilai yang dicari: <strong>Pesan ulang</strong>.</li>
+        <li>Pilih warna, misalnya <em>Light Red Fill with Dark Red Text</em>. Pratinjaunya langsung terlihat di lembar kerja.</li>
+        <li>Klik <strong>OK</strong>.</li>
+      </ol>
+      <figure class="shot"><img src="gambar/p10-cf-3.png" alt="Kolom Status dengan sel Pesan ulang berwarna merah muda" loading="lazy"></figure>
+      <ol>
+        <li>Semua sel berisi <em>Pesan ulang</em> berwarna merah. Karena Status berasal dari rumus IF, warnanya ikut berubah saat stok diperbarui.</li>
+      </ol>
+      <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
+      1. <a href="https://support.microsoft.com/en-us/office/use-conditional-formatting-to-highlight-information-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" target="_blank" rel="noopener">Use conditional formatting to highlight information in Excel</a></p>
+    </section>
+
     <!-- ===== VLOOKUP ===== -->
     <section class="seg" id="seg-lookup" data-judul="VLOOKUP dan XLOOKUP" data-min="10">
-      <h4>Mengambil data dari tabel acuan</h4>
-      <p>Petugas pendaftaran biasanya hanya mencatat <strong>kode poli</strong> (P01, P02, …). Nama poli dan tarifnya tersimpan di <strong>tabel acuan</strong>. Dengan <strong>VLOOKUP</strong>, Excel mencari kode itu di tabel acuan lalu mengambil nama poli atau tarifnya, sehingga tidak perlu mengetik ulang dan tidak ada salah ketik tarif.</p>
+      <h4>Apa itu VLOOKUP?</h4>
+      <p><strong>VLOOKUP</strong> (<em>vertical lookup</em>) adalah fungsi untuk mencari sebuah nilai di kolom pertama sebuah <strong>tabel acuan</strong>, lalu mengambil data dari kolom lain pada baris yang sama. Fungsi ini dipakai ketika data utama hanya berisi <strong>kode</strong>, sedangkan keterangan lengkapnya tersimpan di tabel lain. Dengan begitu keterangan tidak perlu diketik ulang di setiap baris, dan risiko salah ketik berkurang.</p>
+      <p><strong>Contoh:</strong> data kunjungan hanya mencatat kode poli (P01, P02, …). Nama poli dan tarif setiap kode tersimpan di tabel acuan I1:K7. VLOOKUP mengambil nama poli dan tarif itu untuk setiap kunjungan.</p>
       <p style="text-align:center"><span class="kode-box" style="font-size:1.1rem">=VLOOKUP(nilai_dicari, tabel_acuan, nomor_kolom, FALSE)</span></p>
       <table class="data">
         <thead><tr><th>Argumen</th><th>Pada contoh</th><th>Artinya</th></tr></thead>
@@ -312,11 +336,6 @@ nav.agenda{display:none!important}
         <li>Hasilnya sama persis dengan kolom E dari VLOOKUP. Keduanya benar, tinggal pilih sesuai versi Excel yang dipakai.</li>
       </ol>
       <div class="note">Kalau muncul <strong>#NAME?</strong> saat mengetik XLOOKUP, berarti versi Excel yang dipakai belum mendukung XLOOKUP. Gunakan VLOOKUP.</div>
-      <h4>Cek pemahaman</h4>
-      <div data-widget="quiz" data-src="quiz-lookup" class="quiz"></div>
-      <script type="application/json" id="quiz-lookup">
-      {"soal": [{"q": "Tabel acuan berisi Kode | Nama Poli | Tarif. Untuk mengambil Tarif, nomor kolom VLOOKUP adalah…", "opsi": ["1", "2", "3", "4"], "benar": 2, "jelas": "Kolom dihitung dari kiri tabel acuan: Kode = 1, Nama Poli = 2, Tarif = 3."}, {"q": "Hasil VLOOKUP menunjukkan #N/A pada beberapa baris setelah rumus disalin. Penyebab paling mungkin…", "opsi": ["Kertas belum A4", "Tabel acuan tidak dikunci dengan $ sehingga rentangnya bergeser", "Data terlalu banyak", "Kolom terlalu sempit"], "benar": 1, "jelas": "Tanpa referensi absolut, rentang tabel acuan ikut turun saat disalin, sehingga kode di baris atas tabel acuan tidak lagi tercakup."}]}
-      </script>
       <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
       1. <a href="https://support.microsoft.com/en-us/office/vlookup-function-0bbc8083-26fe-4963-8ab8-93a18ad188a1" target="_blank" rel="noopener">VLOOKUP function</a><br>
       2. <a href="https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929" target="_blank" rel="noopener">XLOOKUP function</a></p>
@@ -325,7 +344,8 @@ nav.agenda{display:none!important}
     <!-- ===== COUNTIF SUMIF ===== -->
     <section class="seg" id="seg-countif" data-judul="COUNTIF dan SUMIF" data-min="10">
       <h4>Menghitung dan menjumlahkan dengan syarat</h4>
-      <p>Di Pertemuan 07 kita memakai <strong>COUNT</strong> dan <strong>SUM</strong> untuk seluruh data. Sering kali yang dibutuhkan hanya sebagian, misalnya <em>berapa kunjungan Poli Mata?</em> atau <em>berapa total tarif Poli THT?</em> Untuk itu dipakai versi bersyarat: <strong>COUNTIF</strong> dan <strong>SUMIF</strong>.</p>
+      <p>Di Pertemuan 07 kita memakai <strong>COUNT</strong> dan <strong>SUM</strong> untuk seluruh data. <strong>COUNTIF</strong> dan <strong>SUMIF</strong> adalah versi bersyaratnya: hanya data yang memenuhi syarat tertentu yang dihitung atau dijumlahkan. COUNTIF menghitung <em>banyaknya</em> data, SUMIF menjumlahkan <em>nilai angkanya</em>.</p>
+      <p><strong>Contoh:</strong> dari data kunjungan, COUNTIF menghitung berapa kali Poli Mata dikunjungi, dan SUMIF menjumlahkan total tarif Poli THT.</p>
       <table class="data">
         <thead><tr><th>Fungsi</th><th>Bentuk</th><th>Kegunaan</th><th>Contoh</th></tr></thead>
         <tbody>
@@ -350,21 +370,17 @@ nav.agenda{display:none!important}
         <li>Kolom <strong>Jumlah Kunjungan</strong> terisi dari COUNTIF.</li>
         <li>Kolom <strong>Total Tarif</strong> terisi dari SUMIF. Misalnya Poli THT: 7 kunjungan dengan total Rp 700.000.</li>
       </ol>
-      <h4>Cek pemahaman</h4>
-      <div data-widget="quiz" data-src="quiz-countif" class="quiz"></div>
-      <script type="application/json" id="quiz-countif">
-      {"soal": [{"q": "Rumus untuk menghitung banyaknya pasien BPJS di kolom F2:F26 adalah…", "opsi": ["=COUNT(F2:F26)", "=COUNTIF(F2:F26,\"BPJS\")", "=SUMIF(F2:F26,\"BPJS\")", "=SUM(F2:F26)"], "benar": 1, "jelas": "COUNTIF menghitung sel yang isinya sama dengan \"BPJS\"."}, {"q": "Pada =SUMIF(E2:E26,\"Poli Anak\",G2:G26), angka yang dijumlahkan diambil dari…", "opsi": ["E2:E26", "G2:G26", "\"Poli Anak\"", "Seluruh tabel"], "benar": 1, "jelas": "Argumen ketiga (rentang_jumlah) adalah kolom angka yang dijumlahkan, yaitu Tarif di G2:G26."}]}
-      </script>
       <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
       1. <a href="https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34" target="_blank" rel="noopener">Use the COUNTIF function in Microsoft Excel</a><br>
       2. <a href="https://support.microsoft.com/en-us/office/sumif-function-169b8c99-c05c-4483-a712-1697a653039b" target="_blank" rel="noopener">SUMIF function</a></p>
     </section>
 
     <!-- ===== SORT FILTER CF ===== -->
-    <section class="seg" id="seg-filter" data-judul="Sort, Filter, dan Conditional Formatting" data-min="10">
+    <section class="seg" id="seg-filter" data-judul="Sort dan Filter" data-min="5">
       <h4>Mengurutkan dan menyaring data</h4>
-      <p class="kriteria"><strong>Berkas latihan:</strong> filter di lembar <em>Kunjungan</em> (A1:G26), Conditional Formatting di lembar <em>Stok Obat</em> (F2:F16).</p>
-      <p><strong>Sort</strong> mengurutkan baris, misalnya dari tarif terbesar atau tanggal terbaru. <strong>Filter</strong> menampilkan hanya baris yang memenuhi kriteria, misalnya hanya pasien Poli Anak, tanpa menghapus baris lainnya. Keduanya ada di tab <strong>Data</strong>, grup <strong>Sort &amp; Filter</strong>.</p>
+      <p class="kriteria"><strong>Berkas latihan:</strong> filter di lembar <em>Kunjungan</em> (A1:G26).</p>
+      <p><strong>Sort</strong> mengurutkan baris berdasarkan satu kolom, dari kecil ke besar, besar ke kecil, atau A sampai Z. <strong>Filter</strong> menampilkan hanya baris yang memenuhi kriteria dan menyembunyikan sementara baris lainnya tanpa menghapusnya. Keduanya ada di tab <strong>Data</strong>, grup <strong>Sort &amp; Filter</strong>.</p>
+      <p><strong>Contoh:</strong> data kunjungan diurutkan dari tarif terbesar, atau difilter sehingga hanya kunjungan Poli Anak yang tampil.</p>
       <figure class="shot"><img src="gambar/p10-filter-1.png" alt="Tab Data dengan grup Sort and Filter berisi tombol Sort A to Z, Sort Z to A, Sort, dan Filter" loading="lazy"></figure>
       <ol>
         <li>Tombol <strong>A→Z</strong> dan <strong>Z→A</strong> mengurutkan cepat berdasarkan kolom yang dipilih. Tombol <strong>Sort</strong> membuka pengurutan bertingkat, misalnya per poli lalu per tanggal.</li>
@@ -382,42 +398,16 @@ nav.agenda{display:none!important}
         <li>Ikon corong pada judul kolom menandakan kolom itu sedang difilter.</li>
         <li>Nomor baris berubah biru dan melompat: baris lain hanya <strong>disembunyikan</strong>, tidak dihapus. Pilih <em>Clear Filter</em> untuk menampilkan semuanya lagi.</li>
       </ol>
-      <div class="warn-box"><strong>Hati-hati:</strong> filter menyembunyikan <em>seluruh baris</em> pada lembar kerja. Tabel lain yang berada di baris yang sama (misalnya tabel rekap di samping) ikut tersembunyi. Letakkan tabel rekap di lembar terpisah atau di bawah data.</div>
-
-      <h4>Conditional Formatting: memberi warna otomatis</h4>
-      <p><strong>Conditional Formatting</strong> memberi warna pada sel yang memenuhi syarat, sehingga data penting langsung terlihat, misalnya obat yang harus dipesan ulang.</p>
-      <figure class="shot"><img src="gambar/p10-cf-1.png" alt="Menu Conditional Formatting terbuka dengan submenu Highlight Cells Rules berisi Greater Than, Less Than, Between, Equal To, dan lainnya" loading="lazy"></figure>
-      <ol>
-        <li>Blok sel yang akan diberi warna, misalnya kolom Status <strong>F2:F16</strong>.</li>
-        <li>Di tab <strong>Home</strong>, klik <strong>Conditional Formatting</strong>.</li>
-        <li>Pilih <strong>Highlight Cells Rules</strong>.</li>
-        <li>Pilih aturan <strong>Equal To...</strong> (sama dengan). Ada juga Greater Than, Less Than, Between, dan Text that Contains.</li>
-      </ol>
-      <figure class="shot"><img src="gambar/p10-cf-2.png" alt="Kotak dialog Equal To berisi teks Pesan ulang dengan format Light Red Fill with Dark Red Text" loading="lazy"></figure>
-      <ol>
-        <li>Ketik nilai yang dicari: <strong>Pesan ulang</strong>.</li>
-        <li>Pilih warna, misalnya <em>Light Red Fill with Dark Red Text</em>. Pratinjaunya langsung terlihat di lembar kerja.</li>
-        <li>Klik <strong>OK</strong>.</li>
-      </ol>
-      <figure class="shot"><img src="gambar/p10-cf-3.png" alt="Kolom Status dengan sel Pesan ulang berwarna merah muda" loading="lazy"></figure>
-      <ol>
-        <li>Semua sel berisi <em>Pesan ulang</em> berwarna merah. Karena Status berasal dari rumus IF, warnanya ikut berubah saat stok diperbarui.</li>
-      </ol>
-      <h4>Cek pemahaman</h4>
-      <div data-widget="quiz" data-src="quiz-filter" class="quiz"></div>
-      <script type="application/json" id="quiz-filter">
-      {"soal": [{"q": "Setelah filter Poli Anak dipasang, data poli lain…", "opsi": ["Terhapus permanen", "Disembunyikan sementara dan bisa ditampilkan lagi", "Pindah ke sheet baru", "Berubah menjadi Poli Anak"], "benar": 1, "jelas": "Filter hanya menyembunyikan baris. Pilih Clear Filter untuk menampilkannya kembali."}, {"q": "Untuk memberi warna merah otomatis pada stok yang kurang dari 100, gunakan…", "opsi": ["Sort Z to A", "Conditional Formatting > Highlight Cells Rules > Less Than", "Format Painter", "Insert > Shapes"], "benar": 1, "jelas": "Aturan Less Than memberi warna pada sel yang nilainya lebih kecil dari angka yang ditentukan."}]}
-      </script>
       <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
       1. <a href="https://support.microsoft.com/en-us/office/sort-data-in-a-range-or-table-62d0b95d-2a90-4610-a6ae-2e545c4a4654" target="_blank" rel="noopener">Sort data in a range or table in Excel</a><br>
-      2. <a href="https://support.microsoft.com/en-us/office/filter-data-in-a-range-or-table-01832226-31b5-4568-8806-38c37dcc180e" target="_blank" rel="noopener">Filter data in a range or table in Excel</a><br>
-      3. <a href="https://support.microsoft.com/en-us/office/use-conditional-formatting-to-highlight-information-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" target="_blank" rel="noopener">Use conditional formatting to highlight information in Excel</a></p>
+      2. <a href="https://support.microsoft.com/en-us/office/filter-data-in-a-range-or-table-01832226-31b5-4568-8806-38c37dcc180e" target="_blank" rel="noopener">Filter data in a range or table in Excel</a></p>
     </section>
 
     <!-- ===== PIVOT ===== -->
     <section class="seg" id="seg-pivot" data-judul="PivotTable" data-min="10">
       <h4>Apa itu PivotTable?</h4>
-      <p><strong>PivotTable</strong> meringkas data mentah yang panjang menjadi tabel rekap hanya dengan menyeret nama kolom, tanpa menulis rumus. Rekap kunjungan per poli per jenis pasien yang dengan COUNTIF membutuhkan banyak rumus, dengan PivotTable selesai dalam satu menit.</p>
+      <p><strong>PivotTable</strong> meringkas data mentah yang panjang menjadi tabel rekap hanya dengan menyeret nama kolom, tanpa menulis rumus. Rekap yang dengan COUNTIF atau SUMIF membutuhkan banyak rumus bisa dibuat dalam hitungan menit, dan susunannya mudah diubah.</p>
+      <p><strong>Contoh:</strong> dari data kunjungan, PivotTable merekap jumlah kunjungan per poli dan per jenis pasien.</p>
       <table class="data">
         <thead><tr><th>Area</th><th>Fungsi</th><th>Contoh</th></tr></thead>
         <tbody>
@@ -451,11 +441,6 @@ nav.agenda{display:none!important}
         <li><strong>Values</strong>: No_RM yang dihitung (Count), diberi nama <em>Jumlah Kunjungan</em>. Untuk total tarif, seret <em>Tarif</em> ke Values (otomatis Sum).</li>
       </ol>
       <div class="note">Kalau data sumber berubah, klik kanan PivotTable lalu pilih <strong>Refresh</strong>. PivotTable tidak memperbarui dirinya sendiri seperti rumus.</div>
-      <h4>Cek pemahaman</h4>
-      <div data-widget="quiz" data-src="quiz-pivot" class="quiz"></div>
-      <script type="application/json" id="quiz-pivot">
-      {"soal": [{"q": "Untuk melihat total tarif per poli di PivotTable, kolom Tarif diletakkan di area…", "opsi": ["Rows", "Columns", "Values", "Filters"], "benar": 2, "jelas": "Angka yang dihitung atau dijumlahkan selalu diletakkan di Values. Tarif otomatis dijumlahkan (Sum)."}, {"q": "Data kunjungan bertambah 10 baris, tetapi PivotTable belum berubah. Yang perlu dilakukan…", "opsi": ["Membuat ulang dari awal", "Refresh (dan perluas sumber data bila barisnya di luar rentang)", "Menyimpan file", "Menghapus Grand Total"], "benar": 1, "jelas": "PivotTable diperbarui dengan Refresh. Jika data baru berada di luar rentang awal, ubah sumbernya lewat Change Data Source."}]}
-      </script>
       <p class="kriteria"><strong>Referensi</strong> (Microsoft Support, diakses 16 Desember 2026):<br>
       1. <a href="https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576" target="_blank" rel="noopener">Create a PivotTable to analyze worksheet data</a></p>
     </section>
